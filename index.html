@@ -8,8 +8,10 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Mon Argent">
 <meta name="theme-color" content="#34526B">
-<link rel="apple-touch-icon" href="icon-180.png">
-<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="icon-180.png?v=3">
+<link rel="apple-touch-icon" href="icon-180.png?v=3">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=3">
+<meta name="application-name" content="Mon Argent">
 <link rel="manifest" href="manifest.webmanifest">
 <title>Mon Argent</title>
 <style>
@@ -235,10 +237,18 @@ input[type=range]{width:100%;accent-color:var(--money)}
 .ind{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
 .ind:last-child{border-bottom:0}
 .ind .lvl2{font-size:11px;font-weight:800;padding:4px 9px;border-radius:20px;white-space:nowrap}
+#splash{position:fixed;inset:0;z-index:250;background:linear-gradient(160deg,#223A4F,#4E8E96);display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;transition:opacity .45s,visibility .45s}
+#splash.out{opacity:0;visibility:hidden}
+#splash img{width:118px;height:118px;border-radius:30px;box-shadow:0 18px 50px rgba(0,0,0,.35);animation:splogo 1s cubic-bezier(.2,.9,.25,1.2) both}
+@keyframes splogo{0%{transform:scale(.4) rotate(-12deg);opacity:0}100%{transform:none;opacity:1}}
+#splash b{font-size:26px;margin-top:18px;letter-spacing:-.4px;animation:rise .6s .25s both}
+#splash small{opacity:.8;margin-top:6px;font-size:13px;animation:rise .6s .4s both}
+.steps{display:flex;gap:6px;justify-content:center;margin:2px 0 14px}.steps i{width:8px;height:8px;border-radius:8px;background:var(--line);transition:all .3s}.steps i.on{width:22px;background:var(--money)}
 @media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 </style>
 </head>
 <body>
+<div id="splash"><img src="icon-512.png?v=3" alt=""><b>Mon Argent</b><small>par Clément SIE</small></div>
 <canvas id="fx"></canvas>
 <div class="app">
   <header class="top">
@@ -268,13 +278,13 @@ input[type=range]{width:100%;accent-color:var(--money)}
 <div class="notif" id="notif"><img src="icon-180.png" alt=""><div style="flex:1"><b>Mon Argent</b><small>maintenant</small><p id="notifTxt"></p></div></div>
 <canvas id="confetti"></canvas>
 <div id="lock"><img src="icon-180.png" alt=""><div style="font-size:18px;font-weight:700;text-align:center" id="lockTitle">Entre ton code</div><div class="dots" id="dots"><i></i><i></i><i></i><i></i></div><div class="lockpad" id="lockpad"></div>
-  <div class="lockrow"><button id="lockFace" style="display:none">🙂 Face ID</button><button id="lockCancel" style="display:none">Annuler</button><button id="lockForgot" style="opacity:.75">Code oublié ?</button></div></div>
+  <div class="lockrow"><button id="lockFace" style="display:none">🙂 Biométrie</button><button id="lockCancel" style="display:none">Annuler</button><button id="lockForgot" style="opacity:.75">Code oublié ?</button></div></div>
 <input type="file" id="importFile" accept="application/json,.json" style="display:none">
 
 <script>
 "use strict";
 /* ================= RÉFÉRENTIEL ================= */
-const KEY="monargent.v1";const VERSION="2.2";
+const KEY="monargent.v1";const VERSION="2.3";
 const BASE_CATS=[
  ["Alimentation","🍽️","#2F9E77"],["Transport","🚌","#6F9FA8"],["Logement & maison","🏠","#34526B"],["Communication & digital","📱","#5B8DBE"],
  ["Habillement & beauté","👕","#8E7CC3"],["Santé","🩺","#D98C8C"],["Formation & carrière","💼","#4E7E88"],["Religion & dons","🙏","#B59A5B"],
@@ -345,7 +355,7 @@ const QUOTES=["« Petit à petit, l'oiseau fait son nid. » — Proverbe","« Il
 "« Rien ne sert de courir ; il faut partir à point. » — La Fontaine","« Patience et longueur de temps font plus que force ni que rage. » — La Fontaine","« Aide-toi, le ciel t'aidera. » — La Fontaine",
 "« L'argent est un bon serviteur et un mauvais maître. » — Proverbe","« Ce n'est pas ce que tu gagnes, c'est ce que tu gardes. » — Maxime","« Le temps, c'est de l'argent. » — Proverbe",
 "« Qui sème le vent récolte la tempête. » — Proverbe","« La discipline, c'est choisir entre ce que tu veux maintenant et ce que tu veux le plus. » — Maxime","« Un sou est un sou. » — Proverbe"];
-const MOTIV=["💪 Chaque saisie te rapproche de tes objectifs.","🔥 Ta série, c'est ta discipline qui se voit.","🎯 Pense à ta machine à laver : chaque franc compte.","🌱 Les grands patrimoines commencent par de petites habitudes.","🦁 Tu passes d'exécutant à décideur de ton argent.","✨ Tu es le directeur financier de ta propre vie."];
+const MOTIV=["💪 Chaque saisie te rapproche de tes objectifs.","🔥 Ta série, c'est ta discipline qui se voit.","🎯 Pense à tes projets : chaque franc mis de côté t'en rapproche.","🌱 Les grands patrimoines commencent par de petites habitudes.","🦁 Tu passes d'exécutant à décideur de ton argent.","✨ Tu es le directeur financier de ta propre vie."];
 const QUIZ=[
  ["Dans la règle 50/30/20, les 20 % servent à…",["L'épargne et le remboursement des dettes","Les loisirs","Le loyer","Les impôts"],0,"50 % besoins, 30 % envies, 20 % épargne/dettes."],
  ["Un fonds d'urgence couvre en général…",["1 semaine de dépenses","3 à 6 mois de dépenses","2 ans de salaire","Le prix d'un téléphone"],1,"3 à 6 mois de dépenses : de quoi encaisser un coup dur."],
@@ -391,9 +401,9 @@ const STYLES=[["cards","Cartes"],["glass","Verre"],["minimal","Minimal"],["neon"
 const HOME_SECTIONS=[["festive","🎉 Animation des fêtes"],["wallets","👛 Mes comptes"],["tip","💡 Conseil du jour"],["streak","🔥 Série"],["level","🏆 Niveau"],["pays","💳 Moyens de paiement"],["budgets","📊 Budgets"],["invest","📈 Investissements"],["pots","🛍️ Cagnottes"],["loans","🤝 Prêts"],["recent","🕒 Dernières opérations"]];
 
 /* ================= ÉTAT ================= */
-function defaultState(){return{v:2,profile:{name:"Clément",salary:250000,other:0,startCash:0,rate:.2,birthday:"",payday:0},
+function defaultState(){return{v:2,profile:{name:"",salary:0,other:0,startCash:0,rate:.2,birthday:"",payday:0},
  budgets:{...DEFAULT_BUDGET},entries:[],loans:[],customCats:[],customSubs:[],
- pots:[{id:"p1",name:"Machine à laver",e:"🧺",target:100000,start:0},{id:"p2",name:"TV connectée",e:"📺",target:100000,start:0},{id:"p3",name:"PS4",e:"🎮",target:150000,start:0}],
+ pots:[],
  xp:{quiz:0,chest:0,guess:0,defis:0},games:{},defisDone:{},
  settings:{pin:null,face:null,theme:"auto",palette:"ardoise",style:"cards",lastBackup:null,onboarded:false,fx:true,bigThr:15000,home:HOME_SECTIONS.map(s=>[s[0],true]),festDismiss:"",notifDay:""}}}
 let S;
@@ -435,6 +445,12 @@ function info(sub){
 }
 function emo(sub){if(SUBEMO[sub])return SUBEMO[sub];const i=info(sub);if(sub.startsWith("Cagnotte - ")||sub.startsWith("Achat - ")||sub.startsWith("Complément")||sub.startsWith("Reliquat")){const p=S.pots.find(p=>sub.endsWith(" - "+p.name));return p?p.e:"🛍️"}return CATMAP[i.cat]?.e||"🔁"}
 
+/* ================= PLATEFORME ================= */
+const UA=navigator.userAgent||"";const IS_IOS=/iPhone|iPad|iPod/.test(UA)||(/Macintosh/.test(UA)&&navigator.maxTouchPoints>1);const IS_ANDROID=/Android/.test(UA);
+const BIO=IS_IOS?"Face ID":IS_ANDROID?"Empreinte / visage":"Biométrie";
+const STANDALONE=matchMedia("(display-mode: standalone)").matches||navigator.standalone===true;
+let installEvt=null;addEventListener("beforeinstallprompt",e=>{e.preventDefault();installEvt=e;if(typeof tab!=="undefined"&&tab==="home")renderHome()});
+const APP_URL="https://servcompt7-oss.github.io/mon-argent/";
 /* ================= OUTILS ================= */
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -665,7 +681,8 @@ function renderHome(){
    recent:`<div class="card"><h3>🕒 Dernières opérations <span class="lnk" data-go="journal">Tout voir ›</span></h3>${recent.length?recent.map(rowHTML).join(""):`<div class="empty"><span class="e">📝</span>Aucune opération. Touche le bouton <b>+</b> en bas.</div>`}</div>`};
   const order=S.settings.home.filter(h=>h[1]).map(h=>h[0]);
   const fest=order.includes("festive")?sec.festive:"";
-  $("#s-home").innerHTML=fest+`
+  const inst=installEvt?`<div class="banner warn" style="background:var(--moneyL);color:var(--money)">📲 <div style="flex:1">Installe l'app sur ton écran d'accueil pour l'utiliser hors ligne.</div><button class="btn sm" id="instHome">Installer</button></div>`:(IS_IOS&&!STANDALONE&&S.settings.iosHint!==today()?`<div class="banner warn">📲 <div style="flex:1">Ajoute l'app à l'écran d'accueil : Partager ⬆️ → « Sur l'écran d'accueil ».</div><button class="btn sm sec" id="iosHintX">OK</button></div>`:"");
+  $("#s-home").innerHTML=inst+fest+`
   <div class="hero" data-zoom="hero"><div class="ring">${ring(p,pt)}<div class="c"><div><b>${Math.round(p*100)}%</b>du budget</div></div></div>
    <div class="info"><small>Dépensé en ${MOIS[+k.slice(5)-1].toLowerCase()}</small><div class="big" id="hdep">0 F</div><small>sur ${F(bud)} · anneau blanc = temps écoulé</small><div class="msg">${msg}</div></div></div>
   <div class="grid2">
@@ -680,6 +697,8 @@ function renderHome(){
   bindCommon(root);bindZoom(root);tickCountdown();
   if($("#nospend"))$("#nospend").onclick=()=>{addEntry({date:today(),time:nowTime(),sub:"Journée sans dépense",amount:0,pay:"",note:""});toast("🧘 Journée sans dépense : +20 XP")};
   if($("#gochest"))$("#gochest").onclick=()=>go("games");
+  if($("#instHome"))$("#instHome").onclick=async()=>{installEvt.prompt();await installEvt.userChoice;installEvt=null;renderHome()};
+  if($("#iosHintX"))$("#iosHintX").onclick=()=>{S.settings.iosHint=today();save();renderHome()};
   if($("#festX"))$("#festX").onclick=()=>{S.settings.festDismiss=today()+activeEvent();save();renderHome()};
   if($("#festMv"))$("#festMv").onclick=async()=>{await enableMotion();FX.motionGranted=true;renderHome()};
 }
@@ -1032,8 +1051,9 @@ function renderBudgets(el){const s=monthStats(curYM()),inc=income(),ep=Math.roun
    ${CATS.map(c=>{const v=s.byCat[c[0]]||0,b=+S.budgets[c[0]]||0;return`<div class="paybar" data-bud="${esc(c[0])}" style="cursor:pointer"><div class="h"><span>${c[1]} ${esc(c[0])}</span><span><b>${F(b)}</b> ✏️</span></div>${bar(b?v/b:(v?1:0),statusCol(b?v/b:(v?2:0)))}<div class="muted small" style="margin-top:3px">dépensé ce mois : ${F(v)}</div></div>`}).join("")}</div>
   <div class="card"><h3>🧮 Équilibre du mois</h3><div class="row"><div class="mid"><b>Revenu prévu</b></div><div class="amt">${F(inc)}</div></div><div class="row"><div class="mid"><b>− Total budgets</b></div><div class="amt">${F(totalBudget())}</div></div><div class="row"><div class="mid"><b>− Épargne visée (${Math.round(S.profile.rate*100)} %)</b></div><div class="amt">${F(ep)}</div></div>
    <div class="row"><div class="mid"><b>= Marge</b><small>${marge<0?"Tes budgets dépassent tes revenus : réduis une catégorie":"À placer dans une cagnotte ou ton épargne"}</small></div><div class="amt ${marge<0?"alert":"money"}">${F(marge)}</div></div></div>
-  <div class="card"><h3>💡 D'où viennent ces montants ?</h3><div class="small" style="line-height:1.5">Ils viennent de l'analyse de tes dépenses de juin-juillet 2026 : l'alimentation y représentait ≈ 83 500 F/mois, dont près de la moitié en repas au travail. Le budget de 60 000 F vise à la réduire d'environ 28 % pour libérer de l'argent vers ce qui compte (épargne, cagnottes). Tu peux bien sûr tout ajuster.</div></div>`;
-  el.querySelectorAll("[data-bud]").forEach(r=>r.onclick=()=>budgetSheet(r.dataset.bud));animateBars(el)}
+  <div class="card"><h3>💡 D'où viennent ces montants ?</h3><div class="small" style="line-height:1.5">Au départ, ils sont proposés à partir de ton revenu : environ 78 % pour les dépenses et ${Math.round(S.profile.rate*100)} % pour l'épargne. Ensuite, ajuste-les à ta réalité : après un mois, ouvre ton <b>Bilan depuis le début</b> (Analyses) et baisse en priorité tes plus gros postes pour libérer de l'argent vers l'épargne et tes cagnottes.</div><div style="height:10px"></div><button class="btn sm sec" id="reprop">🔄 Recalculer à partir de mon revenu</button></div>`;
+  el.querySelectorAll("[data-bud]").forEach(r=>r.onclick=()=>budgetSheet(r.dataset.bud));animateBars(el);
+  $("#reprop").onclick=()=>{if(!income()){toast("Indique d'abord ton salaire dans ⚙️ → Mon profil");return}if(!confirm("Remplacer tous tes budgets par une proposition basée sur "+F(income())+" de revenu ?"))return;S.budgets=proposeBudgets(income());save();rebuild();renderPage();toast("✅ Budgets recalculés")}}
 function budgetSheet(cat){let v=String(+S.budgets[cat]||0);const c=CATMAP[cat];
   const draw=()=>{const nv=+v||0,marge=income()-totalBudget()+(+S.budgets[cat]||0)-nv-Math.round(income()*S.profile.rate);
    openSheet(`<h2>${c?.e||""} ${esc(cat)} <button class="iconbtn" onclick="closeSheet()">✕</button></h2><div class="muted small center">Budget mensuel</div><div class="amount" id="bv">${fmt(nv)} <small>F</small></div>
@@ -1177,7 +1197,7 @@ function renderSettings(el){const lb=S.settings.lastBackup?new Date(S.settings.l
    <div class="row" id="iJson"><div class="ic">📥</div><div class="mid"><b>Restaurer une sauvegarde</b><small>Remplace les données actuelles</small></div><div>›</div></div></div>
   <div class="card set"><h3>🔒 Sécurité</h3>
    <div class="row" id="pinT"><div class="ic">🔑</div><div class="mid"><b>${S.settings.pin?"Changer le code":"Activer un code à 4 chiffres"}</b><small>${S.settings.pin?"Demandé à l'ouverture, après 1 min en arrière-plan et avant chaque export":"Recommandé : protège l'app et tes exports"}</small></div><div>›</div></div>
-   ${S.settings.pin?`<div class="row" id="faceT"><div class="ic">🙂</div><div class="mid"><b>Face ID</b><small>${S.settings.face?"Activé : déverrouille d'un regard":"Déverrouiller avec ton visage, en plus du code"}</small></div><div class="tgl ${S.settings.face?"on":""}"></div></div>
+   ${S.settings.pin?`<div class="row" id="faceT"><div class="ic">${IS_IOS?"🙂":"👆"}</div><div class="mid"><b>${BIO}</b><small>${S.settings.face?"Activé : déverrouillage rapide":"Déverrouiller sans taper le code (le code reste en secours)"}</small></div><div class="tgl ${S.settings.face?"on":""}"></div></div>
    <div class="row" id="pinOff"><div class="ic">🔓</div><div class="mid"><b>Désactiver le code</b></div><div>›</div></div>`:""}</div>
   <div class="card set"><h3>👛 Mon argent disponible</h3><div class="row" data-page="wallets"><div class="ic">💰</div><div class="mid"><b>Mes soldes & comptes</b><small>Solde de départ, soldes par compte, faire le point</small></div><div class="amt money">${F(cash())}</div></div></div>
   <div class="card set"><h3>✨ Personnalisation</h3>
@@ -1188,10 +1208,14 @@ function renderSettings(el){const lb=S.settings.lastBackup?new Date(S.settings.l
   <div class="card set"><h3>👤 Mon profil</h3>
    ${[["name","Prénom","text"],["salary","Salaire net mensuel (F)","num"],["other","Autres revenus réguliers (F)","num"]].map(([k,l,t])=>`<div class="lbl">${l}</div><input class="field" data-prof="${k}" ${t==="num"?'inputmode="numeric"':""} value="${esc(S.profile[k])}">`).join("")}
    <div class="lbl">Objectif d'épargne : <b id="rv">${Math.round(S.profile.rate*100)} %</b></div><input type="range" id="rate" min="0" max="50" step="5" value="${Math.round(S.profile.rate*100)}"></div>
-  <div class="card set"><h3>📲 Installer sur l'iPhone</h3><div class="muted small">Safari → Partager ⬆️ → « Sur l'écran d'accueil ». L'app fonctionne ensuite sans Internet.</div></div>
+  <div class="card set"><h3>📲 Installer & partager</h3><div class="small" style="line-height:1.55"><b>iPhone :</b> ouvre le lien dans Safari → Partager ⬆️ → « Sur l'écran d'accueil ».<br><b>Android :</b> ouvre le lien dans Chrome → menu ⋮ → « Installer l'application » (ou « Ajouter à l'écran d'accueil »).<br>Chaque téléphone garde ses propres données : personne ne voit les tiennes.</div>
+   ${installEvt?`<div style="height:10px"></div><button class="btn sm" id="instBtn">📲 Installer maintenant</button>`:""}<div style="height:10px"></div><button class="btn sm sec" id="shareApp">📤 Envoyer l'app à un proche</button></div>
   <div class="card set"><h3>⚠️ Zone sensible</h3><button class="btn dang" id="reset">Tout effacer</button></div>
-  <div class="muted small center">Mon Argent · v${VERSION} · ${S.entries.length} opérations</div>`;
+  <div class="card center" style="padding:20px"><img src="icon-180.png?v=3" style="width:64px;height:64px;border-radius:18px;box-shadow:var(--shadow)"><div style="font-weight:800;font-size:17px;margin-top:8px">Mon Argent</div><div class="muted small">Version ${VERSION} · ${S.entries.length} opérations</div>
+   <div style="margin-top:10px;font-size:13.5px">Conçue et réalisée par <b>Clément SIE</b></div><div class="muted small" style="margin-top:2px">© ${new Date().getFullYear()} Clément SIE · Abidjan 🇨🇮</div></div>`;
   bindCommon(el);
+  if($("#instBtn"))$("#instBtn").onclick=async()=>{installEvt.prompt();await installEvt.userChoice;installEvt=null;renderPage()};
+  $("#shareApp").onclick=async()=>{const txt="Je te partage Mon Argent, l'app de suivi de dépenses créée par Clément SIE : "+APP_URL;try{if(navigator.share){await navigator.share({title:"Mon Argent",text:txt,url:APP_URL});return}}catch(e){if(e.name==="AbortError")return}try{await navigator.clipboard.writeText(APP_URL);toast("🔗 Lien copié : "+APP_URL)}catch(e){prompt("Copie ce lien :",APP_URL)}};
   el.querySelectorAll("[data-prof]").forEach(i=>i.onchange=()=>{const k=i.dataset.prof;S.profile[k]=k==="name"?i.value.trim():(+i.value.replace(/[^\d]/g,"")||0);save();header();toast("✅ Enregistré")});
   const rt=$("#rate");rt.oninput=()=>$("#rv").textContent=rt.value+" %";rt.onchange=()=>{S.profile.rate=+rt.value/100;save()};
   $("#eXlsMonth").onclick=()=>secureExport("l'export Excel",()=>exportXlsx(curYM()));$("#eXlsAll").onclick=()=>secureExport("l'export Excel",()=>exportXlsx(null));
@@ -1208,10 +1232,10 @@ async function hash(s){try{const b=await crypto.subtle.digest("SHA-256",new Text
 const b64=buf=>btoa(String.fromCharCode(...new Uint8Array(buf))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
 const unb64=s=>Uint8Array.from(atob(s.replace(/-/g,"+").replace(/_/g,"/")+"===".slice((s.length+3)%4)),c=>c.charCodeAt(0));
 async function faceAvailable(){try{return!!(window.PublicKeyCredential&&await PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable())}catch(e){return false}}
-async function registerFace(){if(!await faceAvailable()){toast("Face ID n'est pas disponible ici (ouvre l'app installée sur ton iPhone)");return}
+async function registerFace(){if(!await faceAvailable()){toast(BIO+" n'est pas disponible sur cet appareil ou ce navigateur");return}
   try{const cred=await navigator.credentials.create({publicKey:{challenge:crypto.getRandomValues(new Uint8Array(32)),rp:{name:"Mon Argent",id:location.hostname},user:{id:crypto.getRandomValues(new Uint8Array(16)),name:(S.profile.name||"moi")+"@mon-argent",displayName:"Mon Argent – "+(S.profile.name||"")},
     pubKeyCredParams:[{type:"public-key",alg:-7},{type:"public-key",alg:-257}],authenticatorSelection:{authenticatorAttachment:"platform",userVerification:"required",residentKey:"preferred"},timeout:60000,attestation:"none"}});
-    S.settings.face=b64(cred.rawId);save();toast("🙂 Face ID activé !")}catch(e){toast("Face ID non activé")}}
+    S.settings.face=b64(cred.rawId);save();toast("✅ "+BIO+" activé !")}catch(e){toast(BIO+" non activé")}}
 async function faceCheck(){try{await navigator.credentials.get({publicKey:{challenge:crypto.getRandomValues(new Uint8Array(32)),rpId:location.hostname,allowCredentials:[{type:"public-key",id:unb64(S.settings.face)}],userVerification:"required",timeout:60000}});return true}catch(e){return false}}
 let pinBuf="",pinMode="unlock",pinFirst="",fails=0,lockUntil=0,lockCb=null;
 function buildLockpad(){$("#lockpad").innerHTML=["1","2","3","4","5","6","7","8","9","","0","⌫"].map(k=>k?`<button data-p="${k}">${k}</button>`:"<span></span>").join("");
@@ -1230,12 +1254,13 @@ async function pinKey(k){if(Date.now()<lockUntil){$("#lockTitle").textContent="P
   else if(pinMode==="set2"){if(v===pinFirst){S.settings.pin=await hash(v);save();hideLock();toast("🔒 Code activé");if(tab==="page")renderPage();if(lockCb){const cb=lockCb;lockCb=null;cb()}}else{err();setTimeout(()=>showLock("set1"),500)}}},120)}
 function err(){const d=$("#dots");d.classList.add("err");setTimeout(()=>{d.classList.remove("err");pinBuf="";dots()},420)}
 function setupPin(){showLock("set1")}
-$("#lockFace").onclick=async()=>{if(await faceCheck())unlockOK();else toast("Face ID non reconnu : utilise ton code")};
+$("#lockFace").textContent=(IS_IOS?"🙂 ":"👆 ")+BIO;
+$("#lockFace").onclick=async()=>{if(await faceCheck())unlockOK();else toast(BIO+" non reconnu : utilise ton code")};
 $("#lockCancel").onclick=()=>{lockCb=null;hideLock()};
 $("#lockForgot").onclick=()=>{alert("Par sécurité, un code oublié ne peut pas être récupéré. Solution : « Tout effacer » puis restaurer ta dernière sauvegarde.");if(confirm("Tout effacer maintenant ?")&&confirm("Confirmes-tu l'effacement de toutes les données de l'app ?")){localStorage.removeItem(KEY);sessionStorage.clear();location.reload()}};
 function requireAuth(reason,cb){if(!S.settings.pin){cb();return}lockCb=cb;showLock("confirm","Confirme pour "+reason)}
 function secureExport(label,fn){
-  if(!S.settings.pin){openSheet(`<h2>🔒 Protéger tes exports <button class="iconbtn" onclick="closeSheet()">✕</button></h2><div class="small" style="line-height:1.5">Pour que personne ne puisse exporter tes données sans toi, active d'abord un code à 4 chiffres (et Face ID ensuite).</div><div style="height:14px"></div><button class="btn" id="spPin">🔑 Créer mon code</button>`);
+  if(!S.settings.pin){openSheet(`<h2>🔒 Protéger tes exports <button class="iconbtn" onclick="closeSheet()">✕</button></h2><div class="small" style="line-height:1.5">Pour que personne ne puisse exporter tes données sans toi, active d'abord un code à 4 chiffres (et ${BIO} ensuite).</div><div style="height:14px"></div><button class="btn" id="spPin">🔑 Créer mon code</button>`);
     $("#spPin").onclick=()=>{closeSheet();lockCb=()=>readyExport(label,fn);setupPin()};return}
   requireAuth(label,()=>readyExport(label,fn))}
 function readyExport(label,fn){openSheet(`<div class="center"><div style="font-size:48px">✅</div><h2 style="justify-content:center">Identité confirmée</h2><div class="muted small">Touche le bouton pour générer ${label}.</div></div><div style="height:16px"></div><button class="btn" id="goExp">📤 Exporter maintenant</button>`);
@@ -1319,14 +1344,46 @@ async function exportPdf(k){const s=monthStats(k),bud=totalBudget();const L=[...
   await shareFile(blob,"Releve_MonArgent_"+k+".pdf");toast("📄 Relevé prêt")}
 
 /* ================= PREMIER LANCEMENT ================= */
-function onboarding(){openSheet(`<div class="center"><img src="icon-180.png" style="width:86px;height:86px;border-radius:24px;box-shadow:var(--shadow)"><h2 style="justify-content:center">Bienvenue dans Mon Argent 👋</h2>
-  <div class="muted" style="font-size:14px">Ton suivi de dépenses, 100 % sur ton téléphone, même sans Internet.</div></div>
-  <div class="card mt" style="font-size:14px;line-height:1.55">✍️ <b>10 secondes par dépense</b> avec le bouton +<br>🔥 Garde ta <b>série</b> de jours<br>🎁 Coffre, quiz et défis pour gagner des <b>XP</b><br>💳 Vois ce qui part par <b>Wave, Orange Money, Moov…</b><br>💾 Exporte en <b>Excel</b> ou <b>PDF</b> quand tu veux</div>
-  <div class="lbl">Ton prénom</div><input class="field" id="oname" value="${esc(S.profile.name)}"><div class="lbl">Salaire net mensuel (F)</div><input class="field" id="osal" inputmode="numeric" value="${S.profile.salary}">
-  <div class="lbl" style="margin-top:16px">💰 Ce que tu as en main aujourd'hui (hors épargne)</div>${walletInputs({})}
-  <div style="height:14px"></div><button class="btn" id="ogo">C'est parti 🚀</button><div style="height:8px"></div><button class="btn sec" id="opin">🔒 Protéger par un code (recommandé)</button>`);
-  const fin=()=>{S.profile.name=$("#oname").value.trim()||"Clément";S.profile.salary=+$("#osal").value.replace(/\D/g,"")||0;const st=readWallets();S.wallets={start:st,startDate:today(),startTs:Date.now()};S.settings.onboarded=true;save();closeSheet();render()};
-  $("#ogo").onclick=()=>{fin();confetti()};$("#opin").onclick=()=>{fin();setupPin()}}
+const BUD_PCT={"Alimentation":.22,"Transport":.10,"Logement & maison":.18,"Communication & digital":.06,"Habillement & beauté":.03,"Santé":.03,"Formation & carrière":.02,"Religion & dons":.02,"Loisirs & sorties":.04,"Famille & proches":.03,"Imprévus":.03,"Frais financiers":.01,"Impôts & administratif":.01};
+function proposeBudgets(inc){const o={};for(const c of CATS)o[c[0]]=Math.round((BUD_PCT[c[0]]||0)*inc/500)*500;return o}
+const POT_IDEAS=[["📱","Téléphone",150000],["💻","Ordinateur",300000],["🧺","Machine à laver",100000],["📺","TV connectée",100000],["🎮","Console de jeux",150000],["🏍️","Moto",500000],["✈️","Voyage",200000],["🏠","Caution logement",150000],["🎓","Formation",100000]];
+let W=null;
+function onboarding(){W={step:0,name:"",salary:"",other:"",payday:"",wallets:{},rate:20,budgets:null,pots:[]};drawOnb()}
+function drawOnb(){const N=6,st=W.step,dots=`<div class="steps">${[...Array(N)].map((_,i)=>`<i class="${i===st?"on":""}"></i>`).join("")}</div>`;let h="",next="Continuer";
+  const inc=(+W.salary||0)+(+W.other||0);
+  if(st===0){h=`<div class="center"><img src="icon-180.png?v=3" style="width:92px;height:92px;border-radius:26px;box-shadow:var(--shadow)"><h2 style="justify-content:center;margin-top:12px">Bienvenue dans Mon Argent 👋</h2><div class="muted" style="font-size:14px">Ton suivi de dépenses 100 % sur ton téléphone, même sans Internet.</div></div>
+   <div class="card mt" style="font-size:14px;line-height:1.6">✍️ <b>10 secondes par dépense</b> avec le bouton +<br>👛 Tes <b>soldes</b> espèces, Wave, Orange Money, MTN, Moov…<br>📊 Budgets, bilan, analyses et graphiques<br>🎮 Série, coffres, quiz, défis et badges<br>🔒 Code et ${BIO}, exports Excel et PDF</div><div class="muted small center">Quelques questions (2 minutes) pour configurer l'app pour toi.</div>`;next="Commencer 🚀"}
+  if(st===1){h=`<h2>👤 Faisons connaissance</h2><div class="lbl">Ton prénom</div><input class="field" id="oName" placeholder="ex. Aya, Koffi…" value="${esc(W.name)}" autocomplete="given-name"><div class="muted small mt">Il sert seulement à personnaliser l'app. Rien ne quitte ton téléphone.</div>`}
+  if(st===2){h=`<h2>💵 Tes revenus</h2><div class="lbl">Salaire net mensuel (F)</div><input class="field" id="oSal" inputmode="numeric" placeholder="ex. 250000" value="${W.salary}">
+   <div class="lbl">Autres revenus réguliers par mois (F)</div><input class="field" id="oOth" inputmode="numeric" placeholder="0" value="${W.other}">
+   <div class="lbl">Jour de paie (1 à 31, facultatif)</div><input class="field" id="oPay" inputmode="numeric" placeholder="ex. 28" value="${W.payday}"><div class="muted small mt">Le jour de paie déclenche une petite animation et un rappel d'épargne 💸</div>`}
+  if(st===3){h=`<h2>👛 Ce que tu as en main aujourd'hui</h2><div class="small muted" style="line-height:1.5">Fais le tour de ton argent <b>maintenant</b> (hors épargne). Laisse vide les comptes que tu n'as pas.</div>${walletInputs(W.wallets)}<div class="card mt" style="margin-top:12px"><div class="row"><div class="mid"><b>Total disponible</b></div><div class="amt money" id="wTot">0 F</div></div></div>`}
+  if(st===4){if(!W.budgets)W.budgets=proposeBudgets(inc);const tb=Object.values(W.budgets).reduce((a,b)=>a+b,0),ep=Math.round(inc*W.rate/100),mg=inc-tb-ep;
+   h=`<h2>📊 Ton budget mensuel</h2><div class="lbl">Objectif d'épargne : <b id="oRv">${W.rate} %</b> (${F(ep)})</div><input type="range" id="oRate" min="5" max="40" step="5" value="${W.rate}">
+   ${inc?`<div class="muted small" style="margin:8px 0">Proposition calculée sur ton revenu de ${F(inc)}. Modifie librement.</div>${CATS.map(c=>`<div class="row"><div class="ic">${c[1]}</div><div class="mid"><b style="font-weight:600;font-size:13.5px">${esc(c[0])}</b></div><input class="field" data-ob="${esc(c[0])}" inputmode="numeric" value="${W.budgets[c[0]]||0}" style="width:105px;padding:7px 9px;text-align:right"></div>`).join("")}
+   <div class="card mt"><div class="row"><div class="mid"><b>Marge restante</b><small>revenu − budgets − épargne</small></div><div class="amt ${mg<0?"alert":"money"}" id="oMg">${F(mg)}</div></div></div>`:`<div class="card mt small">Tu n'as pas indiqué de revenu : tu pourras définir tes budgets plus tard dans ⚙️ → Budgets.</div>`}`}
+  if(st===5){h=`<h2>🎯 Tes projets d'achat</h2><div class="small muted" style="line-height:1.5">Une cagnotte par projet : tu mets de côté chaque mois et tu achètes cash, sans crédit. Touche une idée ou passe cette étape.</div>
+   <div class="chips mt">${POT_IDEAS.map((p,i)=>`<button class="chip ${W.pots.some(x=>x.name===p[1])?"on":""}" data-pi="${i}">${p[0]} ${p[1]}</button>`).join("")}</div>
+   ${W.pots.length?`<div class="lbl">Prix visé</div>${W.pots.map((p,i)=>`<div class="row"><div class="ic">${p.e}</div><div class="mid"><b>${esc(p.name)}</b></div><input class="field" data-pp="${i}" inputmode="numeric" value="${p.target}" style="width:115px;padding:7px 9px;text-align:right"></div>`).join("")}`:""}`;next="Terminer ✓"}
+  openSheet(dots+h+`<div style="height:14px"></div><button class="btn" id="oNext">${next}</button>${st>0?`<div style="height:8px"></div><button class="btn sec" id="oBack">‹ Retour</button>`:""}`);
+  const b=$("#sheetBody");
+  if(st===3){const upd=()=>{$("#wTot").textContent=F(Object.values(readWallets()).reduce((a,x)=>a+x,0))};b.querySelectorAll("[data-w]").forEach(i=>i.oninput=upd);upd()}
+  if(st===4){const rt=$("#oRate");rt.oninput=()=>{saveStep();drawOnb()};b.querySelectorAll("[data-ob]").forEach(i=>i.onchange=()=>{saveStep();drawOnb()})}
+  if(st===5){b.querySelectorAll("[data-pi]").forEach(x=>x.onclick=()=>{saveStep();const p=POT_IDEAS[+x.dataset.pi],k=W.pots.findIndex(q=>q.name===p[1]);if(k>=0)W.pots.splice(k,1);else W.pots.push({id:uid(),e:p[0],name:p[1],target:p[2],start:0});drawOnb()})}
+  if($("#oBack"))$("#oBack").onclick=()=>{saveStep();W.step--;drawOnb()};
+  $("#oNext").onclick=()=>{saveStep();if(st===1&&!W.name.trim()){toast("Indique ton prénom");return}if(st===2&&W.salary!==""&&inc!==((+W.salary||0)+(+W.other||0)))W.budgets=null;
+    if(st<5){W.step++;drawOnb();return}finishOnb()}}
+function saveStep(){const v=id=>{const e=$("#"+id);return e?e.value:null};const num=x=>String(+String(x).replace(/\D/g,"")||"");
+  if(W.step===1)W.name=v("oName")??W.name;
+  if(W.step===2){const os=W.salary,oo=W.other;W.salary=num(v("oSal"));W.other=num(v("oOth"));W.payday=num(v("oPay"));if(os!==W.salary||oo!==W.other)W.budgets=null}
+  if(W.step===3)W.wallets=readWallets();
+  if(W.step===4){const r=$("#oRate");if(r)W.rate=+r.value;document.querySelectorAll("#sheetBody [data-ob]").forEach(i=>W.budgets[i.dataset.ob]=+i.value.replace(/\D/g,"")||0)}
+  if(W.step===5)document.querySelectorAll("#sheetBody [data-pp]").forEach(i=>W.pots[+i.dataset.pp].target=+i.value.replace(/\D/g,"")||0)}
+function finishOnb(){const inc=(+W.salary||0)+(+W.other||0);
+  S.profile.name=W.name.trim();S.profile.salary=+W.salary||0;S.profile.other=+W.other||0;S.profile.payday=Math.min(31,+W.payday||0);S.profile.rate=W.rate/100;
+  S.budgets=W.budgets||proposeBudgets(inc);S.pots=W.pots.filter(p=>p.target>0);S.wallets={start:W.wallets,startDate:today(),startTs:Date.now()};S.settings.onboarded=true;save();rebuild();
+  openSheet(`<div class="center"><div style="font-size:56px">🎉</div><h2 style="justify-content:center">Tout est prêt, ${esc(S.profile.name)} !</h2><div class="muted small">Dernière étape conseillée : protège l'app avec un code.</div></div><div style="height:14px"></div><button class="btn" id="oPin">🔒 Créer mon code</button><div style="height:8px"></div><button class="btn sec" id="oLater">Plus tard</button>`);
+  confetti(180);$("#oPin").onclick=()=>{closeSheet();render();setupPin()};$("#oLater").onclick=()=>{closeSheet();render()}}
 function dailyNotif(){if(S.settings.notifDay===today()||!S.settings.onboarded)return;S.settings.notifDay=today();save();
   const s=monthStats(curYM()),bud=totalBudget();let txt;
   const negW=Object.entries(balances()).find(([w,v])=>v<0);
@@ -1338,6 +1395,7 @@ function dailyNotif(){if(S.settings.notifDay===today()||!S.settings.onboarded)re
   setTimeout(()=>notify(txt),1400)}
 
 /* ================= DÉMARRAGE ================= */
+setTimeout(()=>{const sp=$("#splash");sp.classList.add("out");setTimeout(()=>sp.remove(),600)},1300);$("#splash").onclick=()=>$("#splash").classList.add("out");
 if(!S.wallets||!S.wallets.start){const first=S.entries.map(e=>e.date).sort()[0];S.wallets={start:{"Espèces":+S.profile.startCash||0},startDate:first?addDays(first,-1):today(),startTs:0};save()}
 applyTheme();buildLockpad();render();fxStart();
 if(S.settings.pin&&!sessionStorage.getItem("ma-unlocked"))showLock("unlock");
