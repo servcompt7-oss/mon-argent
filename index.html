@@ -287,7 +287,7 @@ input[type=range]{width:100%;accent-color:var(--money)}
 <script>
 "use strict";
 /* ================= RÉFÉRENTIEL ================= */
-const KEY="monargent.v1";const VERSION="3.0.2";
+const KEY="monargent.v1";const VERSION="3.0.3";
 const BASE_CATS=[
  ["Alimentation","🍽️","#2F9E77"],["Transport","🚌","#6F9FA8"],["Logement & maison","🏠","#34526B"],["Communication & digital","📱","#5B8DBE"],
  ["Habillement & beauté","👕","#8E7CC3"],["Santé","🩺","#D98C8C"],["Formation & carrière","💼","#4E7E88"],["Religion & dons","🙏","#B59A5B"],
@@ -1367,7 +1367,11 @@ function buildLockpad(){$("#lockpad").innerHTML=["1","2","3","4","5","6","7","8"
   $("#lockpad").querySelectorAll("[data-p]").forEach(b=>b.onclick=()=>pinKey(b.dataset.p))}
 function showLock(mode,title){pinMode=mode;pinBuf="";$("#lockTitle").textContent=title||(mode==="unlock"?"Entre ton code":mode==="set1"?"Choisis un code à 4 chiffres":mode==="set2"?"Confirme ton code":"Confirme avec ton code");
   $("#lockForgot").style.display=mode==="unlock"?"block":"none";$("#lockCancel").style.display=mode==="confirm"||mode.startsWith("set")?"block":"none";
-  $("#lockFace").style.display=(mode==="unlock"||mode==="confirm")&&S.settings.face?"block":"none";dots();$("#lock").classList.add("on")}
+  $("#lockFace").style.display=(mode==="unlock"||mode==="confirm")&&S.settings.face?"block":"none";dots();$("#lock").classList.add("on");
+  /* Face ID / empreinte lancé tout seul (le code reste en secours) */
+  if((mode==="unlock"||mode==="confirm")&&S.settings.face&&S.settings.faceAuto!==false){const sp=document.getElementById("splash");const wait=sp&&!sp.classList.contains("out")?1500:350;const myMode=mode;clearTimeout(faceAutoT);
+    faceAutoT=setTimeout(async()=>{if(faceBusy||!$("#lock").classList.contains("on")||pinMode!==myMode||document.hidden)return;faceBusy=true;const ok=await faceCheck();faceBusy=false;if(ok&&$("#lock").classList.contains("on"))unlockOK()},wait)}}
+let faceAutoT=0,faceBusy=false;
 function hideLock(){$("#lock").classList.remove("on")}
 function dots(){[...$("#dots").children].forEach((d,i)=>d.classList.toggle("f",i<pinBuf.length))}
 function unlockOK(){fails=0;hideLock();sessionStorage.setItem("ma-unlocked","1");if(pinMode==="confirm"&&lockCb){const cb=lockCb;lockCb=null;cb()}}
@@ -1380,7 +1384,7 @@ async function pinKey(k){if(Date.now()<lockUntil){$("#lockTitle").textContent="P
 function err(){const d=$("#dots");d.classList.add("err");setTimeout(()=>{d.classList.remove("err");pinBuf="";dots()},420)}
 function setupPin(){showLock("set1")}
 $("#lockFace").textContent=(IS_IOS?"🙂 ":"👆 ")+BIO;
-$("#lockFace").onclick=async()=>{if(await faceCheck())unlockOK();else toast(BIO+" non reconnu : utilise ton code")};
+$("#lockFace").onclick=async()=>{if(faceBusy)return;faceBusy=true;const ok=await faceCheck();faceBusy=false;if(ok)unlockOK();else toast(BIO+" non reconnu : utilise ton code")};
 $("#lockCancel").onclick=()=>{lockCb=null;hideLock()};
 $("#lockForgot").onclick=()=>{alert("Par sécurité, un code oublié ne peut pas être récupéré. Solution : « Tout effacer » puis restaurer ta dernière sauvegarde.");if(confirm("Tout effacer maintenant ?")&&confirm("Confirmes-tu l'effacement de toutes les données de l'app ?")){localStorage.removeItem(KEY);sessionStorage.clear();location.reload()}};
 /* ---- contrôle de solde avant une sortie d'argent ---- */
