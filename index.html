@@ -248,6 +248,59 @@ input[type=range]{width:100%;accent-color:var(--money)}
 #splash small{opacity:.8;margin-top:6px;font-size:13px;animation:rise .6s .4s both}
 .steps{display:flex;gap:6px;justify-content:center;margin:2px 0 14px}.steps i{width:8px;height:8px;border-radius:8px;background:var(--line);transition:all .3s}.steps i.on{width:22px;background:var(--money)}
 @media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
+/* ================= v3.2 : Liquid Glass + animations ================= */
+:root{--spring:cubic-bezier(.34,1.42,.5,1);--soft:cubic-bezier(.22,1,.36,1);--gx:0;--gy:0;
+ --lg-bg:rgba(255,255,255,.46);--lg-bd:rgba(255,255,255,.7);--lg-hi:rgba(255,255,255,.9);--lg-lo:rgba(255,255,255,.2);--lg-sh:0 10px 34px rgba(20,40,60,.14)}
+:root.dark{--lg-bg:rgba(28,38,48,.5);--lg-bd:rgba(255,255,255,.14);--lg-hi:rgba(255,255,255,.22);--lg-lo:rgba(255,255,255,.05);--lg-sh:0 12px 36px rgba(0,0,0,.45)}
+.lg{background:var(--lg-bg);backdrop-filter:blur(24px) saturate(190%);-webkit-backdrop-filter:blur(24px) saturate(190%);border:1px solid var(--lg-bd);box-shadow:inset 0 1px 1px var(--lg-hi),inset 0 -1px 1px var(--lg-lo),var(--lg-sh)}
+/* barre d'onglets flottante (capsule de verre) */
+nav.tabs{left:12px;right:12px;bottom:calc(var(--safe-b) + 8px);max-width:456px;margin:0 auto;border-radius:32px;padding:6px 8px;border:1px solid var(--lg-bd);background:var(--lg-bg);backdrop-filter:blur(26px) saturate(200%);-webkit-backdrop-filter:blur(26px) saturate(200%);box-shadow:inset 0 1px 1px var(--lg-hi),inset 0 -1px 1px var(--lg-lo),var(--lg-sh)}
+nav.tabs::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(calc(115deg + var(--gx) * 1.2deg),rgba(255,255,255,.55),rgba(255,255,255,0) 36%,rgba(255,255,255,0) 68%,rgba(255,255,255,.22));mix-blend-mode:soft-light}
+nav.tabs .lens{position:absolute;top:6px;bottom:6px;left:0;width:0;border-radius:26px;z-index:0;pointer-events:none;opacity:0;background:color-mix(in srgb,var(--primary) 13%,rgba(255,255,255,.4));box-shadow:inset 0 1px 1px var(--lg-hi),inset 0 0 0 1px rgba(255,255,255,.3),0 2px 10px rgba(20,40,60,.08);transition:left .55s var(--spring),width .55s var(--spring),opacity .3s}
+:root.dark nav.tabs .lens{background:rgba(255,255,255,.14)}:root.dark nav.tabs button.on{color:#fff}
+nav.tabs button{position:relative;z-index:1;-webkit-tap-highlight-color:transparent}
+nav.tabs button.on .i{animation:tabPop .55s var(--spring) both}
+@keyframes tabPop{0%{transform:scale(.78)}55%{transform:translateY(-3px) scale(1.2)}100%{transform:translateY(-2px) scale(1.08)}}
+nav.tabs .fab{position:relative;z-index:2;border-radius:50%;margin-top:-28px;box-shadow:inset 0 1px 2px rgba(255,255,255,.75),inset 0 -3px 6px rgba(0,0,0,.14),0 10px 26px color-mix(in srgb,var(--money) 45%,transparent);transition:transform .5s var(--spring)}
+nav.tabs .fab::after{content:"";position:absolute;inset:3px 10px auto;height:42%;border-radius:40px 40px 50% 50%;background:linear-gradient(rgba(255,255,255,.55),rgba(255,255,255,0));pointer-events:none}
+nav.tabs .fab:active{transform:scale(.88)}
+body.sheet-open nav.tabs .fab{transform:rotate(45deg) scale(.92)}
+.app{padding-bottom:calc(var(--safe-b) + 112px)}
+/* boutons ronds de l'en-tête et sélecteurs en verre */
+.iconbtn{background:var(--lg-bg);backdrop-filter:blur(20px) saturate(180%);-webkit-backdrop-filter:blur(20px) saturate(180%);border:1px solid var(--lg-bd);box-shadow:inset 0 1px 1px var(--lg-hi),var(--lg-sh);border-radius:15px;transition:transform .45s var(--spring)}
+.iconbtn:active{transform:scale(.88)}
+/* feuilles qui montent du bas */
+.sheet{background:color-mix(in srgb,var(--bg) 84%,transparent);backdrop-filter:blur(34px) saturate(180%);-webkit-backdrop-filter:blur(34px) saturate(180%);border-top:1px solid var(--lg-bd);box-shadow:inset 0 1px 1px var(--lg-hi),0 -12px 44px rgba(10,20,30,.2);transition:transform .52s var(--soft)}
+.grab{background:color-mix(in srgb,var(--muted) 45%,transparent);width:38px}
+.overlay{transition:opacity .35s var(--soft),backdrop-filter .35s;backdrop-filter:blur(0px);-webkit-backdrop-filter:blur(0px)}
+.overlay.on{backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
+.sheet.on #sheetBody>*{animation:rise .5s var(--soft) both}
+.sheet.on #sheetBody>*:nth-child(2){animation-delay:.03s}.sheet.on #sheetBody>*:nth-child(3){animation-delay:.06s}.sheet.on #sheetBody>*:nth-child(4){animation-delay:.09s}.sheet.on #sheetBody>*:nth-child(n+5){animation-delay:.12s}
+/* message et notification en verre */
+.toast{background:color-mix(in srgb,var(--text) 80%,transparent);backdrop-filter:blur(22px) saturate(180%);-webkit-backdrop-filter:blur(22px) saturate(180%);border:1px solid rgba(255,255,255,.18);box-shadow:inset 0 1px 1px rgba(255,255,255,.25),0 10px 30px rgba(0,0,0,.22);border-radius:20px;transition:transform .55s var(--spring),visibility .55s}
+.toast.on{transition:transform .55s var(--spring),visibility 0s}
+.notif{background:var(--lg-bg)!important;backdrop-filter:blur(26px) saturate(190%);-webkit-backdrop-filter:blur(26px) saturate(190%);border:1px solid var(--lg-bd);box-shadow:inset 0 1px 1px var(--lg-hi),var(--lg-sh)!important}
+/* transitions d'écran et entrée en cascade */
+.screen.on{animation:screenIn .45s var(--soft) both}
+@keyframes screenIn{from{opacity:0;transform:translateY(10px) scale(.992)}to{opacity:1;transform:none}}
+.screen.on>*:nth-child(2){animation-delay:.04s}.screen.on>*:nth-child(3){animation-delay:.08s}.screen.on>*:nth-child(4){animation-delay:.12s}.screen.on>*:nth-child(5){animation-delay:.16s}.screen.on>*:nth-child(n+6){animation-delay:.2s}
+.chip{transition:transform .4s var(--spring),background .2s,border-color .2s}.chip:active{transform:scale(.93)}
+.btn{transition:transform .4s var(--spring),box-shadow .2s}.btn:active{transform:scale(.96)}
+.row{transition:background .2s}.row:active{background:color-mix(in srgb,var(--primary) 7%,transparent)}
+.statusbar{background:color-mix(in srgb,var(--bg) 70%,transparent);backdrop-filter:blur(18px) saturate(180%);-webkit-backdrop-filter:blur(18px) saturate(180%)}
+/* style « Liquid Glass » : le contenu aussi devient du verre */
+:root.st-glass body::before{content:"";position:fixed;inset:-25%;z-index:0;pointer-events:none;
+ background:radial-gradient(38% 30% at 18% 22%,color-mix(in srgb,var(--heroB) 55%,transparent),transparent 70%),radial-gradient(34% 28% at 82% 30%,color-mix(in srgb,var(--lav) 50%,transparent),transparent 70%),radial-gradient(40% 32% at 30% 78%,color-mix(in srgb,var(--money) 38%,transparent),transparent 70%),radial-gradient(30% 26% at 80% 82%,color-mix(in srgb,var(--primary) 40%,transparent),transparent 70%);
+ animation:aurora 38s ease-in-out infinite alternate;will-change:transform}
+@keyframes aurora{0%{transform:translate3d(0,0,0) rotate(0)}50%{transform:translate3d(4%,-3%,0) rotate(8deg)}100%{transform:translate3d(-4%,3%,0) rotate(-6deg)}}
+:root.dark.st-glass body::before{opacity:.55}
+:root.st-glass .card,:root.st-glass .kpi{position:relative;background:linear-gradient(150deg,color-mix(in srgb,var(--card) 60%,transparent),color-mix(in srgb,var(--card) 32%,transparent));backdrop-filter:blur(26px) saturate(190%);-webkit-backdrop-filter:blur(26px) saturate(190%);border:1px solid var(--lg-bd);box-shadow:inset 0 1px 1px var(--lg-hi),inset 0 -1px 1px var(--lg-lo),inset 0 0 24px rgba(255,255,255,.07),var(--lg-sh)}
+:root.st-glass .card::after,:root.st-glass .kpi::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:radial-gradient(130% 70% at calc(18% + var(--gx) * 1.2%) calc(-10% + var(--gy) * .4%),rgba(255,255,255,.42),rgba(255,255,255,0) 58%);mix-blend-mode:soft-light}
+:root.st-glass .hero{box-shadow:inset 0 1px 1px rgba(255,255,255,.45),inset 0 -1px 1px rgba(255,255,255,.12),0 14px 40px color-mix(in srgb,var(--heroA) 35%,transparent)}
+:root.st-glass .hero::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(calc(120deg + var(--gx) * 1.5deg),rgba(255,255,255,.28),rgba(255,255,255,0) 40%,rgba(255,255,255,0) 75%,rgba(255,255,255,.12))}
+:root.st-glass .field,:root.st-glass .chip{background:color-mix(in srgb,var(--card) 55%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-color:var(--lg-bd)}
+@media (prefers-reduced-motion:reduce){:root.st-glass body::before{animation:none}nav.tabs .lens{transition:none}}
 </style>
 </head>
 <body>
@@ -266,7 +319,7 @@ input[type=range]{width:100%;accent-color:var(--money)}
   <section class="screen" id="s-games"></section>
   <section class="screen" id="s-page"></section>
 </div>
-<nav class="tabs">
+<nav class="tabs"><span class="lens" id="tabLens"></span>
   <button data-tab="home" class="on"><span class="i">🏠</span>Accueil</button>
   <button data-tab="journal"><span class="i">📒</span>Journal</button>
   <button class="fab" id="fab" aria-label="Ajouter">+</button>
@@ -287,7 +340,7 @@ input[type=range]{width:100%;accent-color:var(--money)}
 <script>
 "use strict";
 /* ================= RÉFÉRENTIEL ================= */
-const KEY="monargent.v1";const VERSION="3.0.3";
+const KEY="monargent.v1";const VERSION="3.2";
 const BASE_CATS=[
  ["Alimentation","🍽️","#2F9E77"],["Transport","🚌","#6F9FA8"],["Logement & maison","🏠","#34526B"],["Communication & digital","📱","#5B8DBE"],
  ["Habillement & beauté","👕","#8E7CC3"],["Santé","🩺","#D98C8C"],["Formation & carrière","💼","#4E7E88"],["Religion & dons","🙏","#B59A5B"],
@@ -401,7 +454,7 @@ const THEMES={
  rose:{n:"Rose poudré",p:"#8A4F63",s:"#D59AAE",m:"#3E9E7F",a:"#74404F",b:"#C07A93",bg:"#FBF2F4"},
  graphite:{n:"Graphite",p:"#3A3F45",s:"#8A939C",m:"#2F9E77",a:"#2A2E33",b:"#5B636B",bg:"#F3F4F5"},
  minuit:{n:"Minuit",p:"#7FA6C4",s:"#4E7E88",m:"#3FC08F",a:"#0E1A2B",b:"#26476B",bg:"#0B121A",dark:true}};
-const STYLES=[["cards","Cartes"],["glass","Verre"],["minimal","Minimal"],["neon","Néon"]];
+const STYLES=[["glass","Liquid Glass ✨"],["cards","Cartes"],["minimal","Minimal"],["neon","Néon"]];
 const HOME_SECTIONS=[["festive","🎉 Animation des fêtes"],["wallets","👛 Mes comptes"],["tip","💡 Conseil du jour"],["streak","🔥 Série"],["level","🏆 Niveau"],["pays","💳 Moyens de paiement"],["budgets","📊 Budgets"],["invest","📈 Investissements"],["pots","🛍️ Cagnottes"],["loans","🤝 Prêts"],["recent","🕒 Dernières opérations"]];
 
 /* ================= ÉTAT ================= */
@@ -409,7 +462,7 @@ function defaultState(){return{v:2,profile:{name:"",salary:0,other:0,startCash:0
  budgets:{...DEFAULT_BUDGET},entries:[],loans:[],customCats:[],customSubs:[],
  pots:[],
  xp:{quiz:0,chest:0,guess:0,defis:0},games:{},defisDone:{},
- settings:{pin:null,face:null,theme:"auto",palette:"ardoise",style:"cards",lastBackup:null,onboarded:false,fx:true,bigThr:15000,home:HOME_SECTIONS.map(s=>[s[0],true]),festDismiss:"",notifDay:""}}}
+ settings:{pin:null,face:null,theme:"auto",palette:"ardoise",style:"glass",lastBackup:null,onboarded:false,fx:true,bigThr:15000,home:HOME_SECTIONS.map(s=>[s[0],true]),festDismiss:"",notifDay:""}}}
 let S;
 try{S=JSON.parse(localStorage.getItem(KEY))||defaultState()}catch(e){S=defaultState()}
 S=Object.assign(defaultState(),S);S.settings=Object.assign(defaultState().settings,S.settings);S.profile=Object.assign(defaultState().profile,S.profile);
@@ -535,8 +588,8 @@ function confetti(n=140,cols){const c=$("#confetti"),x=c.getContext("2d");c.widt
   let t=0;(function f(){x.clearRect(0,0,innerWidth,innerHeight);for(const p of P){p.vy+=.32;p.x+=p.vx;p.y+=p.vy;p.a+=p.va;x.save();x.translate(p.x,p.y);x.rotate(p.a);x.fillStyle=p.c;x.globalAlpha=Math.max(0,1-t/110);x.fillRect(-p.r/2,-p.r/3,p.r,p.r*.6);x.restore()}if(++t<115)requestAnimationFrame(f);else x.clearRect(0,0,innerWidth,innerHeight)})()}
 function coinBurst(){for(let i=0;i<5;i++){const s=document.createElement("div");s.className="coin";s.textContent=["🪙","💰","✨"][i%3];s.style.left=(innerWidth/2-14+(i-2)*34)+"px";s.style.bottom=(90+Math.random()*30)+"px";s.style.animationDelay=(i*70)+"ms";document.body.appendChild(s);setTimeout(()=>s.remove(),1300)}}
 function countUp(el,to,suffix=" F"){if(!el)return;const d=700,t0=performance.now();(function f(t){const k=Math.min(1,(t-t0)/d),v=to*(1-Math.pow(1-k,3));el.textContent=fmt(v)+suffix;if(k<1)requestAnimationFrame(f)})(t0)}
-function openSheet(html){$("#sheetBody").innerHTML=html;$("#sheet").classList.add("on");$("#overlay").classList.add("on");$("#sheet").scrollTop=0}
-function closeSheet(){$("#sheet").classList.remove("on");$("#overlay").classList.remove("on")}
+function openSheet(html){$("#sheetBody").innerHTML=html;$("#sheet").classList.add("on");$("#overlay").classList.add("on");$("#sheet").scrollTop=0;document.body.classList.add("sheet-open")}
+function closeSheet(){$("#sheet").classList.remove("on");$("#overlay").classList.remove("on");document.body.classList.remove("sheet-open")}
 $("#overlay").onclick=closeSheet;
 function bar(p,col){return`<div class="bar"><i style="width:0;background:${col||"var(--money)"}" data-w="${Math.min(100,Math.max(0,p*100)).toFixed(1)}"></i></div>`}
 function animateBars(root){requestAnimationFrame(()=>requestAnimationFrame(()=>root.querySelectorAll(".bar>i[data-w]").forEach(i=>i.style.width=i.dataset.w+"%")))}
@@ -557,7 +610,9 @@ function shade(hex,p){const n=parseInt(hex.slice(1),16);let r=n>>16,g=n>>8&255,b
 let tab="home";
 document.querySelectorAll("nav.tabs [data-tab]").forEach(b=>b.onclick=()=>go(b.dataset.tab));
 function go(t){tab=t;document.querySelectorAll("nav.tabs [data-tab]").forEach(b=>b.classList.toggle("on",b.dataset.tab===t));
-  document.querySelectorAll(".screen").forEach(s=>s.classList.remove("on"));$("#s-"+t).classList.add("on");render();scrollTo(0,0)}
+  document.querySelectorAll(".screen").forEach(s=>s.classList.remove("on"));$("#s-"+t).classList.add("on");render();scrollTo(0,0);moveLens()}
+function moveLens(){const L=$("#tabLens");if(!L)return;const on=document.querySelector("nav.tabs [data-tab].on");if(!on){L.style.opacity=0;return}const nb=on.parentElement.getBoundingClientRect(),r=on.getBoundingClientRect();L.style.left=(r.left-nb.left+3)+"px";L.style.width=(r.width-6)+"px";L.style.opacity=1}
+addEventListener("resize",()=>moveLens());setTimeout(moveLens,60);
 $("#fab").onclick=()=>{haptic();openAdd()};
 $("#btnSettings").onclick=()=>page("settings");
 function render(){header();if(tab==="home")renderHome();if(tab==="journal")renderJournal();if(tab==="stats")renderStats();if(tab==="games")renderGames();if(tab==="page")renderPage()}
@@ -638,7 +693,8 @@ function fxLoop(t){const x=FX.x,dt=Math.min(3,(t-FX.last)/16.7);FX.last=t;x.clea
   FX.raf=requestAnimationFrame(fxLoop)}
 document.addEventListener("visibilitychange",()=>{if(document.hidden)cancelAnimationFrame(FX.raf);else fxStart()});
 /* mouvement du téléphone */
-function onTilt(e){if(e.gamma!=null){if(!FX.motionGranted){FX.motionGranted=true;const m=$("#festMv");if(m)m.remove()}}FX.tx=Math.max(-45,Math.min(45,e.gamma||0));FX.ty=Math.max(-45,Math.min(45,(e.beta||0)-45))}
+function onTilt(e){if(e.gamma!=null){if(!FX.motionGranted){FX.motionGranted=true;const m=$("#festMv");if(m)m.remove()}}FX.tx=Math.max(-45,Math.min(45,e.gamma||0));FX.ty=Math.max(-45,Math.min(45,(e.beta||0)-45));
+  if(!FX.glassQ){FX.glassQ=1;requestAnimationFrame(()=>{FX.glassQ=0;const r=document.documentElement.style;r.setProperty("--gx",(FX.tx/45*20).toFixed(1));r.setProperty("--gy",(FX.ty/45*20).toFixed(1))})}}
 function motionOn(){return S.settings.motion==="on"}
 async function enableMotion(){try{if(typeof DeviceOrientationEvent!=="undefined"&&typeof DeviceOrientationEvent.requestPermission==="function"){const r=await DeviceOrientationEvent.requestPermission();if(r!=="granted"){toast("Mouvement refusé (réglable dans Safari)");return}}
   addEventListener("deviceorientation",onTilt);S.settings.motion="on";save();toast("📱 Incline ton téléphone pour faire bouger l'animation !");render()}catch(e){toast("Mouvement non disponible ici")}}
@@ -1015,7 +1071,7 @@ function initCity(){const el=$("#city"),sc=$("#scene");const bars=[...sc.querySe
   let lx=0;el.addEventListener("pointerdown",e=>{dragging=true;lx=e.clientX;el.setPointerCapture(e.pointerId)});
   el.addEventListener("pointermove",e=>{if(!dragging)return;rz+=(e.clientX-lx)*.5;lx=e.clientX;sc.style.setProperty("--rz",rz+"deg")});
   el.addEventListener("pointerup",()=>dragging=false);
-  cancelAnimationFrame(cityRAF);(function spin(){if(!document.body.contains(sc))return;if(!dragging){rz+=.12+FX.tx*.004;sc.style.setProperty("--rz",rz+"deg")}cityRAF=requestAnimationFrame(spin)})()}
+  cancelAnimationFrame(cityRAF);(function spin(){if(!document.body.contains(sc)||tab!=="stats")return;if(document.hidden){cityRAF=requestAnimationFrame(spin);return}if(!dragging){rz+=.12+FX.tx*.004;sc.style.setProperty("--rz",rz+"deg")}cityRAF=requestAnimationFrame(spin)})()}
 
 /* ================= JEUX ================= */
 function renderGames(){const x=xpTotal(),li=level(x),nx=LEVELS[li+1],t=today();
@@ -1057,7 +1113,7 @@ function drawGuess(done){const box=$("#guessBox");const t=today(),from=addDays(t
 
 /* ================= PAGES ================= */
 let curPage=null;
-function page(p){curPage=p;tab="page";document.querySelectorAll("nav.tabs [data-tab]").forEach(b=>b.classList.remove("on"));document.querySelectorAll(".screen").forEach(s=>s.classList.remove("on"));$("#s-page").classList.add("on");renderPage();scrollTo(0,0)}
+function page(p){curPage=p;tab="page";document.querySelectorAll("nav.tabs [data-tab]").forEach(b=>b.classList.remove("on"));document.querySelectorAll(".screen").forEach(s=>s.classList.remove("on"));$("#s-page").classList.add("on");renderPage();scrollTo(0,0);moveLens()}
 function back(to){return`<button class="btn sm sec" id="pback" data-to="${to||"home"}" style="margin-bottom:12px">‹ Retour</button>`}
 function renderPage(){const el=$("#s-page");
   if(curPage==="budgets")renderBudgets(el);
@@ -1307,9 +1363,10 @@ function renderSettings(el){const lb=S.settings.lastBackup?new Date(S.settings.l
   <div class="card set" style="${due?"box-shadow:0 0 0 2px #E5484D inset,var(--shadow)":""}"><h3>💾 Sauvegarde de la semaine ${due?`<span class="pill" style="background:#FDE2E2;color:#C0392B">À faire</span>`:`<span class="pill" style="background:var(--moneyL);color:var(--money)">✅ À jour</span>`}</h3>
    <div class="muted small">Dernière sauvegarde : ${lb}. Tes données restent uniquement sur ce téléphone : garde ce fichier dans Fichiers, iCloud ou WhatsApp.</div><div style="height:10px"></div><button class="btn ${due?"":"sec"}" id="eJson">💾 Faire ma sauvegarde</button></div>
   <div class="card set"><h3>📤 Exports</h3>
-   <div class="row" id="eXlsMonth"><div class="ic">📗</div><div class="mid"><b>Excel du mois</b><small>Colonnes de l'onglet SAISIE de ton classeur</small></div><div>›</div></div>
-   <div class="row" id="eXlsAll"><div class="ic">📚</div><div class="mid"><b>Excel complet</b><small>Toutes les opérations + synthèse</small></div><div>›</div></div>
-   <div class="row" id="ePdf"><div class="ic">📄</div><div class="mid"><b>Relevé PDF du mois</b><small>Synthèse, catégories, moyens de paiement, détail</small></div><div>›</div></div>
+   <div class="row" id="eXlsMonth"><div class="ic">📗</div><div class="mid"><b>Excel du mois</b><small>Tableau de bord, graphiques, budgets, analyses, journal</small></div><div>›</div></div>
+   <div class="row" id="eXlsAll"><div class="ic">📚</div><div class="mid"><b>Excel complet</b><small>Tout l'historique : synthèse mois par mois, comptes, projets</small></div><div>›</div></div>
+   <div class="row" id="ePdf"><div class="ic">📄</div><div class="mid"><b>Rapport PDF du mois</b><small>Synthèse illustrée, budgets, comptes, analyses, journal</small></div><div>›</div></div>
+   <div class="row" id="ePdfAll"><div class="ic">📑</div><div class="mid"><b>Rapport PDF complet</b><small>Même rapport sur tout l'historique</small></div><div>›</div></div>
    <div class="row" id="iJson"><div class="ic">📥</div><div class="mid"><b>Restaurer une sauvegarde</b><small>Remplace les données actuelles</small></div><div>›</div></div></div>
   <div class="card set"><h3>🔒 Sécurité</h3>
    <div class="row" id="pinT"><div class="ic">🔑</div><div class="mid"><b>${S.settings.pin?"Changer le code":"Activer un code à 4 chiffres"}</b><small>${S.settings.pin?"Demandé à l'ouverture, après 1 min en arrière-plan et avant chaque export":"Recommandé : protège l'app et tes exports"}</small></div><div>›</div></div>
@@ -1335,7 +1392,7 @@ function renderSettings(el){const lb=S.settings.lastBackup?new Date(S.settings.l
   el.querySelectorAll("[data-prof]").forEach(i=>i.onchange=()=>{const k=i.dataset.prof;S.profile[k]=k==="name"?i.value.trim():(+i.value.replace(/[^\d]/g,"")||0);save();header();toast("✅ Enregistré")});
   const rt=$("#rate");rt.oninput=()=>$("#rv").textContent=rt.value+" %";rt.onchange=()=>{S.profile.rate=+rt.value/100;save()};
   $("#eXlsMonth").onclick=()=>secureExport("l'export Excel",()=>exportXlsx(curYM()));$("#eXlsAll").onclick=()=>secureExport("l'export Excel",()=>exportXlsx(null));
-  $("#ePdf").onclick=()=>secureExport("le relevé PDF",()=>exportPdf(curYM()));$("#eJson").onclick=()=>secureExport("la sauvegarde",exportBackup);$("#iJson").onclick=restoreFlow;
+  $("#ePdf").onclick=()=>secureExport("le rapport PDF",()=>exportPdf(curYM()));$("#ePdfAll").onclick=()=>secureExport("le rapport PDF",()=>exportPdf(null));$("#eJson").onclick=()=>secureExport("la sauvegarde",exportBackup);$("#iJson").onclick=restoreFlow;
   $("#pinT").onclick=()=>{if(S.settings.pin)requireAuth("changer le code",()=>setupPin());else setupPin()};
   if($("#pinOff"))$("#pinOff").onclick=()=>requireAuth("désactiver le code",()=>{S.settings.pin=null;S.settings.face=null;save();renderPage();toast("Code désactivé")});
   if($("#faceT"))$("#faceT").onclick=async()=>{if(S.settings.face){S.settings.face=null;save();renderPage();return}await registerFace();renderPage()};
@@ -1458,69 +1515,389 @@ function zip(files){const enc=new TextEncoder(),parts=[],cen=[];let off=0;
   return new Blob([...parts,...cen,new Uint8Array(e.buffer)],{type:"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"})}
 const xesc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])).replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g,"");
 function colL(i){let s="";i++;while(i){const m=(i-1)%26;s=String.fromCharCode(65+m)+s;i=Math.floor((i-1)/26)}return s}
-function sheetXml(rows,widths){const cols=widths?`<cols>${widths.map((w,i)=>`<col min="${i+1}" max="${i+1}" width="${w}" customWidth="1"/>`).join("")}</cols>`:"";
-  const body=rows.map((r,ri)=>`<row r="${ri+1}">${r.map((c,ci)=>{const ref=colL(ci)+(ri+1);if(c===null||c===undefined||c==="")return"";
-    if(typeof c==="object"&&c.d){const d=parseD(c.d),serial=Math.round((d-new Date(1899,11,30))/864e5);return`<c r="${ref}" s="2"><v>${serial}</v></c>`}
-    if(typeof c==="object"&&"v"in c){return typeof c.v==="number"?`<c r="${ref}" s="${c.s}"><v>${c.v}</v></c>`:`<c r="${ref}" s="${c.s}" t="inlineStr"><is><t xml:space="preserve">${xesc(c.v)}</t></is></c>`}
-    if(typeof c==="number")return`<c r="${ref}" s="3"><v>${c}</v></c>`;
-    return`<c r="${ref}" t="inlineStr"><is><t xml:space="preserve">${xesc(c)}</t></is></c>`}).join("")}</row>`).join("");
-  return`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetViews><sheetView workbookViewId="0"><pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews>${cols}<sheetData>${body}</sheetData></worksheet>`}
-function buildXlsx(sheets){const styles=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><numFmts count="2"><numFmt numFmtId="164" formatCode="dd/mm/yyyy"/><numFmt numFmtId="165" formatCode="#,##0"/></numFmts><fonts count="3"><font><sz val="11"/><name val="Calibri"/></font><font><b/><sz val="11"/><color rgb="FFFFFFFF"/><name val="Calibri"/></font><font><b/><sz val="11"/><color rgb="FF2F9E77"/><name val="Calibri"/></font></fonts><fills count="3"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FF34526B"/><bgColor indexed="64"/></patternFill></fill></fills><borders count="1"><border><left/><right/><top/><bottom/><diagonal/></border></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="5"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/><xf numFmtId="0" fontId="1" fillId="2" borderId="0" xfId="0" applyFont="1" applyFill="1"/><xf numFmtId="164" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1"/><xf numFmtId="165" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1"/><xf numFmtId="165" fontId="2" fillId="0" borderId="0" xfId="0" applyNumberFormat="1" applyFont="1"/></cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>`;
-  const files=[["[Content_Types].xml",`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/>${sheets.map((s,i)=>`<Override PartName="/xl/worksheets/sheet${i+1}.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>`).join("")}</Types>`],
-   ["_rels/.rels",`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>`],
-   ["xl/workbook.xml",`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets>${sheets.map((s,i)=>`<sheet name="${xesc(s.name)}" sheetId="${i+1}" r:id="rId${i+1}"/>`).join("")}</sheets></workbook>`],
-   ["xl/_rels/workbook.xml.rels",`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">${sheets.map((s,i)=>`<Relationship Id="rId${i+1}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet${i+1}.xml"/>`).join("")}<Relationship Id="rId${sheets.length+1}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>`],
-   ["xl/styles.xml",styles],...sheets.map((s,i)=>["xl/worksheets/sheet"+(i+1)+".xml",sheetXml(s.rows,s.widths)])];
-  return zip(files)}
-async function exportXlsx(k){const L=(k?inMonth(k):[...S.entries]).sort((a,b)=>sortKey(a).localeCompare(sortKey(b)));if(!L.length){toast("Aucune opération à exporter");return}
-  const H=t=>({v:t,s:1});
-  const saisie=[[H("Date"),H("Sous-catégorie"),H("Montant (FCFA)"),H("Moyen de paiement"),H("Note"),H("Catégorie"),H("Type"),H("Besoin / Envie"),H("Heure"),H("Modifiée le")],...L.map(e=>{const i=info(e.sub);const pn=x=>x==="Carte bancaire"||x==="Virement"?x:wn(x);return[{d:e.date},e.sub,+e.amount,(e.pay?pn(e.pay):"")+(e.to?" → "+pn(e.to):""),e.note||"",i.cat,i.type,i.nature,e.time||"",e.edited?new Date(e.edited).toLocaleString("fr-FR"):""]})];
+/* ================= EXPORTS v3 : rapport complet Excel + PDF ================= */
+const HELV={"r":[278,278,355,556,556,889,667,191,333,333,389,584,278,333,278,278,556,556,556,556,556,556,556,556,556,556,278,278,584,584,584,556,1015,667,667,722,722,667,611,778,722,278,500,667,556,833,722,778,667,778,722,667,611,722,667,944,667,667,611,278,278,278,469,556,333,556,556,500,556,556,278,556,556,222,222,500,222,833,556,556,556,556,333,500,278,556,500,722,500,500,500,334,260,334,584,556,556,556,222,556,333,1000,556,556,333,1000,667,333,1000,556,611,556,556,222,222,333,333,350,556,1000,333,1000,500,333,944,556,500,667,278,333,556,556,556,556,260,556,333,737,370,556,584,333,737,333,400,584,333,333,333,556,537,278,333,333,365,556,834,834,834,611,667,667,667,667,667,667,1000,722,667,667,667,667,278,278,278,278,722,722,778,778,778,778,778,584,778,722,722,722,722,667,667,611,556,556,556,556,556,556,889,500,556,556,556,556,278,278,278,278,556,556,556,556,556,556,556,584,611,556,556,556,556,500,556,500],"b":[278,333,474,556,556,889,722,238,333,333,389,584,278,333,278,278,556,556,556,556,556,556,556,556,556,556,333,333,584,584,584,611,975,722,722,722,722,667,611,778,722,278,556,722,611,833,722,778,667,778,722,667,611,722,667,944,667,667,611,333,278,333,584,556,333,556,611,556,611,556,333,611,611,278,278,556,278,889,611,611,611,611,389,556,333,611,556,778,556,556,500,389,280,389,584,556,556,556,278,556,500,1000,556,556,333,1000,667,333,1000,556,611,556,556,278,278,500,500,350,556,1000,333,1000,556,333,944,556,500,667,278,333,556,556,556,556,280,556,333,737,370,556,584,333,737,333,400,584,333,333,333,611,556,278,333,333,365,556,834,834,834,611,722,722,722,722,722,722,1000,722,667,667,667,667,278,278,278,278,722,722,778,778,778,778,778,584,778,722,722,722,722,667,667,611,556,556,556,556,556,556,889,556,556,556,556,556,278,278,278,278,611,611,611,611,611,611,611,584,611,611,611,611,611,556,611,556]};
+const XC={ink:"26323B",slate:"34526B",teal:"6F9FA8",money:"2F9E77",alert:"C0605A",amber:"C9733A",gold:"B8942E",lav:"8E7CC3",mute:"7C8A94",line:"DCE3E8",soft:"F3F6F8",soft2:"E9F1F3",white:"FFFFFF"};
+const LVL_TXT=["Excellent","Dans le rythme","Vigilance","Attention","Budget dépassé"];
+const LVL_COL=["2F9E77","3A9A86","B8942E","C9733A","B9443F"];
+const LVL_BG=["E3F4EC","E3F1EE","F8F0D9","F9E6D9","F6DEDC"];
+const pn=x=>!x?"":x==="Carte bancaire"||x==="Virement"?x:wn(walletOf(x));
+const dFR=d=>d.split("-").reverse().join("/");
+const pctS=v=>(isFinite(v)?Math.round(v*100):0)+" %";
+const catColor=c=>{const f=CATS.find(x=>x[0]===c);return(f&&f[2]||"#7C8A94").replace("#","")};
+const WD=["Dimanche","Lundi","Mardi","Mercredi","Jeudi","Vendredi","Samedi"];
+
+/* ---------- analyse commune (Excel + PDF) ---------- */
+function reportData(k){
+  const all=[...S.entries].sort((a,b)=>sortKey(a).localeCompare(sortKey(b)));
+  const L=k?all.filter(e=>ym(e.date)===k):all;
   const months=[...new Set(L.map(e=>ym(e.date)))].sort();
-  const syn=[[H("Indicateur"),...months.map(m=>H(ymLabel(m))),H("Total")]];
-  const line=(lab,fn)=>{const vals=months.map(m=>fn(monthStats(m)));syn.push([lab,...vals,vals.reduce((a,b)=>a+b,0)])};
-  line("Revenus",s=>s.rev);line("Dépenses",s=>s.dep);line("Épargne nette",s=>s.epa);line("Investi",s=>s.inv);line("Récupéré (placements)",s=>s.ret);syn.push([]);syn.push([H("Dépenses par catégorie"),...months.map(()=>H("")),H("")]);
-  CATS.forEach(c=>line(c[1]+" "+c[0],s=>s.byCat[c[0]]||0));syn.push([]);syn.push([H("Sorties par moyen de paiement"),...months.map(()=>H("")),H("")]);
-  PAYS.forEach(([p])=>line(p,s=>s.byPay[p]||0));
-  const wsum=walletSummary(),sol=[[H("Compte"),H("Solde de départ"),H("Entrées"),H("Sorties"),H("Solde actuel")],...wsum.map(r=>[r.name,r.start,r.ins,r.outs,r.bal]),[H("TOTAL"),...["start","ins","outs","bal"].map(k2=>({v:wsum.reduce((a,r)=>a+r[k2],0),s:1}))],[],["Solde de départ saisi le "+S.wallets.startDate.split("-").reverse().join("/")+". Les transferts entre comptes sont inclus dans les entrées et sorties de chaque compte."]];
-  const blob=buildXlsx([{name:"SAISIE",rows:saisie,widths:[12,30,15,24,26,24,15,13,8,18]},{name:"SYNTHESE",rows:syn,widths:[34,...months.map(()=>15),15]},{name:"SOLDES",rows:sol,widths:[28,16,16,16,16]}]);
+  const lastM=k||months[months.length-1]||curYM();
+  const allMonths=[...new Set(all.map(e=>ym(e.date)))].sort().filter(m=>m<=lastM);
+  const evo=allMonths.slice(-12).map(m=>{const s=monthStats(m);return{m,lab:ymLabel(m),rev:s.rev,dep:s.dep,epa:s.epa,inv:s.inv,net:s.rev-s.dep-s.epa-s.inv+s.ret}});
+  const s=statsList(L),bud=totalBudget();
+  const nM=Math.max(1,months.length);
+  /* budget level (mois) */
+  const ms=monthStats(lastM),[yy,mm]=lastM.split("-").map(Number),dim=new Date(yy,mm,0).getDate();
+  const isCur=lastM===curYM(),dayN=isCur?+today().slice(8):dim,pt=dayN/dim;
+  const p=bud?ms.dep/bud:0,lv=ms.dep&&bud?budgetLevel(p,pt):-1;
+  const budRows=CATS.map(c=>{const b=+S.budgets[c[0]]||0,v=ms.byCat[c[0]]||0;return{cat:c[0],e:c[1],col:(c[2]||"#7C8A94").replace("#",""),b,v,rest:b-v,r:b?v/b:(v?9:0)}}).filter(r=>r.b||r.v);
+  const catRows=Object.entries(s.byCat).sort((a,b)=>b[1]-a[1]).map(([c,v])=>({cat:c,v,share:s.dep?v/s.dep:0,col:catColor(c),e:(CATS.find(x=>x[0]===c)||[])[1]||""}));
+  const subRows={};for(const e of L){const i=info(e.sub);if(i.type!=="Dépense")continue;const o=subRows[i.cat]=subRows[i.cat]||{};const r=o[e.sub]=o[e.sub]||{n:0,v:0,max:0};r.n++;r.v+= +e.amount;r.max=Math.max(r.max,+e.amount)}
+  const deps=L.filter(e=>info(e.sub).type==="Dépense");
+  const top=[...deps].sort((a,b)=>b.amount-a.amount).slice(0,10);
+  const wd=[0,0,0,0,0,0,0],wdN=[0,0,0,0,0,0,0];for(const e of deps){const d=parseD(e.date).getDay();wd[d]+= +e.amount}
+  const daysSet=new Set(L.map(e=>e.date));
+  const byDay={};for(const e of deps)byDay[e.date]=(byDay[e.date]||0)+ +e.amount;
+  let span=0;if(L.length){const a=parseD(L[0].date),b=parseD(L[L.length-1].date);span=Math.round((b-a)/864e5)+1}
+  const daysNoSpend=span?Math.max(0,span-Object.keys(byDay).length):0;
+  const maxDay=Object.entries(byDay).sort((a,b)=>b[1]-a[1])[0];
+  const wsum=walletSummary(),bal=wsum.reduce((a,r)=>a+r.bal,0);
+  const rate=s.rev?s.epa/s.rev:0,target=+S.profile.rate||.2;
+  const prev=k?monthStats(allMonths[allMonths.indexOf(k)-1]||"0000-00"):null;
+  const pots=S.pots.map(pp=>{const sv=potSaved(pp);return{e:pp.e||"🎯",name:pp.name,target:+pp.target||0,saved:sv,r:pp.target?sv/pp.target:0,status:pp.done?(pp.done.abandon?"Arrêté":"Acheté"+(pp.done.price?" ("+fmt(pp.done.price)+" F)":"")):"En cours"}});
+  const loans=S.loans.map(l=>({person:l.person,sens:l.sens,amount:+l.amount||0,repaid:+l.repaid||0,rest:Math.max(0,l.amount-l.repaid),due:l.due||"",late:l.amount>l.repaid&&l.due&&l.due<today()}));
+  /* observations automatiques */
+  const ins=[];const add=(t,lvx)=>ins.push({t,l:lvx});
+  if(lv>=0)add(`Budget du mois : ${Math.round(p*100)} % utilisé pour ${Math.round(pt*100)} % du mois écoulé (${LVL_TXT[lv]}).`,lv>=3?2:lv===2?1:0);
+  for(const r of budRows.filter(r=>r.b&&r.v>r.b).sort((a,b)=>(b.v-b.b)-(a.v-a.b)).slice(0,4))add(`${r.cat} : budget dépassé de ${F(r.v-r.b)} (${Math.round(r.r*100)} % du budget).`,2);
+  if(catRows[0])add(`Premier poste de dépense : ${catRows[0].cat}, ${pctS(catRows[0].share)} des dépenses (${F(catRows[0].v)}).`,catRows[0].share>.45?1:0);
+  if(s.rev)add(`Taux d'épargne : ${pctS(rate)} pour une cible de ${pctS(target)}${rate<target?` : il manque ${F(Math.round(target*s.rev-s.epa))} pour l'atteindre.`:". Objectif atteint, bravo."}`,rate<target?1:0);
+  if(s.dep&&s.env/s.dep>.3)add(`Les envies représentent ${pctS(s.env/s.dep)} des dépenses (${F(s.env)}). Au-delà de 30 %, c'est là qu'il est le plus facile d'économiser.`,1);
+  if(prev&&prev.dep){const v=(s.dep-prev.dep)/prev.dep;add(`Dépenses ${v>=0?"en hausse":"en baisse"} de ${Math.abs(Math.round(v*100))} % par rapport au mois précédent (${F(prev.dep)} → ${F(s.dep)}).`,v>.15?1:0)}
+  if(top[0])add(`Plus grosse dépense : ${top[0].sub} le ${dFR(top[0].date)} (${F(top[0].amount)}).`,0);
+  const wdMax=wd.indexOf(Math.max(...wd));if(s.dep)add(`Jour de la semaine le plus dépensier : ${WD[wdMax].toLowerCase()} (${F(wd[wdMax])}).`,0);
+  for(const r of wsum.filter(r=>r.bal<0))add(`${r.name} est en négatif (−${F(-r.bal)}) : une opération manque probablement. Fais le point sur ce compte.`,2);
+  if(span>=7)add(`${daysNoSpend} jour${daysNoSpend>1?"s":""} sans dépense sur ${span} jours suivis.`,0);
+  const owed=loans.filter(l=>l.sens==="Je prête").reduce((a,l)=>a+l.rest,0),owe=loans.filter(l=>l.sens!=="Je prête").reduce((a,l)=>a+l.rest,0);
+  if(owed)add(`On te doit encore ${F(owed)}${loans.some(l=>l.late&&l.sens==="Je prête")?" (dont des échéances dépassées)":""}.`,loans.some(l=>l.late)?1:0);
+  if(owe)add(`Tu dois encore ${F(owe)} à rembourser.`,1);
+  return{k,L,all,months,lastM,evo,s,bud,nM,ms,p,pt,lv,dim,dayN,budRows,catRows,subRows,deps,top,wd,byDay,span,daysNoSpend,maxDay,wsum,bal,rate,target,prev,pots,loans,ins,owed,owe,
+    period:k?ymLabel(k):(months.length?ymLabel(months[0])+" – "+ymLabel(months[months.length-1]):"—")}}
+
+/* ---------- moteur XLSX (styles, fusions, graphiques natifs) ---------- */
+function XLBook(){
+  const fonts=['<font><sz val="10"/><color rgb="FF26323B"/><name val="Calibri"/><family val="2"/></font>'],fills=['<fill><patternFill patternType="none"/></fill>','<fill><patternFill patternType="gray125"/></fill>'],borders=['<border><left/><right/><top/><bottom/><diagonal/></border>'],xfs=['<xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/>'];
+  const fk={},flk={},bk={},xk={};const NF={int:165,money:166,date:164,pct:167,signed:168,pct1:169};
+  const font=o=>{const x=`<font>${o.b?"<b/>":""}${o.i?"<i/>":""}<sz val="${o.sz||10}"/><color rgb="FF${o.c||XC.ink}"/><name val="Calibri"/><family val="2"/></font>`;if(fk[x]==null){fk[x]=fonts.length;fonts.push(x)}return fk[x]};
+  const fill=c=>{if(!c)return 0;const x=`<fill><patternFill patternType="solid"><fgColor rgb="FF${c}"/><bgColor indexed="64"/></patternFill></fill>`;if(flk[x]==null){flk[x]=fills.length;fills.push(x)}return flk[x]};
+  const border=t=>{if(!t)return 0;const s=c=>`<color rgb="FF${c}"/>`;const L=XC.line;
+    const x=t==="b"?`<border><left/><right/><top/><bottom style="thin">${s(L)}</bottom><diagonal/></border>`:t==="B"?`<border><left/><right/><top/><bottom style="medium">${s(XC.slate)}</bottom><diagonal/></border>`:t==="t"?`<border><left/><right/><top style="medium">${s(XC.slate)}</top><bottom style="medium">${s(XC.slate)}</bottom><diagonal/></border>`:`<border><left style="thin">${s(L)}</left><right style="thin">${s(L)}</right><top style="thin">${s(L)}</top><bottom style="thin">${s(L)}</bottom><diagonal/></border>`;
+    if(bk[x]==null){bk[x]=borders.length;borders.push(x)}return bk[x]};
+  const sty=(o={})=>{const nf=o.nf?NF[o.nf]:0,fi=font(o),fl=fill(o.bg),bd=border(o.bd);const al=o.al||o.v||o.wrap||o.ind?`<alignment${o.al?` horizontal="${o.al}"`:""} vertical="${o.v||"center"}"${o.wrap?' wrapText="1"':""}${o.ind?` indent="${o.ind}"`:""}/>`:"";
+    const x=`<xf numFmtId="${nf}" fontId="${fi}" fillId="${fl}" borderId="${bd}" xfId="0"${nf?' applyNumberFormat="1"':""} applyFont="1"${fl?' applyFill="1"':""}${bd?' applyBorder="1"':""}${al?' applyAlignment="1">'+al+"</xf>":"/>"}`;
+    if(xk[x]==null){xk[x]=xfs.length;xfs.push(x)}return xk[x]};
+  const sheets=[];let chartN=0;
+  const addSheet=(name,opt={})=>{const ws={name:name.slice(0,31),cells:{},merges:[],widths:opt.widths||[],heights:{},freeze:opt.freeze,grid:opt.grid!==false,tab:opt.tab,charts:[],cf:[],filter:null,land:opt.land,fit:opt.fit};
+    ws.set=(r,c,v,o)=>{ws.cells[r]=ws.cells[r]||{};ws.cells[r][c]={v,s:o==null?0:typeof o==="number"?o:sty(o)};return ws};
+    ws.merge=(r1,c1,r2,c2)=>{ws.merges.push(ref(r1,c1)+":"+ref(r2,c2));return ws};
+    ws.fill=(r1,c1,r2,c2,o)=>{const si=typeof o==="number"?o:sty(o);for(let r=r1;r<=r2;r++)for(let c=c1;c<=c2;c++){ws.cells[r]=ws.cells[r]||{};if(!ws.cells[r][c])ws.cells[r][c]={v:null,s:si};else ws.cells[r][c].s=si}return ws};
+    ws.chart=(o)=>{chartN++;ws.charts.push({...o,n:chartN});return ws};
+    ws.bar=(range,color)=>{ws.cf.push(`<conditionalFormatting sqref="${range}"><cfRule type="dataBar" priority="${ws.cf.length+1}"><dataBar><cfvo type="num" val="0"/><cfvo type="max"/><color rgb="FF${color||XC.money}"/></dataBar></cfRule></conditionalFormatting>`);return ws};
+    sheets.push(ws);return ws};
+  const col=c=>{let s="";while(c>0){const m=(c-1)%26;s=String.fromCharCode(65+m)+s;c=(c-m-1)/26}return s};
+  const ref=(r,c,abs)=>abs?`$${col(c)}$${r}`:col(c)+r;
+  const qn=n=>`'${n.replace(/'/g,"''")}'`;
+  const rng=(ws,r1,c1,r2,c2)=>`${qn(ws.name)}!${ref(r1,c1,1)}:${ref(r2,c2,1)}`;
+  const cellXml=(r,c,o)=>{const R=ref(r,c),v=o.v;if(v==null||v==="")return`<c r="${R}" s="${o.s}"/>`;
+    if(typeof v==="number")return isFinite(v)?`<c r="${R}" s="${o.s}"><v>${v}</v></c>`:`<c r="${R}" s="${o.s}"/>`;
+    if(typeof v==="object"&&v.d){const d=parseD(v.d);const n=Math.round((Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())-Date.UTC(1899,11,30))/864e5);return`<c r="${R}" s="${o.s}"><v>${n}</v></c>`}
+    if(typeof v==="object"&&v.f!=null)return`<c r="${R}" s="${o.s}"><f>${xesc(v.f)}</f>${v.v!=null?`<v>${v.v}</v>`:""}</c>`;
+    return`<c r="${R}" s="${o.s}" t="inlineStr"><is><t xml:space="preserve">${xesc(v)}</t></is></c>`};
+  const sheetXml=(ws,i)=>{const rows=Object.keys(ws.cells).map(Number).sort((a,b)=>a-b);
+    const body=rows.map(r=>{const cs=Object.keys(ws.cells[r]).map(Number).sort((a,b)=>a-b);return`<row r="${r}"${ws.heights[r]?` ht="${ws.heights[r]}" customHeight="1"`:""}>${cs.map(c=>cellXml(r,c,ws.cells[r][c])).join("")}</row>`}).join("");
+    const cols=ws.widths.length?`<cols>${ws.widths.map((w,j)=>`<col min="${j+1}" max="${j+1}" width="${w}" customWidth="1"/>`).join("")}</cols>`:"";
+    const fz=ws.freeze?`<pane${ws.freeze[1]>1?` xSplit="${ws.freeze[1]-1}"`:""}${ws.freeze[0]>1?` ySplit="${ws.freeze[0]-1}"`:""} topLeftCell="${ref(ws.freeze[0],ws.freeze[1])}" activePane="${ws.freeze[0]>1&&ws.freeze[1]>1?"bottomRight":ws.freeze[0]>1?"bottomLeft":"topRight"}" state="frozen"/>`:"";
+    return`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheetPr>${ws.tab?`<tabColor rgb="FF${ws.tab}"/>`:""}<pageSetUpPr fitToPage="1"/></sheetPr><sheetViews><sheetView workbookViewId="0"${ws.grid?"":' showGridLines="0"'}${i===0?' tabSelected="1"':""}>${fz}</sheetView></sheetViews><sheetFormatPr defaultRowHeight="15"/>${cols}<sheetData>${body}</sheetData>${ws.filter?`<autoFilter ref="${ws.filter}"/>`:""}${ws.merges.length?`<mergeCells count="${ws.merges.length}">${ws.merges.map(m=>`<mergeCell ref="${m}"/>`).join("")}</mergeCells>`:""}${ws.cf.join("")}<pageMargins left="0.4" right="0.4" top="0.5" bottom="0.5" header="0.3" footer="0.3"/><pageSetup paperSize="9" orientation="${ws.land?"landscape":"portrait"}" fitToWidth="1" fitToHeight="0"/>${ws.charts.length?'<drawing r:id="rId1"/>':""}</worksheet>`};
+  /* graphiques */
+  const rich=(t,sz,b,c)=>`<c:tx><c:rich><a:bodyPr/><a:lstStyle/><a:p><a:pPr><a:defRPr sz="${sz}" b="${b?1:0}"/></a:pPr><a:r><a:rPr lang="fr-FR" sz="${sz}" b="${b?1:0}"><a:solidFill><a:srgbClr val="${c}"/></a:solidFill></a:rPr><a:t>${xesc(t)}</a:t></a:r></a:p></c:rich></c:tx>`;
+  const txPr=(sz,c)=>`<c:txPr><a:bodyPr/><a:lstStyle/><a:p><a:pPr><a:defRPr sz="${sz}"><a:solidFill><a:srgbClr val="${c||"4A5963"}"/></a:solidFill></a:defRPr></a:pPr><a:endParaRPr lang="fr-FR"/></a:p></c:txPr>`;
+  const solid=c=>`<c:spPr><a:solidFill><a:srgbClr val="${c}"/></a:solidFill><a:ln><a:noFill/></a:ln></c:spPr>`;
+  const strCache=a=>`<c:strCache><c:ptCount val="${a.length}"/>${a.map((v,i)=>`<c:pt idx="${i}"><c:v>${xesc(v)}</c:v></c:pt>`).join("")}</c:strCache>`;
+  const numCache=a=>`<c:numCache><c:formatCode>General</c:formatCode><c:ptCount val="${a.length}"/>${a.map((v,i)=>`<c:pt idx="${i}"><c:v>${+v||0}</c:v></c:pt>`).join("")}</c:numCache>`;
+  const chartXml=(ch)=>{const pie=ch.type==="pie"||ch.type==="doughnut";
+    const sers=ch.series.map((s,i)=>{const dpts=pie?(s.colors||[]).map((c,j)=>`<c:dPt><c:idx val="${j}"/><c:bubble3D val="0"/>${solid(c)}</c:dPt>`).join(""):"";
+      const lbl=pie?`<c:dLbls><c:numFmt formatCode="0%" sourceLinked="0"/><c:spPr><a:noFill/><a:ln><a:noFill/></a:ln></c:spPr>${txPr(900,"FFFFFF")}<c:showLegendKey val="0"/><c:showVal val="0"/><c:showCatName val="0"/><c:showSerName val="0"/><c:showPercent val="1"/><c:showBubbleSize val="0"/><c:showLeaderLines val="0"/></c:dLbls>`:ch.labels?`<c:dLbls><c:numFmt formatCode="#,##0" sourceLinked="0"/><c:spPr><a:noFill/><a:ln><a:noFill/></a:ln></c:spPr>${txPr(800)}<c:showLegendKey val="0"/><c:showVal val="1"/><c:showCatName val="0"/><c:showSerName val="0"/><c:showPercent val="0"/><c:showBubbleSize val="0"/></c:dLbls>`:"";
+      const sp=ch.type==="line"?`<c:spPr><a:ln w="28575"><a:solidFill><a:srgbClr val="${s.color}"/></a:solidFill></a:ln></c:spPr><c:marker><c:symbol val="circle"/><c:size val="6"/><c:spPr><a:solidFill><a:srgbClr val="${s.color}"/></a:solidFill></c:spPr></c:marker>`:pie?"":solid(s.color)+'<c:invertIfNegative val="0"/>';
+      return`<c:ser><c:idx val="${i}"/><c:order val="${i}"/><c:tx><c:v>${xesc(s.name)}</c:v></c:tx>${sp}${dpts}${lbl}<c:cat><c:strRef><c:f>${s.cat}</c:f>${strCache(s.catV)}</c:strRef></c:cat><c:val><c:numRef><c:f>${s.val}</c:f>${numCache(s.valV)}</c:numRef></c:val>${ch.type==="line"?'<c:smooth val="0"/>':""}</c:ser>`}).join("");
+    const ax=(dir)=>{const h=dir==="bar";return`<c:catAx><c:axId val="5001"/><c:scaling><c:orientation val="${h?"maxMin":"minMax"}"/></c:scaling><c:delete val="0"/><c:axPos val="${h?"l":"b"}"/><c:numFmt formatCode="General" sourceLinked="0"/><c:majorTickMark val="none"/><c:minorTickMark val="none"/><c:tickLblPos val="nextTo"/><c:spPr><a:ln w="9525"><a:solidFill><a:srgbClr val="${XC.line}"/></a:solidFill></a:ln></c:spPr>${txPr(800)}<c:crossAx val="5002"/><c:crosses val="autoZero"/><c:auto val="1"/><c:lblAlgn val="ctr"/><c:lblOffset val="100"/><c:noMultiLvlLbl val="0"/></c:catAx><c:valAx><c:axId val="5002"/><c:scaling><c:orientation val="minMax"/></c:scaling><c:delete val="0"/><c:axPos val="${h?"b":"l"}"/><c:majorGridlines><c:spPr><a:ln w="6350"><a:solidFill><a:srgbClr val="${XC.line}"/></a:solidFill></a:ln></c:spPr></c:majorGridlines><c:numFmt formatCode="#,##0" sourceLinked="0"/><c:majorTickMark val="none"/><c:minorTickMark val="none"/><c:tickLblPos val="nextTo"/><c:spPr><a:ln><a:noFill/></a:ln></c:spPr>${txPr(800)}<c:crossAx val="5001"/><c:crosses val="${h?"autoZero":"autoZero"}"/><c:crossBetween val="between"/></c:valAx>`};
+    const plot=ch.type==="pie"?`<c:pieChart><c:varyColors val="1"/>${sers}<c:firstSliceAng val="0"/></c:pieChart>`:ch.type==="doughnut"?`<c:doughnutChart><c:varyColors val="1"/>${sers}<c:firstSliceAng val="0"/><c:holeSize val="55"/></c:doughnutChart>`:ch.type==="line"?`<c:lineChart><c:grouping val="standard"/><c:varyColors val="0"/>${sers}<c:marker val="1"/><c:axId val="5001"/><c:axId val="5002"/></c:lineChart>${ax("col")}`:`<c:barChart><c:barDir val="${ch.type==="bar"?"bar":"col"}"/><c:grouping val="clustered"/><c:varyColors val="0"/>${sers}<c:gapWidth val="${ch.gap||70}"/><c:overlap val="${ch.series.length>1?-10:0}"/><c:axId val="5001"/><c:axId val="5002"/></c:barChart>${ax(ch.type)}`;
+    return`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><c:chartSpace xmlns:c="http://schemas.openxmlformats.org/drawingml/2006/chart" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><c:roundedCorners val="0"/><c:chart><c:title>${rich(ch.title,1200,1,XC.slate)}<c:overlay val="0"/></c:title><c:autoTitleDeleted val="0"/><c:plotArea><c:layout/>${plot}<c:spPr><a:noFill/><a:ln><a:noFill/></a:ln></c:spPr></c:plotArea>${ch.legend===false?"":`<c:legend><c:legendPos val="${ch.legend||(pie?"r":"b")}"/><c:overlay val="0"/>${txPr(850)}</c:legend>`}<c:plotVisOnly val="1"/><c:dispBlanksAs val="gap"/></c:chart><c:spPr><a:solidFill><a:srgbClr val="FFFFFF"/></a:solidFill><a:ln w="9525"><a:solidFill><a:srgbClr val="${XC.line}"/></a:solidFill></a:ln></c:spPr><c:txPr><a:bodyPr/><a:lstStyle/><a:p><a:pPr><a:defRPr><a:latin typeface="Calibri"/></a:defRPr></a:pPr><a:endParaRPr lang="fr-FR"/></a:p></c:txPr></c:chartSpace>`};
+  const drawingXml=ws=>`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><xdr:wsDr xmlns:xdr="http://schemas.openxmlformats.org/drawingml/2006/spreadsheetDrawing" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main">${ws.charts.map((ch,i)=>`<xdr:twoCellAnchor editAs="oneCell"><xdr:from><xdr:col>${ch.at[1]-1}</xdr:col><xdr:colOff>0</xdr:colOff><xdr:row>${ch.at[0]-1}</xdr:row><xdr:rowOff>0</xdr:rowOff></xdr:from><xdr:to><xdr:col>${ch.at[3]}</xdr:col><xdr:colOff>0</xdr:colOff><xdr:row>${ch.at[2]}</xdr:row><xdr:rowOff>0</xdr:rowOff></xdr:to><xdr:graphicFrame macro=""><xdr:nvGraphicFramePr><xdr:cNvPr id="${i+2}" name="Graphique ${i+1}"/><xdr:cNvGraphicFramePr/></xdr:nvGraphicFramePr><xdr:xfrm><a:off x="0" y="0"/><a:ext cx="0" cy="0"/></xdr:xfrm><a:graphic><a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/chart"><c:chart xmlns:c="http://schemas.openxmlformats.org/drawingml/2006/chart" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" r:id="rId${i+1}"/></a:graphicData></a:graphic></xdr:graphicFrame><xdr:clientData/></xdr:twoCellAnchor>`).join("")}</xdr:wsDr>`;
+  const build=()=>{const H='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>',REL="http://schemas.openxmlformats.org/officeDocument/2006/relationships";
+    const styles=`${H}<styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><numFmts count="6"><numFmt numFmtId="164" formatCode="dd/mm/yyyy"/><numFmt numFmtId="165" formatCode="#,##0"/><numFmt numFmtId="166" formatCode="#,##0&quot; F&quot;;\\-#,##0&quot; F&quot;;&quot;–&quot;"/><numFmt numFmtId="167" formatCode="0%"/><numFmt numFmtId="168" formatCode="+#,##0&quot; F&quot;;\\-#,##0&quot; F&quot;;&quot;–&quot;"/><numFmt numFmtId="169" formatCode="0.0%"/></numFmts><fonts count="${fonts.length}">${fonts.join("")}</fonts><fills count="${fills.length}">${fills.join("")}</fills><borders count="${borders.length}">${borders.join("")}</borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="${xfs.length}">${xfs.join("")}</cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>`;
+    const files=[],ct=[];let dN=0;
+    sheets.forEach((ws,i)=>{files.push([`xl/worksheets/sheet${i+1}.xml`,sheetXml(ws,i)]);ct.push(`<Override PartName="/xl/worksheets/sheet${i+1}.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>`);
+      if(ws.charts.length){dN++;files.push([`xl/worksheets/_rels/sheet${i+1}.xml.rels`,`${H}<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="${REL}/drawing" Target="../drawings/drawing${dN}.xml"/></Relationships>`]);
+        files.push([`xl/drawings/drawing${dN}.xml`,drawingXml(ws)]);ct.push(`<Override PartName="/xl/drawings/drawing${dN}.xml" ContentType="application/vnd.openxmlformats-officedocument.drawing+xml"/>`);
+        files.push([`xl/drawings/_rels/drawing${dN}.xml.rels`,`${H}<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">${ws.charts.map((ch,j)=>`<Relationship Id="rId${j+1}" Type="${REL}/chart" Target="../charts/chart${ch.n}.xml"/>`).join("")}</Relationships>`]);
+        for(const ch of ws.charts){files.push([`xl/charts/chart${ch.n}.xml`,chartXml(ch)]);ct.push(`<Override PartName="/xl/charts/chart${ch.n}.xml" ContentType="application/vnd.openxmlformats-officedocument.drawingml.chart+xml"/>`)}}});
+    const now=new Date().toISOString().replace(/\.\d+Z$/,"Z");
+    return zip([["[Content_Types].xml",`${H}<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/><Override PartName="/docProps/core.xml" ContentType="application/vnd.openxmlformats-package.core-properties+xml"/><Override PartName="/docProps/app.xml" ContentType="application/vnd.openxmlformats-officedocument.extended-properties+xml"/>${ct.join("")}</Types>`],
+      ["_rels/.rels",`${H}<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="${REL}/officeDocument" Target="xl/workbook.xml"/><Relationship Id="rId2" Type="http://schemas.openxmlformats.org/package/2006/relationships/metadata/core-properties" Target="docProps/core.xml"/><Relationship Id="rId3" Type="${REL}/extended-properties" Target="docProps/app.xml"/></Relationships>`],
+      ["docProps/core.xml",`${H}<cp:coreProperties xmlns:cp="http://schemas.openxmlformats.org/package/2006/metadata/core-properties" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"><dc:title>Mon Argent - rapport</dc:title><dc:creator>Mon Argent (Clément SIE)</dc:creator><dcterms:created xsi:type="dcterms:W3CDTF">${now}</dcterms:created><dcterms:modified xsi:type="dcterms:W3CDTF">${now}</dcterms:modified></cp:coreProperties>`],
+      ["docProps/app.xml",`${H}<Properties xmlns="http://schemas.openxmlformats.org/officeDocument/2006/extended-properties"><Application>Mon Argent</Application></Properties>`],
+      ["xl/workbook.xml",`${H}<workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="${REL}"><bookViews><workbookView activeTab="0"/></bookViews><sheets>${sheets.map((ws,i)=>`<sheet name="${xesc(ws.name)}" sheetId="${i+1}" r:id="rId${i+1}"/>`).join("")}</sheets>${sheets.some(w=>w.filter)?`<definedNames>${sheets.map((w,i)=>w.filter?`<definedName name="_xlnm._FilterDatabase" localSheetId="${i}" hidden="1">${qn(w.name)}!${w.filter.split(":").map(x=>x.replace(/([A-Z]+)(\d+)/,"$$$1$$$2")).join(":")}</definedName>`:"").join("")}</definedNames>`:""}</workbook>`],
+      ["xl/_rels/workbook.xml.rels",`${H}<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">${sheets.map((ws,i)=>`<Relationship Id="rId${i+1}" Type="${REL}/worksheet" Target="worksheets/sheet${i+1}.xml"/>`).join("")}<Relationship Id="rId${sheets.length+1}" Type="${REL}/styles" Target="styles.xml"/></Relationships>`],
+      ["xl/styles.xml",styles],...files])};
+  return{sty,addSheet,ref,rng,col,build}}
+
+async function exportXlsx(k){
+  const D=reportData(k);if(!D.L.length){toast("Aucune opération à exporter");return}
+  const X=XLBook(),st=X.sty,R=X.ref;
+  /* styles */
+  const T={title:st({b:1,sz:18,c:XC.white,bg:XC.slate,v:"center",ind:1}),sub:st({sz:10,c:"DDE7EC",bg:XC.slate,ind:1}),band:st({bg:XC.slate}),
+    h2:st({b:1,sz:12,c:XC.slate,bd:"B"}),h2f:st({bd:"B"}),th:st({b:1,c:XC.white,bg:XC.slate,al:"center",wrap:1}),thL:st({b:1,c:XC.white,bg:XC.slate,ind:1}),
+    td:st({bd:"b"}),tdC:st({bd:"b",al:"center"}),tdB:st({bd:"b",b:1}),money:st({bd:"b",nf:"money"}),moneyB:st({bd:"b",nf:"money",b:1}),moneyG:st({bd:"b",nf:"money",c:XC.money,b:1}),moneyR:st({bd:"b",nf:"money",c:XC.alert,b:1}),
+    signed:st({bd:"b",nf:"signed",b:1}),pct:st({bd:"b",nf:"pct",al:"center"}),pct1:st({bd:"b",nf:"pct1",al:"center"}),date:st({bd:"b",nf:"date",al:"center"}),int:st({bd:"b",nf:"int",al:"center"}),
+    tot:st({b:1,bg:XC.soft2,bd:"t"}),totM:st({b:1,bg:XC.soft2,bd:"t",nf:"money"}),totP:st({b:1,bg:XC.soft2,bd:"t",nf:"pct",al:"center"}),totI:st({b:1,bg:XC.soft2,bd:"t",nf:"int",al:"center"}),
+    note:st({i:1,sz:9,c:XC.mute,wrap:1,v:"top"}),small:st({sz:9,c:XC.mute}),zebra:st({bg:"F7FAFB",bd:"b"})};
+  const head=(ws,cols,title,sub)=>{ws.heights[1]=34;ws.heights[2]=18;ws.set(1,1,title,T.title).fill(1,2,1,cols,T.band).merge(1,1,1,cols);ws.set(2,1,sub,T.sub).fill(2,2,2,cols,T.band).merge(2,1,2,cols)};
+  const h2=(ws,r,c1,c2,t)=>{ws.heights[r]=22;ws.set(r,c1,t,T.h2).fill(r,c1+1,r,c2,T.h2f)};
+  const tableHead=(ws,r,c,arr)=>{ws.heights[r]=30;arr.forEach((t,j)=>ws.set(r,c+j,t,j?T.th:T.thL))};
+  const subT=`Période : ${D.period}  ·  ${D.L.length} opérations  ·  édité le ${new Date().toLocaleDateString("fr-FR")}${S.profile.name?"  ·  "+S.profile.name:""}`;
+
+  /* ===== 1. TABLEAU DE BORD ===== */
+  const db=X.addSheet("TABLEAU DE BORD",{widths:[2,26,15,15,15,3,13,13,13,13,13,13,2],grid:false,tab:XC.slate,land:1});
+  head(db,12,"💰 MON ARGENT · TABLEAU DE BORD",subT);
+  const kpis=[["Revenus",D.s.rev,XC.money,D.prev&&D.prev.rev?`mois préc. ${fmt(D.prev.rev)} F`:`${D.nM} mois`],["Dépenses",D.s.dep,XC.alert,D.prev&&D.prev.dep?`${D.s.dep>=D.prev.dep?"+":"−"}${Math.abs(Math.round((D.s.dep-D.prev.dep)/D.prev.dep*100))} % vs mois préc.`:`moy. ${fmt(Math.round(D.s.dep/D.nM))} F / mois`],["Épargne nette",D.s.epa,XC.lav,`taux ${pctS(D.rate)} · cible ${pctS(D.target)}`],["Disponible",D.bal,D.bal<0?XC.alert:XC.slate,"tous comptes, aujourd'hui"]];
+  const kc=[[2,2],[3,5],[7,9],[10,12]];
+  db.heights[4]=16;db.heights[5]=30;db.heights[6]=15;
+  kpis.forEach(([lab,v,c,n],i)=>{const [c1,c2]=kc[i];const bg="F3F6F8";db.set(4,c1,lab.toUpperCase(),st({b:1,sz:8,c:XC.mute,bg,ind:1})).fill(4,c1+1,4,c2,st({bg})).merge(4,c1,4,c2);
+    db.set(5,c1,v,st({b:1,sz:18,c,bg,nf:"money",al:"left",ind:1})).fill(5,c1+1,5,c2,st({bg})).merge(5,c1,5,c2);db.set(6,c1,n,st({sz:8,c:XC.mute,bg,ind:1})).fill(6,c1+1,6,c2,st({bg})).merge(6,c1,6,c2)});
+  if(D.lv>=0){const lc=LVL_COL[D.lv],lb=LVL_BG[D.lv];db.heights[8]=26;db.set(8,2,`${["🟢","🟢","🟡","🟠","🔴"][D.lv]}  Budget de ${ymLabel(D.lastM)} : ${LVL_TXT[D.lv]} — ${Math.round(D.p*100)} % du budget (${F(D.ms.dep)} sur ${F(D.bud)}) pour ${Math.round(D.pt*100)} % du mois écoulé`,st({b:1,c:lc,bg:lb,ind:1})).fill(8,3,8,12,st({bg:lb})).merge(8,2,8,12)}
+  /* catégories */
+  let r=10;h2(db,r,2,5,"Dépenses par catégorie");tableHead(db,r+1,2,["Catégorie","Montant","Part","Budget mois"]);
+  const cr=D.catRows;cr.forEach((c,j)=>{const rr=r+2+j;db.set(rr,2,c.e+" "+c.cat,T.td).set(rr,3,c.v,T.money).set(rr,4,c.share,T.pct).set(rr,5,+S.budgets[c.cat]||0,T.money)});
+  const cEnd=r+1+Math.max(1,cr.length);db.set(cEnd+1,2,"TOTAL",T.tot).set(cEnd+1,3,{f:`SUM(C${r+2}:C${cEnd})`,v:D.s.dep},T.totM).set(cEnd+1,4,1,T.totP).set(cEnd+1,5,{f:`SUM(E${r+2}:E${cEnd})`,v:cr.reduce((a,c)=>a+(+S.budgets[c.cat]||0),0)},T.totM);
+  if(cr.length)db.bar(`C${r+2}:C${cEnd}`,XC.alert);
+  if(cr.length)db.chart({type:"doughnut",title:"Répartition des dépenses",at:[r,7,r+17,12],series:[{name:"Dépenses",cat:X.rng(db,r+2,2,cEnd,2),val:X.rng(db,r+2,3,cEnd,3),catV:cr.map(c=>c.e+" "+c.cat),valV:cr.map(c=>c.v),colors:cr.map(c=>c.col)}]});
+  r=Math.max(cEnd+3,r+19);
+  /* évolution */
+  h2(db,r,2,5,"Évolution mensuelle");tableHead(db,r+1,2,["Mois","Revenus","Dépenses","Épargne"]);
+  D.evo.forEach((m,j)=>{const rr=r+2+j;db.set(rr,2,m.lab,T.td).set(rr,3,m.rev,T.moneyG).set(rr,4,m.dep,T.moneyR).set(rr,5,m.epa,T.money)});
+  const eEnd=r+1+Math.max(1,D.evo.length);
+  if(D.evo.length)db.chart({type:"col",title:"Revenus, dépenses et épargne par mois",at:[r,7,r+17,12],series:[["Revenus",3,XC.money],["Dépenses",4,XC.alert],["Épargne",5,XC.lav]].map(([n,c,co])=>({name:n,color:co,cat:X.rng(db,r+2,2,eEnd,2),val:X.rng(db,r+2,c,eEnd,c),catV:D.evo.map(m=>m.lab),valV:D.evo.map(m=>c===3?m.rev:c===4?m.dep:m.epa)}))});
+  r=Math.max(eEnd+3,r+19);
+  /* comptes */
+  h2(db,r,2,5,"Soldes par compte");tableHead(db,r+1,2,["Compte","Solde actuel","Entrées","Sorties"]);
+  D.wsum.forEach((w,j)=>{const rr=r+2+j;db.set(rr,2,w.name,T.td).set(rr,3,w.bal,w.bal<0?T.moneyR:T.moneyB).set(rr,4,w.ins,T.money).set(rr,5,w.outs,T.money)});
+  const wEnd=r+1+Math.max(1,D.wsum.length);db.set(wEnd+1,2,"TOTAL",T.tot).set(wEnd+1,3,{f:`SUM(C${r+2}:C${wEnd})`,v:D.bal},T.totM).fill(wEnd+1,4,wEnd+1,5,T.tot);
+  if(D.wsum.length)db.chart({type:"bar",title:"Solde de chaque compte",legend:false,labels:1,at:[r,7,r+Math.max(12,D.wsum.length*2+6),12],series:[{name:"Solde",color:XC.teal,cat:X.rng(db,r+2,2,wEnd,2),val:X.rng(db,r+2,3,wEnd,3),catV:D.wsum.map(w=>w.name),valV:D.wsum.map(w=>w.bal)}]});
+  r=Math.max(wEnd+3,r+Math.max(14,D.wsum.length*2+8));
+  /* besoins / envies */
+  h2(db,r,2,5,"Besoins et envies");tableHead(db,r+1,2,["Nature","Montant","Part",""]);
+  db.set(r+2,2,"✅ Besoins (essentiel)",T.td).set(r+2,3,D.s.bes,T.money).set(r+2,4,D.s.dep?D.s.bes/D.s.dep:0,T.pct);db.set(r+3,2,"🎈 Envies (plaisir)",T.td).set(r+3,3,D.s.env,T.money).set(r+3,4,D.s.dep?D.s.env/D.s.dep:0,T.pct);
+  if(D.s.dep)db.chart({type:"pie",title:"Besoins / envies",at:[r,7,r+13,12],series:[{name:"Nature",cat:X.rng(db,r+2,2,r+3,2),val:X.rng(db,r+2,3,r+3,3),catV:["Besoins","Envies"],valV:[D.s.bes,D.s.env],colors:[XC.slate,XC.gold]}]});
+  r+=15;h2(db,r,2,12,"🔎 Observations automatiques");
+  D.ins.forEach((x,j)=>{const rr=r+1+j;db.heights[rr]=30;db.set(rr,2,["✅","⚠️","🔴"][x.l]+"  "+x.t,st({wrap:1,c:x.l===2?XC.alert:x.l===1?"8C4A22":XC.ink,bd:"b",v:"center"})).fill(rr,3,rr,12,T.td).merge(rr,2,rr,12)});
+
+  /* ===== 2. SYNTHÈSE MENSUELLE ===== */
+  const ms=D.months,nC=ms.length+3;
+  const sy=X.addSheet("SYNTHESE MENSUELLE",{widths:[34,...ms.map(()=>14),15,15],freeze:[5,2],tab:XC.teal,land:1});
+  head(sy,nC,"📅 SYNTHÈSE MENSUELLE",subT);
+  tableHead(sy,4,1,["Indicateur",...ms.map(ymLabel),"TOTAL","MOYENNE / MOIS"]);
+  const mst=ms.map(monthStats);let rr=5;
+  const lineRow=(lab,vals,o={})=>{sy.set(rr,1,lab,o.b?T.tdB:T.td);vals.forEach((v,j)=>sy.set(rr,2+j,v,o.s||T.money));const c1=X.col(2),c2=X.col(1+vals.length);
+    if(!o.noTot){sy.set(rr,2+vals.length,{f:`SUM(${c1}${rr}:${c2}${rr})`,v:vals.reduce((a,b)=>a+b,0)},T.totM);sy.set(rr,3+vals.length,{f:`AVERAGE(${c1}${rr}:${c2}${rr})`,v:Math.round(vals.reduce((a,b)=>a+b,0)/vals.length)},T.money)}else{sy.fill(rr,2+vals.length,rr,3+vals.length,T.td)}rr++};
+  lineRow("💵 Revenus",mst.map(s=>s.rev),{b:1,s:T.moneyG});lineRow("💸 Dépenses",mst.map(s=>s.dep),{b:1,s:T.moneyR});lineRow("💎 Épargne nette",mst.map(s=>s.epa),{b:1});lineRow("📈 Investi",mst.map(s=>s.inv));lineRow("↩︎ Récupéré (placements)",mst.map(s=>s.ret));
+  lineRow("= Reste après dépenses et épargne",mst.map(s=>s.rev-s.dep-s.epa-s.inv+s.ret),{b:1,s:T.signed});
+  sy.set(rr,1,"Taux d'épargne",T.td);mst.forEach((s,j)=>sy.set(rr,2+j,s.rev?s.epa/s.rev:0,T.pct));sy.fill(rr,2+ms.length,rr,3+ms.length,T.td);rr++;
+  sy.set(rr,1,"Variation des dépenses",T.td);mst.forEach((s,j)=>{const pv=j?mst[j-1].dep:(D.k?(D.prev||{}).dep:0);sy.set(rr,2+j,pv?(s.dep-pv)/pv:"—",pv?T.pct:T.tdC)});sy.fill(rr,2+ms.length,rr,3+ms.length,T.td);rr+=2;
+  sy.set(rr,1,"DÉPENSES PAR CATÉGORIE",T.thL);ms.forEach((m,j)=>sy.set(rr,2+j,ymLabel(m),T.th));sy.set(rr,2+ms.length,"TOTAL",T.th).set(rr,3+ms.length,"PART",T.th);rr++;
+  const cStart=rr;for(const c of CATS){const vals=mst.map(s=>s.byCat[c[0]]||0),tot=vals.reduce((a,b)=>a+b,0);if(!tot)continue;sy.set(rr,1,c[1]+" "+c[0],T.td);vals.forEach((v,j)=>sy.set(rr,2+j,v,T.money));sy.set(rr,2+ms.length,{f:`SUM(${X.col(2)}${rr}:${X.col(1+ms.length)}${rr})`,v:tot},T.moneyB);sy.set(rr,3+ms.length,D.s.dep?tot/D.s.dep:0,T.pct);rr++}
+  if(rr>cStart){sy.bar(`${X.col(2+ms.length)}${cStart}:${X.col(2+ms.length)}${rr-1}`,XC.alert);sy.set(rr,1,"TOTAL DÉPENSES",T.tot);ms.forEach((m,j)=>sy.set(rr,2+j,{f:`SUM(${X.col(2+j)}${cStart}:${X.col(2+j)}${rr-1})`,v:mst[j].dep},T.totM));sy.set(rr,2+ms.length,{f:`SUM(${X.col(2+ms.length)}${cStart}:${X.col(2+ms.length)}${rr-1})`,v:D.s.dep},T.totM).set(rr,3+ms.length,1,T.totP);rr+=2}
+  sy.set(rr,1,"SORTIES PAR COMPTE",T.thL);ms.forEach((m,j)=>sy.set(rr,2+j,ymLabel(m),T.th));sy.set(rr,2+ms.length,"TOTAL",T.th).set(rr,3+ms.length,"PART",T.th);rr++;
+  const pays=[...new Set(mst.flatMap(s=>Object.keys(s.byPay)))];const pTot=pays.reduce((a,p)=>a+mst.reduce((b,s)=>b+(s.byPay[p]||0),0),0);
+  for(const p of pays){const vals=mst.map(s=>s.byPay[p]||0),tot=vals.reduce((a,b)=>a+b,0);sy.set(rr,1,pn(p)||p,T.td);vals.forEach((v,j)=>sy.set(rr,2+j,v,T.money));sy.set(rr,2+ms.length,{f:`SUM(${X.col(2)}${rr}:${X.col(1+ms.length)}${rr})`,v:tot},T.moneyB).set(rr,3+ms.length,pTot?tot/pTot:0,T.pct);rr++}
+  rr++;sy.set(rr,1,"Sorties = dépenses + épargne + placements + prêts accordés. Les transferts entre tes comptes ne sont pas des sorties.",T.note).merge(rr,1,rr,nC);sy.heights[rr]=28;
+
+  /* ===== 3. BUDGETS ===== */
+  const bu=X.addSheet("BUDGETS",{widths:[30,14,14,14,12,22,3,12,12,12,12,12,12],tab:XC.gold,freeze:[5,1]});
+  head(bu,13,"🎯 BUDGETS DE "+ymLabel(D.lastM).toUpperCase(),`Jour ${D.dayN} sur ${D.dim} (${Math.round(D.pt*100)} % du mois écoulé)  ·  budget total ${F(D.bud)}`);
+  tableHead(bu,4,1,["Catégorie","Budget","Dépensé","Reste","% utilisé","Statut"]);
+  const brs=D.budRows;brs.forEach((b,j)=>{const x=5+j,l=b.b?budgetLevel(b.r,D.pt):4,lc=LVL_COL[l],lb=LVL_BG[l];
+    bu.set(x,1,b.e+" "+b.cat,T.td).set(x,2,b.b,T.money).set(x,3,b.v,T.moneyB).set(x,4,{f:`B${x}-C${x}`,v:b.rest},b.rest<0?T.moneyR:T.moneyG).set(x,5,b.b?b.v/b.b:0,T.pct).set(x,6,b.b?`${["🟢","🟢","🟡","🟠","🔴"][l]} ${LVL_TXT[l]}`:"⚪ Sans budget",st({bd:"b",b:1,c:b.b?lc:XC.mute,bg:b.b?lb:null,ind:1}))});
+  const bEnd=4+Math.max(1,brs.length);bu.set(bEnd+1,1,"TOTAL",T.tot).set(bEnd+1,2,{f:`SUM(B5:B${bEnd})`,v:D.bud},T.totM).set(bEnd+1,3,{f:`SUM(C5:C${bEnd})`,v:D.ms.dep},T.totM).set(bEnd+1,4,{f:`B${bEnd+1}-C${bEnd+1}`,v:D.bud-D.ms.dep},T.totM).set(bEnd+1,5,D.bud?D.ms.dep/D.bud:0,T.totP).fill(bEnd+1,6,bEnd+1,6,T.tot);
+  if(brs.length){bu.bar(`E5:E${bEnd}`,XC.amber);bu.chart({type:"bar",title:"Budget prévu et montant dépensé",at:[4,8,4+Math.max(16,brs.length*2+4),13],gap:40,series:[["Budget",2,XC.line.replace("DCE3E8","9FB4C0")],["Dépensé",3,XC.alert]].map(([n,c,co])=>({name:n,color:co,cat:X.rng(bu,5,1,bEnd,1),val:X.rng(bu,5,c,bEnd,c),catV:brs.map(b=>b.e+" "+b.cat),valV:brs.map(b=>c===2?b.b:b.v)}))})}
+  bu.set(bEnd+3,1,"Règle des statuts : la couleur compare la part du budget déjà dépensée à la part du mois déjà écoulée (suivi au prorata temporis). Exemple : 60 % dépensé au 10 du mois = alerte, alors que 60 % au 25 du mois = normal.",T.note).merge(bEnd+3,1,bEnd+3,6);bu.heights[bEnd+3]=44;
+
+  /* ===== 4. CATÉGORIES DÉTAIL ===== */
+  const cd=X.addSheet("CATEGORIES DETAIL",{widths:[34,10,15,14,14,12,12],freeze:[5,1],tab:XC.alert});
+  head(cd,7,"🧾 DÉTAIL PAR CATÉGORIE ET SOUS-CATÉGORIE",subT);
+  tableHead(cd,4,1,["Catégorie / sous-catégorie","Nb opé.","Total","Moyenne","Plus grosse","% catégorie","% total"]);
+  let q=5;for(const c of D.catRows){const subs=Object.entries(D.subRows[c.cat]||{}).sort((a,b)=>b[1].v-a[1].v),n=subs.reduce((a,s)=>a+s[1].n,0),lc=c.col,lb="F3F6F8";
+    cd.heights[q]=20;cd.set(q,1,c.e+"  "+c.cat.toUpperCase(),st({b:1,c:lc,bg:lb,bd:"b"})).set(q,2,n,st({b:1,bg:lb,bd:"b",nf:"int",al:"center"})).set(q,3,c.v,st({b:1,bg:lb,bd:"b",nf:"money"})).set(q,4,Math.round(c.v/n),st({bg:lb,bd:"b",nf:"money"})).set(q,5,Math.max(...subs.map(s=>s[1].max)),st({bg:lb,bd:"b",nf:"money"})).set(q,6,1,st({bg:lb,bd:"b",nf:"pct",al:"center"})).set(q,7,c.share,st({b:1,bg:lb,bd:"b",nf:"pct",al:"center"}));q++;
+    for(const [sb,o] of subs){cd.set(q,1,emo(sb)+" "+sb,st({bd:"b",ind:2})).set(q,2,o.n,T.int).set(q,3,o.v,T.money).set(q,4,Math.round(o.v/o.n),T.money).set(q,5,o.max,T.money).set(q,6,c.v?o.v/c.v:0,T.pct).set(q,7,D.s.dep?o.v/D.s.dep:0,T.pct1);q++}}
+  cd.set(q,1,"TOTAL DÉPENSES",T.tot).set(q,2,D.deps.length,T.totI).set(q,3,D.s.dep,T.totM).set(q,4,D.deps.length?Math.round(D.s.dep/D.deps.length):0,T.totM).fill(q,5,q,6,T.tot).set(q,7,1,T.totP);
+
+  /* ===== 5. COMPTES ===== */
+  const co=X.addSheet("COMPTES",{widths:[28,16,16,16,16,3,12,12,12,12,12,12],tab:XC.teal});
+  head(co,12,"🏦 MES COMPTES",`Solde de départ saisi le ${dFR(S.wallets.startDate)}  ·  situation au ${new Date().toLocaleDateString("fr-FR")}`);
+  tableHead(co,4,1,["Compte","Solde de départ","Entrées","Sorties","Solde actuel"]);
+  D.wsum.forEach((w,j)=>{const x=5+j;co.set(x,1,w.name,T.tdB).set(x,2,w.start,T.money).set(x,3,w.ins,T.moneyG).set(x,4,w.outs,T.moneyR).set(x,5,{f:`B${x}+C${x}-D${x}`,v:w.bal},w.bal<0?T.moneyR:T.moneyB)});
+  const oEnd=4+Math.max(1,D.wsum.length);co.set(oEnd+1,1,"TOTAL",T.tot);[2,3,4,5].forEach(c=>co.set(oEnd+1,c,{f:`SUM(${X.col(c)}5:${X.col(c)}${oEnd})`,v:D.wsum.reduce((a,w)=>a+[0,0,w.start,w.ins,w.outs,w.bal][c],0)},T.totM));
+  if(D.wsum.length)co.chart({type:"col",title:"Entrées et sorties par compte",at:[4,7,22,12],series:[["Entrées",3,XC.money],["Sorties",4,XC.alert]].map(([n,c,cl])=>({name:n,color:cl,cat:X.rng(co,5,1,oEnd,1),val:X.rng(co,5,c,oEnd,c),catV:D.wsum.map(w=>w.name),valV:D.wsum.map(w=>c===3?w.ins:w.outs)}))});
+  co.set(oEnd+3,1,"Contrôle : solde actuel = solde de départ + entrées − sorties. Les entrées et sorties incluent les transferts entre tes comptes (retrait à la caisse, dépôts Wave, etc.). Si un solde est négatif, une opération manque : fais le point dans l'app.",T.note).merge(oEnd+3,1,oEnd+3,5);co.heights[oEnd+3]=44;
+  let tq=oEnd+6;const trf=D.L.filter(e=>info(e.sub).type==="Transfert");
+  if(trf.length){h2(co,tq,1,5,"🔄 Transferts entre mes comptes ("+trf.length+")");tableHead(co,tq+1,1,["Date","De","Vers","Montant","Note"]);trf.forEach((e,j)=>{const x=tq+2+j;co.set(x,1,{d:e.date},T.date).set(x,2,pn(e.pay),T.td).set(x,3,pn(e.to),T.td).set(x,4,+e.amount,T.money).set(x,5,e.note||"",T.td)})}
+
+  /* ===== 6. ANALYSES ===== */
+  const an=X.addSheet("ANALYSES",{widths:[13,30,22,15,3,14,15,3,12,12,12,12,12],tab:XC.lav});
+  head(an,13,"🔬 ANALYSES",subT);
+  h2(an,4,1,4,"🏆 Les 10 plus grosses dépenses");tableHead(an,5,1,["Date","Sous-catégorie","Compte","Montant"]);
+  D.top.forEach((e,j)=>{const x=6+j;an.set(x,1,{d:e.date},T.date).set(x,2,emo(e.sub)+" "+e.sub+(e.note?" · "+e.note:""),T.td).set(x,3,pn(e.pay),T.td).set(x,4,+e.amount,T.moneyB)});
+  if(D.top.length)an.bar(`D6:D${5+D.top.length}`,XC.alert);
+  h2(an,4,6,7,"📌 Indicateurs clés");
+  const kk=[["Opérations enregistrées",D.L.length,"int"],["Dépenses enregistrées",D.deps.length,"int"],["Dépense moyenne",D.deps.length?Math.round(D.s.dep/D.deps.length):0,"money"],["Dépense moyenne / jour",D.span?Math.round(D.s.dep/D.span):0,"money"],["Jour le plus dépensier",D.maxDay?dFR(D.maxDay[0]):"—"],["… montant ce jour-là",D.maxDay?D.maxDay[1]:0,"money"],["Jours sans dépense",D.daysNoSpend,"int"],["Taux d'épargne",D.rate,"pct"],["Part des envies",D.s.dep?D.s.env/D.s.dep:0,"pct"],["On te doit",D.owed,"money"],["Tu dois",D.owe,"money"]];
+  kk.forEach(([l,v,f],j)=>{const x=5+j;an.set(x,6,l,T.td).set(x,7,v,f?st({bd:"b",nf:f,b:1,al:"right"}):st({bd:"b",b:1,al:"right"}))});
+  let ay=Math.max(17,6+kk.length)+1;h2(an,ay,1,4,"📆 Dépenses par jour de la semaine");tableHead(an,ay+1,1,["Jour","","","Montant"]);
+  const ord=[1,2,3,4,5,6,0];ord.forEach((d,j)=>{const x=ay+2+j;an.set(x,1,WD[d],T.tdB).fill(x,2,x,3,T.td).set(x,4,D.wd[d],T.money)});
+  an.chart({type:"col",title:"Dépenses selon le jour de la semaine",legend:false,at:[ay,6,ay+16,13],series:[{name:"Dépenses",color:XC.teal,cat:X.rng(an,ay+2,1,ay+8,1),val:X.rng(an,ay+2,4,ay+8,4),catV:ord.map(d=>WD[d]),valV:ord.map(d=>D.wd[d])}]});
+  ay+=18;const days=Object.keys(D.byDay).sort().slice(-62);
+  if(days.length>1){h2(an,ay,1,4,"📈 Dépenses jour par jour");tableHead(an,ay+1,1,["Date","","","Montant"]);days.forEach((d,j)=>{const x=ay+2+j;an.set(x,1,{d},T.date).fill(x,2,x,3,T.td).set(x,4,D.byDay[d],T.money)});
+    an.chart({type:"line",title:"Dépenses quotidiennes",legend:false,at:[ay,6,ay+18,13],series:[{name:"Dépenses",color:XC.alert,cat:X.rng(an,ay+2,1,ay+1+days.length,1),val:X.rng(an,ay+2,4,ay+1+days.length,4),catV:days.map(d=>d.slice(8)+"/"+d.slice(5,7)),valV:days.map(d=>D.byDay[d])}]})}
+
+  /* ===== 7. PROJETS & PRÊTS ===== */
+  if(D.pots.length||D.loans.length){const pp=X.addSheet("PROJETS ET PRETS",{widths:[30,15,15,15,12,22,14],tab:XC.money});
+    head(pp,7,"🎯 PROJETS D'ACHAT ET PRÊTS",`Situation au ${new Date().toLocaleDateString("fr-FR")}`);let y=4;
+    if(D.pots.length){h2(pp,y,1,7,"Projets d'achat (cagnottes)");tableHead(pp,y+1,1,["Projet","Objectif","Épargné","Reste","Avancement","Statut",""]);
+      D.pots.forEach((p,j)=>{const x=y+2+j;pp.set(x,1,p.e+" "+p.name,T.tdB).set(x,2,p.target,T.money).set(x,3,p.saved,T.moneyG).set(x,4,Math.max(0,p.target-p.saved),T.money).set(x,5,Math.min(1,p.r),T.pct).set(x,6,p.status,T.td).fill(x,7,x,7,T.td)});
+      pp.bar(`E${y+2}:E${y+1+D.pots.length}`,XC.money);y+=D.pots.length+4}
+    if(D.loans.length){h2(pp,y,1,7,"Prêts et dettes");tableHead(pp,y+1,1,["Personne","Montant","Remboursé","Reste","Sens","Échéance","Statut"]);
+      D.loans.forEach((l,j)=>{const x=y+2+j;pp.set(x,1,l.person,T.tdB).set(x,2,l.amount,T.money).set(x,3,l.repaid,T.moneyG).set(x,4,l.rest,l.rest?T.moneyR:T.money).set(x,5,l.sens,T.td).set(x,6,l.due?{d:l.due}:"—",l.due?T.date:T.tdC).set(x,7,l.rest?(l.late?"🔴 En retard":"🟡 En cours"):"✅ Soldé",T.td)})}}
+
+  /* ===== 8. JOURNAL ===== */
+  const jo=X.addSheet("JOURNAL",{widths:[12,7,14,24,30,16,16,14,14,28,11,18],freeze:[5,1],tab:XC.ink});
+  head(jo,12,"📒 JOURNAL DES OPÉRATIONS",subT+"  ·  filtres actifs sur la ligne d'en-tête");
+  tableHead(jo,4,1,["Date","Heure","Type","Catégorie","Sous-catégorie","Compte","Vers","Entrée","Sortie","Note","Besoin / Envie","Modifiée le"]);
+  const zb=st({bg:"F7FAFB",bd:"b"}),zbM=st({bg:"F7FAFB",bd:"b",nf:"money"}),zbD=st({bg:"F7FAFB",bd:"b",nf:"date",al:"center"}),zbG=st({bg:"F7FAFB",bd:"b",nf:"money",c:XC.money}),zbR=st({bg:"F7FAFB",bd:"b",nf:"money",c:XC.alert}),tdG=st({bd:"b",nf:"money",c:XC.money}),tdR=st({bd:"b",nf:"money",c:XC.alert}),tdT=st({bd:"b",c:XC.mute,i:1});
+  D.L.forEach((e,j)=>{const x=5+j,i=info(e.sub),z=j%2,a=+e.amount||0,tr=i.type==="Transfert";
+    jo.set(x,1,{d:e.date},z?zbD:T.date).set(x,2,e.time||"",z?zb:T.tdC).set(x,3,i.type,tr?tdT:z?zb:T.td).set(x,4,i.type==="Dépense"?i.cat:"",z?zb:T.td).set(x,5,e.sub,z?zb:T.td).set(x,6,pn(e.pay),z?zb:T.td).set(x,7,e.to?pn(e.to):"",z?zb:T.td)
+      .set(x,8,i.sign>0?a:null,z?zbG:tdG).set(x,9,i.sign<0?a:null,z?zbR:tdR).set(x,10,(tr?"Transfert "+fmt(a)+" F · ":"")+(e.note||""),z?zb:T.td).set(x,11,i.type==="Dépense"?i.nature:"",z?zb:T.tdC).set(x,12,e.edited?new Date(e.edited).toLocaleString("fr-FR"):"",z?zb:T.td)});
+  const jEnd=4+D.L.length;jo.filter=`A4:L${jEnd}`;
+  const tin=D.L.reduce((a,e)=>a+(info(e.sub).sign>0?+e.amount:0),0),tout=D.L.reduce((a,e)=>a+(info(e.sub).sign<0?+e.amount:0),0);
+  jo.set(jEnd+1,1,"TOTAL (suit les filtres)",T.tot).fill(jEnd+1,2,jEnd+1,7,T.tot).merge(jEnd+1,1,jEnd+1,7).set(jEnd+1,8,{f:`SUBTOTAL(9,H5:H${jEnd})`,v:tin},T.totM).set(jEnd+1,9,{f:`SUBTOTAL(9,I5:I${jEnd})`,v:tout},T.totM).fill(jEnd+1,10,jEnd+1,12,T.tot);
+  jo.set(jEnd+2,1,"Entrée = revenus, retraits d'épargne, remboursements reçus. Sortie = dépenses, épargne, placements, prêts accordés. Les transferts entre tes comptes n'apparaissent ni en entrée ni en sortie.",T.note).merge(jEnd+2,1,jEnd+2,12);jo.heights[jEnd+2]=28;
+
+  const blob=new Blob([X.build()],{type:"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"});
   await shareFile(blob,"MonArgent_"+(k||"complet_"+today())+".xlsx");toast("📗 Excel prêt")}
-function pdfStr(s){s=String(s).replace(/[\u2018\u2019]/g,"'").replace(/[\u201C\u201D]/g,'"').replace(/[\u2013\u2014\u2212]/g,"-").replace(/\u2026/g,"...").replace(/[\u202f\u00a0]/g," ");
-  let o="";for(const ch of s){const c=ch.codePointAt(0);if(c<128){o+=ch==="("||ch===")"||ch==="\\"?"\\"+ch:ch}else if(c<256)o+="\\"+c.toString(8).padStart(3,"0");else if(c===0x20AC)o+="\\200";else if(c===0x0153)o+="\\234";else if(c===0x0152)o+="\\214"}return o}
-function hexRGB(h){const n=parseInt(h.slice(1),16);return[(n>>16)/255,(n>>8&255)/255,(n&255)/255].map(v=>v.toFixed(3)).join(" ")}
-function makePdf(drawPages){const pages=[];let cur=null;const W=595,Hh=842;
-  const api={page(){cur=[];pages.push(cur)},text(x,y,t,size=10,bold=false,col="#26323B",align="left"){let tx=x;if(align!=="left"){const w=String(t).length*size*(bold?.55:.5);tx=align==="right"?x-w:x-w/2}cur.push(`BT /${bold?"F2":"F1"} ${size} Tf ${hexRGB(col)} rg ${tx.toFixed(1)} ${(Hh-y).toFixed(1)} Td (${pdfStr(t)}) Tj ET`)},
-   rect(x,y,w,h,col){cur.push(`${hexRGB(col)} rg ${x.toFixed(1)} ${(Hh-y-h).toFixed(1)} ${w.toFixed(1)} ${h.toFixed(1)} re f`)},W,H:Hh};
-  drawPages(api);pages.forEach((pg,i)=>{cur=pg;api.text(40,826,"Mon Argent - par Clément SIE - données personnelles, ne pas diffuser",7.5,false,"#9AA7B0");api.text(555,826,"page "+(i+1)+" / "+pages.length,7.5,false,"#9AA7B0","right")});const objs=[];const add=s=>{objs.push(s);return objs.length};
+
+/* ---------- moteur PDF (texte mesuré, formes, graphiques) ---------- */
+function pdfStr(s){s=String(s).replace(/[\u2018\u2019]/g,"'").replace(/[\u201C\u201D]/g,'"').replace(/[\u2013\u2014\u2212]/g,"-").replace(/\u2026/g,"...").replace(/[\u202f\u00a0]/g," ").replace(/[→⇄]/g,">");
+  let o="";for(const ch of s){const c=ch.codePointAt(0);if(c<128){o+=ch==="("||ch===")"||ch==="\\"?"\\"+ch:ch}else if(c<256)o+="\\"+c.toString(8).padStart(3,"0");else if(c===0x20AC)o+="\\200";else if(c===0x0153)o+="\\234";else if(c===0x0152)o+="\\214";else if(c===0x2022)o+="\\225"}return o}
+function pdfClean(s){return String(s).replace(/[\u{1F000}-\u{1FFFF}\u{2600}-\u{27BF}\u{FE0F}\u{200D}\u{2B00}-\u{2BFF}\u{2190}-\u{21FF}]/gu,"").replace(/\s+/g," ").trim()}
+function tw(t,size,bold){const A=HELV[bold?"b":"r"];let w=0;for(const ch of pdfClean(t).replace(/[\u202f\u00a0]/g," ")){let c=ch.codePointAt(0);if(c===0x2013||c===0x2014||c===0x2212)c=45;if(c===0x2019)c=39;if(c===0x2022)c=149;w+=(c>=32&&c<256?A[c-32]:556)}return w*size/1000}
+function hexRGB(h){const n=parseInt(h.replace("#",""),16);return[(n>>16)/255,(n>>8&255)/255,(n&255)/255].map(v=>v.toFixed(3)).join(" ")}
+function makePdf(drawPages,footer){const pages=[];let cur=null;const W=595,Hh=842;const Y=y=>(Hh-y).toFixed(2),N=v=>(+v).toFixed(2);
+  const api={W,H:Hh,page(){cur=[];pages.push(cur)},tw,
+   text(x,y,t,size=10,bold=false,col="#26323B",align="left",maxW){let s=pdfClean(t);if(maxW&&tw(s,size,bold)>maxW){while(s.length>1&&tw(s+"...",size,bold)>maxW)s=s.slice(0,-1);s+="..."}const w=tw(s,size,bold);const tx=align==="right"?x-w:align==="center"?x-w/2:x;cur.push(`BT /${bold?"F2":"F1"} ${size} Tf ${hexRGB(col)} rg ${N(tx)} ${Y(y)} Td (${pdfStr(s)}) Tj ET`);return w},
+   wrap(x,y,t,size,maxW,lh,col="#26323B",bold=false){const words=pdfClean(t).split(" ");let line="",yy=y;for(const w of words){const tst=line?line+" "+w:w;if(tw(tst,size,bold)>maxW&&line){api.text(x,yy,line,size,bold,col);yy+=lh;line=w}else line=tst}if(line){api.text(x,yy,line,size,bold,col);yy+=lh}return yy},
+   lines(t,size,maxW,bold){const words=pdfClean(t).split(" ");let line="",n=0;for(const w of words){const tst=line?line+" "+w:w;if(tw(tst,size,bold)>maxW&&line){n++;line=w}else line=tst}return n+(line?1:0)},
+   rect(x,y,w,h,col){cur.push(`${hexRGB(col)} rg ${N(x)} ${Y(y+h)} ${N(w)} ${N(h)} re f`)},
+   srect(x,y,w,h,col,lw=.6){cur.push(`${hexRGB(col)} RG ${lw} w ${N(x)} ${Y(y+h)} ${N(w)} ${N(h)} re S`)},
+   rrect(x,y,w,h,r,col,stroke){r=Math.min(r,h/2,w/2);const k=.5523*r,x2=x+w,y2=y+h;const p=[`${N(x+r)} ${Y(y)} m`,`${N(x2-r)} ${Y(y)} l`,`${N(x2-r+k)} ${Y(y)} ${N(x2)} ${Y(y+r-k)} ${N(x2)} ${Y(y+r)} c`,`${N(x2)} ${Y(y2-r)} l`,`${N(x2)} ${Y(y2-r+k)} ${N(x2-r+k)} ${Y(y2)} ${N(x2-r)} ${Y(y2)} c`,`${N(x+r)} ${Y(y2)} l`,`${N(x+r-k)} ${Y(y2)} ${N(x)} ${Y(y2-r+k)} ${N(x)} ${Y(y2-r)} c`,`${N(x)} ${Y(y+r)} l`,`${N(x)} ${Y(y+r-k)} ${N(x+r-k)} ${Y(y)} ${N(x+r)} ${Y(y)} c`,"h"];
+     cur.push(stroke?`${hexRGB(col)} RG .7 w ${p.join(" ")} S`:`${hexRGB(col)} rg ${p.join(" ")} f`)},
+   line(x1,y1,x2,y2,col,lw=.6,dash){cur.push(`${hexRGB(col)} RG ${lw} w ${dash?"[3 2] 0 d ":""}${N(x1)} ${Y(y1)} m ${N(x2)} ${Y(y2)} l S${dash?" [] 0 d":""}`)},
+   poly(pts,col,lw=1.4){cur.push(`${hexRGB(col)} RG ${lw} w 1 J 1 j ${pts.map((p,i)=>`${N(p[0])} ${Y(p[1])} ${i?"l":"m"}`).join(" ")} S`)},
+   circle(cx,cy,r,col){api.arc(cx,cy,r,0,0,360,col)},
+   arc(cx,cy,r,ri,a0,a1,col){/* secteur d'anneau, angles en degrés, 0 = haut, sens horaire */if(a1-a0>=359.99){a1=a0+359.99}
+     const pt=(rr,a)=>{const t=(a-90)*Math.PI/180;return[cx+rr*Math.cos(t),cy+rr*Math.sin(t)]};
+     const seg=(rr,b0,b1)=>{const out=[];const n=Math.max(1,Math.ceil(Math.abs(b1-b0)/90));for(let i=0;i<n;i++){const s0=b0+(b1-b0)*i/n,s1=b0+(b1-b0)*(i+1)/n,d=(s1-s0)*Math.PI/180,k=4/3*Math.tan(d/4)*rr;
+       const p0=pt(rr,s0),p3=pt(rr,s1),t0=(s0-90)*Math.PI/180,t1=(s1-90)*Math.PI/180;out.push(`${N(p0[0]-k*Math.sin(t0))} ${Y(p0[1]+k*Math.cos(t0))} ${N(p3[0]+k*Math.sin(t1))} ${Y(p3[1]-k*Math.cos(t1))} ${N(p3[0])} ${Y(p3[1])} c`)}return out};
+     const s=pt(r,a0);let p=[`${N(s[0])} ${Y(s[1])} m`,...seg(r,a0,a1)];
+     if(ri>0){const e=pt(ri,a1);p.push(`${N(e[0])} ${Y(e[1])} l`,...seg(ri,a1,a0))}else p.push(`${N(cx)} ${Y(cy)} l`);
+     cur.push(`${hexRGB(col)} rg ${p.join(" ")} h f`)}};
+  drawPages(api);
+  pages.forEach((pg,i)=>{cur=pg;api.line(40,812,555,812,"#DCE3E8",.5);api.text(40,824,footer||"Mon Argent · par Clément SIE · document personnel",7.5,false,"#9AA7B0");api.text(555,824,"page "+(i+1)+" / "+pages.length,7.5,false,"#9AA7B0","right")});
+  const objs=[];const add=s=>{objs.push(s);return objs.length};
   const f1=add("<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>"),f2=add("<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>");
-  const pageIds=[];for(const p of pages){const content=p.join("\n");pageIds.push(add(`<< /Length ${new TextEncoder().encode(content).length} >>\nstream\n${content}\nendstream`))}
+  const pageIds=[];for(const p of pages){const content=p.join("\n");pageIds.push(add(`<< /Length ${content.length} >>\nstream\n${content}\nendstream`))}
   const pid=objs.length+pages.length+1,kids=[];
   for(const cid of pageIds)kids.push(add(`<< /Type /Page /Parent ${pid} 0 R /MediaBox [0 0 ${W} ${Hh}] /Contents ${cid} 0 R /Resources << /Font << /F1 ${f1} 0 R /F2 ${f2} 0 R >> >> >>`));
   add(`<< /Type /Pages /Kids [${kids.map(k=>k+" 0 R").join(" ")}] /Count ${kids.length} >>`);const cat=add(`<< /Type /Catalog /Pages ${pid} 0 R >>`);
-  let out="%PDF-1.4\n";const offs=[];const enc=new TextEncoder();let len=enc.encode(out).length;
-  objs.forEach((o,i)=>{offs.push(len);const s=`${i+1} 0 obj\n${o}\nendobj\n`;out+=s;len+=enc.encode(s).length});
-  const xref=len;out+=`xref\n0 ${objs.length+1}\n0000000000 65535 f \n`+offs.map(o=>String(o).padStart(10,"0")+" 00000 n \n").join("")+`trailer\n<< /Size ${objs.length+1} /Root ${cat} 0 R >>\nstartxref\n${xref}\n%%EOF`;
-  return new Blob([out],{type:"application/pdf"})}
-async function exportPdf(k){const s=monthStats(k),bud=totalBudget();const L=[...s.L].sort((a,b)=>sortKey(a).localeCompare(sortKey(b)));const t=THEMES[S.settings.palette]||THEMES.ardoise;const P1=t.dark?"#34526B":t.p,MON=t.m;
-  const blob=makePdf(p=>{let y;const head=first=>{p.page();p.rect(0,0,p.W,first?92:46,P1);p.text(40,first?40:30,"MON ARGENT - RELEVÉ "+ymLabel(k).toUpperCase(),first?18:12,true,"#FFFFFF");
-      if(first)p.text(40,64,(S.profile.name||"")+" - édité le "+new Date().toLocaleDateString("fr-FR"),10,false,"#DCE8EE");y=first?120:72};
-    head(true);
-    const kp=[["Revenus",s.rev],["Dépenses",s.dep],["Épargne nette",s.epa],["Budget utilisé",bud?Math.round(s.dep/bud*100)+" %":"-"]];
-    kp.forEach((q,i)=>{const x=40+i*130;p.rect(x,y,120,52,"#F2F5F7");p.text(x+10,y+18,q[0],9,false,"#7C8A94");p.text(x+10,y+40,typeof q[1]==="number"?fmt(q[1])+" F":q[1],14,true,i===1?P1:MON)});y+=78;
-    const need=h=>{if(y+h>800)head(false)};
-    p.text(40,y,"Dépenses par catégorie",13,true,P1);y+=8;
-    for(const c of CATS){const v=s.byCat[c[0]]||0,b=+S.budgets[c[0]]||0;if(!v&&!b)continue;need(20);y+=20;p.text(40,y,c[0],10);p.text(300,y,fmt(v)+" F",10,true,"#26323B","right");p.text(380,y,"/ "+fmt(b),9,false,"#7C8A94","right");p.rect(400,y-8,150,8,"#E3E9ED");if(b||v)p.rect(400,y-8,Math.min(150,150*(b?v/b:1)),8,v>b?"#C0605A":c[2])}
-    y+=34;need(60);p.text(40,y,"Sorties par moyen de paiement",13,true,P1);y+=6;const pays=Object.entries(s.byPay).sort((a,b)=>b[1]-a[1]),pt=pays.reduce((a,b)=>a+b[1],0)||1;
-    for(const [k2,v] of pays){need(20);y+=20;p.text(40,y,k2==="Carte bancaire"||k2==="Virement"?k2:wn(k2),10);p.text(300,y,fmt(v)+" F",10,true,"#26323B","right");p.rect(320,y-8,230*v/pt,8,PAYCOL[k2]||"#8A99A4");p.text(556,y,Math.round(v/pt*100)+"%",8,false,"#7C8A94","right")}
-    y+=34;need(40);p.text(40,y,"Besoins : "+fmt(s.bes)+" F   -   Envies : "+fmt(s.env)+" F ("+(s.dep?Math.round(s.env/s.dep*100):0)+" %)",11,true);
-    if(s.inv||s.ret){y+=18;p.text(40,y,"Placements : investi "+fmt(s.inv)+" F - récupéré "+fmt(s.ret)+" F",10)}
-    const ws=walletSummary();if(ws.length){y+=34;need(40+ws.length*18);p.text(40,y,"Soldes par compte (à ce jour)",13,true,P1);y+=8;
-      [["Compte",46],["Départ",300],["Entrées",380],["Sorties",460],["Solde",549]].forEach(([h,x],i)=>p.text(x,y+12,h,9,true,P1,i?"right":"left"));y+=14;
-      for(const r of ws){y+=18;p.text(46,y,r.name,10);p.text(300,y,fmt(r.start),9.5,false,"#7C8A94","right");p.text(380,y,"+"+fmt(r.ins),9.5,false,MON,"right");p.text(460,y,"-"+fmt(r.outs),9.5,false,"#26323B","right");p.text(549,y,(r.bal<0?"-":"")+fmt(Math.abs(r.bal))+" F",10,true,r.bal<0?"#C0605A":MON,"right")}}
-    y+=30;need(60);p.text(40,y,"Détail des opérations ("+L.length+")",13,true,P1);y+=10;
-    const th=()=>{p.rect(40,y,515,18,"#E6EFF1");["Date","Heure","Sous-catégorie","Compte","Montant"].forEach((h,i)=>p.text([46,104,140,330,549][i],y+12,h,9,true,P1,i===4?"right":"left"));y+=18};th();
-    L.forEach((e,i)=>{if(y>800){head(false);th()}const inf=info(e.sub);y+=16;if(i%2)p.rect(40,y-11,515,16,"#F7FAFB");p.text(46,y,e.date.split("-").reverse().join("/"),8.5);p.text(104,y,e.time||"",8.5,false,"#7C8A94");p.text(140,y,(e.sub+(e.note?" - "+e.note:"")).slice(0,36),8.5);p.text(330,y,((e.pay==="Carte bancaire"||e.pay==="Virement"?e.pay:wn(e.pay||""))+(e.to?" > "+wn(e.to):"")).slice(0,30),8.5);
-      p.text(549,y,(inf.sign>0?"+":inf.sign<0?"-":"")+fmt(e.amount),8.5,true,inf.sign>0?MON:"#26323B","right")})});
-  await shareFile(blob,"Releve_MonArgent_"+k+".pdf");toast("📄 Relevé prêt")}
+  const info=add(`<< /Title (${pdfStr("Mon Argent - rapport")}) /Author (${pdfStr("Mon Argent - Clément SIE")}) /Producer (Mon Argent) >>`);
+  let out="%PDF-1.4\n%\xE2\xE3\xCF\xD3\n";const offs=[];objs.forEach((o,i)=>{offs.push(out.length);out+=`${i+1} 0 obj\n${o}\nendobj\n`});
+  const xref=out.length;out+=`xref\n0 ${objs.length+1}\n0000000000 65535 f \n${offs.map(o=>String(o).padStart(10,"0")+" 00000 n \n").join("")}trailer\n<< /Size ${objs.length+1} /Root ${cat} 0 R /Info ${info} 0 R >>\nstartxref\n${xref}\n%%EOF`;
+  const bytes=new Uint8Array(out.length);for(let i=0;i<out.length;i++)bytes[i]=out.charCodeAt(i)&255;return new Blob([bytes],{type:"application/pdf"})}
+
+async function exportPdf(k){const D=reportData(k);if(!D.L.length){toast("Aucune opération à exporter");return}
+  const P1="#"+XC.slate,TXT="#26323B",MUT="#7C8A94",LINE="#DCE3E8",SOFT="#F3F6F8",MON="#"+XC.money,ALR="#"+XC.alert,LAV="#"+XC.lav,TEAL="#"+XC.teal,GOLD="#"+XC.gold;
+  const blob=makePdf(p=>{let y=0;const L0=40,R0=555,CW=R0-L0;
+    let curT="RAPPORT FINANCIER";const top=(t,sub)=>{if(!/suite$/.test(t))curT=t;p.page();p.rect(0,0,595,74,P1);p.rect(0,74,595,4,TEAL);p.text(L0,34,t,19,true,"#FFFFFF");p.text(L0,54,sub,9.5,false,"#DDE7EC");p.text(R0,34,"Mon Argent",11,true,"#FFFFFF","right");p.text(R0,50,"par Clément SIE",8.5,false,"#DDE7EC","right");y=100};
+    const need=h=>{if(y+h>800){top(curT+" · suite",D.period);}};
+    const h2=t=>{need(40);p.text(L0,y,t,13,true,P1);p.line(L0,y+6,R0,y+6,LINE,.8);y+=24};
+    const sub=`${D.period}  ·  ${D.L.length} opérations  ·  édité le ${new Date().toLocaleDateString("fr-FR")}${S.profile.name?"  ·  "+S.profile.name:""}`;
+    /* ---------- PAGE 1 : synthèse ---------- */
+    top("RAPPORT FINANCIER",sub);
+    const cards=[["REVENUS",D.s.rev,MON,D.prev&&D.prev.rev?"mois préc. "+F(D.prev.rev):D.nM+" mois"],["DÉPENSES",D.s.dep,ALR,D.prev&&D.prev.dep?(D.s.dep>=D.prev.dep?"+":"-")+Math.abs(Math.round((D.s.dep-D.prev.dep)/D.prev.dep*100))+" % vs mois préc.":"moy. "+F(Math.round(D.s.dep/D.nM))+" / mois"],["ÉPARGNE NETTE",D.s.epa,LAV,"taux "+pctS(D.rate)+" · cible "+pctS(D.target)],
+      ["DISPONIBLE",D.bal,D.bal<0?ALR:P1,"tous comptes, aujourd'hui"],["BUDGET UTILISÉ",null,D.lv>=0?"#"+LVL_COL[D.lv]:MUT,D.bud?F(D.ms.dep)+" sur "+F(D.bud):"aucun budget fixé"],["RESTE APRÈS DÉPENSES",D.s.rev-D.s.dep-D.s.epa-D.s.inv+D.s.ret,P1,"revenus - dépenses - épargne"]];
+    const cw=(CW-20)/3;cards.forEach((c,i)=>{const x=L0+(i%3)*(cw+10),yy=y+Math.floor(i/3)*70;p.rrect(x,yy,cw,60,8,SOFT);p.rect(x,yy+10,3,40,c[2]);p.text(x+14,yy+17,c[0],7.5,true,MUT);
+      const val=c[1]==null?(D.bud?Math.round(D.p*100)+" %":"—"):(c[1]<0?"-":"")+fmt(Math.abs(c[1]))+" F";p.text(x+14,yy+38,val,17,true,c[2],"left",cw-20);p.text(x+14,yy+51,c[3],7.5,false,MUT,"left",cw-20)});
+    y+=150;
+    if(D.lv>=0){const lc="#"+LVL_COL[D.lv],lb="#"+LVL_BG[D.lv];p.rrect(L0,y,CW,40,8,lb);p.rect(L0,y,5,40,lc);p.text(L0+16,y+16,"Niveau du budget : "+LVL_TXT[D.lv],11,true,lc);
+      p.text(L0+16,y+31,`${Math.round(D.p*100)} % du budget dépensé pour ${Math.round(D.pt*100)} % du mois écoulé (${ymLabel(D.lastM)}, jour ${D.dayN}/${D.dim}).`,8.5,false,TXT);
+      const bx=R0-140,bw=125;p.rrect(bx,y+14,bw,10,5,"#FFFFFF");p.rrect(bx,y+14,Math.max(10,Math.min(1,D.p)*bw),10,5,lc);p.line(bx+D.pt*bw,y+10,bx+D.pt*bw,y+28,TXT,1);y+=56}
+    /* donut catégories */
+    h2("Où va ton argent");const cr=D.catRows,topC=cr.slice(0,8),other=cr.slice(8).reduce((a,c)=>a+c.v,0);const items=[...topC.map(c=>({n:c.cat,v:c.v,c:"#"+c.col})),...(other?[{n:"Autres",v:other,c:"#B5C0C7"}]:[])];
+    const cx=L0+80,cy=y+80,R=72,RI=44;if(D.s.dep){let a=0;for(const it of items){const da=it.v/D.s.dep*360;p.arc(cx,cy,R,RI,a,a+da,it.c);a+=da}}else p.arc(cx,cy,R,RI,0,360,LINE);
+    p.text(cx,cy-2,fmt(D.s.dep),12,true,TXT,"center");p.text(cx,cy+11,"F dépensés",7.5,false,MUT,"center");
+    let ly=y+12;const lx=L0+180;items.forEach(it=>{p.rrect(lx,ly-7,9,9,2,it.c);p.text(lx+15,ly,it.n,9,false,TXT,"left",150);p.text(lx+250,ly,F(it.v),9,true,TXT,"right");p.text(lx+290,ly,pctS(it.v/D.s.dep),9,false,MUT,"right");
+      p.rrect(lx+300,ly-6,R0-lx-300,6,3,SOFT);p.rrect(lx+300,ly-6,Math.max(4,(R0-lx-300)*it.v/(items[0].v||1)),6,3,it.c);ly+=17});
+    y=Math.max(cy+R+18,ly+6);
+    /* évolution */
+    const ev=D.evo.slice(-6);if(ev.length){need(210);h2(ev.length>1?"Évolution sur "+ev.length+" mois":"Revenus, dépenses et épargne");const gx=L0+40,gw=CW-50,gh=120,gy=y+8;const mx=Math.max(1,...ev.flatMap(m=>[m.rev,m.dep,m.epa]));
+      const nice=(()=>{const e=Math.pow(10,Math.floor(Math.log10(mx)));const f=mx/e;return(f<=2?2:f<=5?5:10)*e})();
+      for(let i=0;i<=4;i++){const yy=gy+gh-gh*i/4;p.line(gx,yy,gx+gw,yy,LINE,.4);p.text(gx-6,yy+3,fmt(nice*i/4),7,false,MUT,"right")}
+      const slot=gw/ev.length,bw=Math.min(18,slot/4.5);ev.forEach((m,i)=>{const x0=gx+slot*i+slot/2-bw*1.5-2;[[m.rev,MON],[m.dep,ALR],[m.epa,LAV]].forEach(([v,c],j)=>{const h=gh*Math.max(0,v)/nice;if(h>0)p.rect(x0+j*(bw+2),gy+gh-h,bw,h,c)});p.text(gx+slot*i+slot/2,gy+gh+12,["janv.","févr.","mars","avr.","mai","juin","juil.","août","sept.","oct.","nov.","déc."][+m.m.slice(5)-1]+" "+m.m.slice(2,4),7.5,false,MUT,"center")});
+      [["Revenus",MON],["Dépenses",ALR],["Épargne",LAV]].forEach(([n,c],i)=>{p.rrect(gx+i*80,gy+gh+22,8,8,2,c);p.text(gx+i*80+12,gy+gh+29,n,8,false,TXT)});y=gy+gh+44}
+    /* ---------- PAGE 2 : budgets, comptes, projets ---------- */
+    top("BUDGETS, COMPTES ET PROJETS",sub);
+    if(D.budRows.length){h2("Budgets de "+ymLabel(D.lastM));p.text(L0,y,"Catégorie",8,true,MUT);p.text(L0+250,y,"Dépensé",8,true,MUT,"right");p.text(L0+315,y,"Budget",8,true,MUT,"right");p.text(R0,y,"Statut",8,true,MUT,"right");y+=12;
+      for(const b of D.budRows){need(24);const l=b.b?budgetLevel(b.r,D.pt):4,lc="#"+LVL_COL[l];p.text(L0,y+4,b.cat,9.5,false,TXT,"left",160);p.text(L0+250,y+4,F(b.v),9.5,true,TXT,"right");p.text(L0+315,y+4,b.b?F(b.b):"-",9,false,MUT,"right");
+        const bx=L0+330,bw=110;p.rrect(bx,y-2,bw,8,4,SOFT);p.rrect(bx,y-2,Math.max(6,Math.min(1,b.r)*bw),8,4,lc);if(b.b)p.line(bx+D.pt*bw,y-5,bx+D.pt*bw,y+9,TXT,.6);
+        p.text(R0,y+4,b.b?Math.round(b.r*100)+" % · "+(b.rest>=0?"reste "+fmt(b.rest):"+"+fmt(-b.rest)):"sans budget",8.5,true,b.b?lc:MUT,"right");y+=17}
+      p.line(L0,y-6,R0,y-6,LINE,.6);p.text(L0,y+6,"TOTAL",9.5,true,TXT);p.text(L0+250,y+6,F(D.ms.dep),9.5,true,TXT,"right");p.text(L0+315,y+6,F(D.bud),9,true,MUT,"right");p.text(R0,y+6,D.bud?Math.round(D.p*100)+" % utilisé":"",9,true,D.lv>=0?"#"+LVL_COL[D.lv]:MUT,"right");y+=18;
+      p.text(L0,y+4,"Le trait vertical indique la part du mois écoulée : une barre qui le dépasse signale une dépense trop rapide.",7.5,false,MUT);y+=24}
+    if(D.wsum.length){h2("Soldes par compte");p.text(L0,y,"Compte",8,true,MUT);p.text(L0+215,y,"Départ",8,true,MUT,"right");p.text(L0+290,y,"Entrées",8,true,MUT,"right");p.text(L0+365,y,"Sorties",8,true,MUT,"right");p.text(R0,y,"Solde actuel",8,true,MUT,"right");y+=14;
+      const mxB=Math.max(1,...D.wsum.map(w=>Math.abs(w.bal)));for(const w of D.wsum){need(22);p.text(L0,y+4,w.name,9.5,true,TXT,"left",120);p.text(L0+215,y+4,fmt(w.start),9,false,MUT,"right");p.text(L0+290,y+4,"+"+fmt(w.ins),9,false,MON,"right");p.text(L0+365,y+4,"-"+fmt(w.outs),9,false,ALR,"right");
+        p.rrect(L0+378,y-3,80*Math.abs(w.bal)/mxB+2,9,3,w.bal<0?ALR:TEAL);p.text(R0,y+4,(w.bal<0?"-":"")+fmt(Math.abs(w.bal))+" F",10,true,w.bal<0?ALR:TXT,"right");y+=17}
+      p.line(L0,y-5,R0,y-5,LINE,.6);p.text(L0,y+7,"TOTAL DISPONIBLE",9.5,true,TXT);p.text(R0,y+7,(D.bal<0?"-":"")+fmt(Math.abs(D.bal))+" F",11,true,D.bal<0?ALR:MON,"right");y+=18;
+      p.text(L0,y+4,`Solde de départ saisi le ${dFR(S.wallets.startDate)}. Contrôle : départ + entrées - sorties = solde actuel (transferts inclus).`,7.5,false,MUT);y+=24}
+    h2("Besoins et envies");need(50);const bw2=CW,bshare=D.s.dep?D.s.bes/D.s.dep:0;p.rrect(L0,y,bw2,16,8,GOLD);if(bshare>0)p.rrect(L0,y,Math.max(16,bw2*bshare),16,8,P1);
+    p.text(L0+8,y+11,bshare>.12?"Besoins "+pctS(bshare):"",8.5,true,"#FFFFFF");p.text(R0-8,y+11,1-bshare>.12?"Envies "+pctS(1-bshare):"",8.5,true,"#FFFFFF","right");
+    p.text(L0,y+30,"Besoins (essentiel) : "+F(D.s.bes),9,false,TXT);p.text(R0,y+30,"Envies (plaisir) : "+F(D.s.env),9,false,TXT,"right");y+=50;
+    if(D.pots.length){h2("Projets d'achat");for(const pt of D.pots){need(30);p.text(L0,y+4,pt.name,10,true,TXT,"left",170);p.text(L0+300,y+4,F(pt.saved)+" / "+F(pt.target),9,false,MUT,"right");const bx=L0+315,bw=130;p.rrect(bx,y-3,bw,9,4,SOFT);p.rrect(bx,y-3,Math.max(8,Math.min(1,pt.r)*bw),9,4,pt.status==="En cours"?MON:MUT);p.text(R0,y+4,pt.status==="En cours"?Math.round(pt.r*100)+" %":pt.status,8.5,true,pt.status==="En cours"?MON:MUT,"right",95);y+=19}y+=4}
+    if(D.loans.length){h2("Prêts et dettes");for(const l of D.loans){need(22);p.text(L0,y+4,l.person+" · "+l.sens,9.5,false,TXT,"left",230);p.text(L0+330,y+4,"reste "+F(l.rest)+" sur "+F(l.amount),9,true,l.rest?ALR:MON,"right");p.text(R0,y+4,l.rest?(l.late?"En retard":(l.due?"échéance "+dFR(l.due):"en cours")):"Soldé",8.5,true,l.late?ALR:MUT,"right");y+=18}}
+    /* ---------- PAGE 3 : analyses ---------- */
+    top("ANALYSES ET OBSERVATIONS",sub);
+    h2("Indicateurs clés");const kk=[["Opérations",fmt(D.L.length)],["Dépense moyenne",F(D.deps.length?Math.round(D.s.dep/D.deps.length):0)],["Moyenne par jour",F(D.span?Math.round(D.s.dep/D.span):0)],["Jours sans dépense",D.daysNoSpend+" / "+D.span],["Jour le plus cher",D.maxDay?dFR(D.maxDay[0]):"-"],["Montant ce jour",D.maxDay?F(D.maxDay[1]):"-"],["Part des envies",D.s.dep?pctS(D.s.env/D.s.dep):"-"],["Taux d'épargne",pctS(D.rate)]];
+    const kw=(CW-30)/4;kk.forEach(([l,v],i)=>{const x=L0+(i%4)*(kw+10),yy=y+Math.floor(i/4)*44;p.rrect(x,yy,kw,36,6,SOFT);p.text(x+10,yy+13,l,7.5,true,MUT,"left",kw-14);p.text(x+10,yy+28,v,11.5,true,TXT,"left",kw-14)});y+=100;
+    h2("Observations et pistes d'action");for(const x of D.ins){const n=p.lines(x.t,9,CW-24);need(n*12+8);const c=x.l===2?ALR:x.l===1?"#"+XC.amber:MON;p.rrect(L0,y-7,8,8,4,c);y=p.wrap(L0+16,y,x.t,9,CW-24,12,TXT)+5}
+    if(D.top.length){h2("Les "+D.top.length+" plus grosses dépenses");const mxT=D.top[0].amount||1;D.top.forEach((e,i)=>{need(18);p.text(L0,y+4,(i+1)+".",9,true,MUT);p.text(L0+16,y+4,e.sub+(e.note?" · "+e.note:""),9,false,TXT,"left",200);p.text(L0+262,y+4,dFR(e.date)+" · "+pn(e.pay),8,false,MUT,"left",110);
+      p.rrect(L0+378,y-3,90*e.amount/mxT+2,8,3,"#E7B3AE");p.text(R0,y+4,F(e.amount),9.5,true,TXT,"right");y+=15});y+=8}
+    if(D.s.dep){need(170);h2("Dépenses selon le jour de la semaine");const ord=[1,2,3,4,5,6,0],mxW=Math.max(1,...D.wd),gx=L0+10,gw=CW-20,gh=80,gy=y+4,slot=gw/7;
+      ord.forEach((d,i)=>{const h=gh*D.wd[d]/mxW,x=gx+slot*i+slot*.2,w=slot*.6;p.rrect(x,gy+gh-Math.max(2,h),w,Math.max(2,h),3,D.wd[d]===mxW?ALR:TEAL);p.text(x+w/2,gy+gh-h-4,D.wd[d]?fmt(D.wd[d]):"",7,true,TXT,"center");p.text(x+w/2,gy+gh+11,WD[d].slice(0,3)+".",8,false,MUT,"center")});y=gy+gh+28}
+    const days=Object.keys(D.byDay).sort();if(days.length>2&&D.k){need(170);h2("Dépenses jour par jour");const gx=L0+40,gw=CW-50,gh=80,gy=y+4,dim=D.dim,mx=Math.max(1,...Object.values(D.byDay)),perDay=D.bud/dim;const top2=Math.max(mx,perDay)*1.1;
+      for(let i=0;i<=3;i++){const yy=gy+gh-gh*i/3;p.line(gx,yy,gx+gw,yy,LINE,.4);p.text(gx-6,yy+3,fmt(Math.round(top2*i/3)),7,false,MUT,"right")}
+      const slot=gw/dim;for(let d=1;d<=dim;d++){const key=D.k+"-"+String(d).padStart(2,"0"),v=D.byDay[key]||0,h=gh*v/top2;if(v)p.rect(gx+slot*(d-1)+slot*.15,gy+gh-h,slot*.7,h,perDay&&v>perDay?ALR:TEAL);if(d===1||d%5===0)p.text(gx+slot*(d-.5),gy+gh+10,String(d),7,false,MUT,"center")}
+      if(perDay){const yy=gy+gh-gh*perDay/top2;p.line(gx,yy,gx+gw,yy,GOLD,1,1);p.text(gx+gw,yy-3,"budget / jour "+fmt(Math.round(perDay)),7,true,GOLD,"right")}y=gy+gh+26}
+    /* ---------- PAGES suivantes : journal ---------- */
+    if(y>560)top("JOURNAL DÉTAILLÉ DES OPÉRATIONS",sub);else{y+=10;h2("Journal détaillé des opérations")}
+    const th=()=>{p.rect(L0,y-10,CW,15,P1);[["Heure",L0+6,"left"],["Opération",L0+44,"left"],["Compte",L0+300,"left"],["Entrée",L0+440,"right"],["Sortie",R0-6,"right"]].forEach(([t,x,al])=>p.text(x,y,t,8,true,"#FFFFFF",al));y+=16};th();
+    const byD={};for(const e of D.L)(byD[e.date]=byD[e.date]||[]).push(e);
+    for(const [d,list] of Object.entries(byD)){if(y+34>800){top("JOURNAL DÉTAILLÉ · suite",sub);th()}
+      const din=list.reduce((a,e)=>a+(info(e.sub).sign>0?+e.amount:0),0),dout=list.reduce((a,e)=>a+(info(e.sub).sign<0?+e.amount:0),0),dd=parseD(d);
+      p.rect(L0,y-9,CW,14,SOFT);p.text(L0+6,y+1,WD[dd.getDay()]+" "+dFR(d),8.5,true,P1);p.text(L0+440,y+1,din?"+"+fmt(din):"",8.5,true,MON,"right");p.text(R0-6,y+1,dout?"-"+fmt(dout):"",8.5,true,ALR,"right");y+=15;
+      for(const e of list){if(y>796){top("JOURNAL DÉTAILLÉ · suite",sub);th()}const i=info(e.sub),a=+e.amount||0,tr=i.type==="Transfert";
+        p.text(L0+6,y,e.time||"",8,false,MUT);p.text(L0+44,y,e.sub+(e.note?" · "+e.note:""),8.5,false,tr?MUT:TXT,"left",250);p.text(L0+300,y,pn(e.pay)+(e.to?" > "+pn(e.to):""),8,false,MUT,"left",110);
+        if(i.sign>0)p.text(L0+440,y,fmt(a),8.5,true,MON,"right");else if(i.sign<0)p.text(R0-6,y,fmt(a),8.5,false,TXT,"right");else p.text(R0-6,y,"("+fmt(a)+")",8,false,MUT,"right");
+        p.line(L0,y+4,R0,y+4,"#EEF2F4",.4);y+=13}y+=4}
+    if(y+26>806){top("JOURNAL DÉTAILLÉ · suite",sub)}p.line(L0,y,R0,y,P1,1);y+=14;const tin=D.L.reduce((a,e)=>a+(info(e.sub).sign>0?+e.amount:0),0),tout=D.L.reduce((a,e)=>a+(info(e.sub).sign<0?+e.amount:0),0);
+    p.text(L0+6,y,"TOTAL DE LA PÉRIODE",9.5,true,TXT);p.text(L0+440,y,"+"+fmt(tin),9.5,true,MON,"right");p.text(R0-6,y,"-"+fmt(tout),9.5,true,ALR,"right");y+=14;
+    p.text(L0+6,y,"Les montants entre parenthèses sont des transferts entre tes comptes : ils ne comptent ni en entrée ni en sortie.",7.5,false,MUT)
+  },"Mon Argent · rapport "+D.period+" · document personnel, ne pas diffuser");
+  await shareFile(blob,"MonArgent_rapport_"+(k||"complet_"+today())+".pdf");toast("📄 Rapport PDF prêt")}
 
 /* ================= PREMIER LANCEMENT ================= */
 const BUD_PCT={"Alimentation":.22,"Transport":.10,"Logement & maison":.18,"Communication & digital":.06,"Habillement & beauté":.03,"Santé":.03,"Formation & carrière":.02,"Religion & dons":.02,"Loisirs & sorties":.04,"Famille & proches":.03,"Imprévus":.03,"Frais financiers":.01,"Impôts & administratif":.01};
@@ -1577,6 +1954,7 @@ function dailyNotif(){if(S.settings.notifDay===today()||!S.settings.onboarded)re
 /* ================= DÉMARRAGE ================= */
 setTimeout(()=>{const sp=$("#splash");sp.classList.add("out");setTimeout(()=>sp.remove(),600)},1300);$("#splash").onclick=()=>$("#splash").classList.add("out");
 if(!S.wallets||!S.wallets.start){const first=S.entries.map(e=>e.date).sort()[0];S.wallets={start:{"Espèces":+S.profile.startCash||0},startDate:first?addDays(first,-1):today(),startTs:0};save()}
+if(!S.settings.lg32){S.settings.lg32=1;if(S.settings.onboarded&&S.settings.style==="cards"){S.settings.style="glass";setTimeout(()=>toast("✨ Nouveau : style Liquid Glass (Réglages → Apparence pour changer)"),2600)}save()}
 applyTheme();buildLockpad();render();fxStart();
 if(S.settings.pin&&!sessionStorage.getItem("ma-unlocked"))showLock("unlock");
 else if(!S.settings.onboarded)setTimeout(onboarding,300);
