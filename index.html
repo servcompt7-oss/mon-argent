@@ -275,7 +275,7 @@ body.sheet-open nav.tabs .fab{transform:rotate(45deg) scale(.92)}
 .grab{background:color-mix(in srgb,var(--muted) 45%,transparent);width:38px}
 .overlay{transition:opacity .35s var(--soft),backdrop-filter .35s;backdrop-filter:blur(0px);-webkit-backdrop-filter:blur(0px)}
 .overlay.on{backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
-.sheet.on #sheetBody>*{animation:rise .5s var(--soft) both}
+.sheet.on:not(.redraw) #sheetBody>*{animation:rise .5s var(--soft) both}
 .sheet.on #sheetBody>*:nth-child(2){animation-delay:.03s}.sheet.on #sheetBody>*:nth-child(3){animation-delay:.06s}.sheet.on #sheetBody>*:nth-child(4){animation-delay:.09s}.sheet.on #sheetBody>*:nth-child(n+5){animation-delay:.12s}
 /* message et notification en verre */
 .toast{background:color-mix(in srgb,var(--text) 80%,transparent);backdrop-filter:blur(22px) saturate(180%);-webkit-backdrop-filter:blur(22px) saturate(180%);border:1px solid rgba(255,255,255,.18);box-shadow:inset 0 1px 1px rgba(255,255,255,.25),0 10px 30px rgba(0,0,0,.22);border-radius:20px;transition:transform .55s var(--spring),visibility .55s}
@@ -301,10 +301,52 @@ body.sheet-open nav.tabs .fab{transform:rotate(45deg) scale(.92)}
 :root.st-glass .hero::after{content:"";position:absolute;inset:0;width:auto;height:auto;border-radius:inherit;pointer-events:none;background:linear-gradient(calc(120deg + var(--gx) * 1.5deg),rgba(255,255,255,.28),rgba(255,255,255,0) 40%,rgba(255,255,255,0) 75%,rgba(255,255,255,.12))}
 :root.st-glass .field,:root.st-glass .chip{background:color-mix(in srgb,var(--card) 55%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-color:var(--lg-bd)}
 @media (prefers-reduced-motion:reduce){:root.st-glass body::before{animation:none}nav.tabs .lens{transition:none}}
+
+/* ================= v4.0 ================= */
+.liquid{position:absolute;inset:0;width:120px;height:120px;pointer-events:none}
+.lqTilt{transform-origin:60px 60px;transform:rotate(calc(var(--gx) * -.9deg));transition:transform .4s}
+.lqW1{animation:lqMove 3.6s linear infinite}.lqW2{animation:lqMove 2.4s linear infinite reverse}
+@keyframes lqMove{from{transform:translateX(-60px)}to{transform:translateX(0)}}
+.coinRain{position:fixed;top:-40px;z-index:131;font-size:26px;pointer-events:none;animation:coinRain 1.4s cubic-bezier(.4,.1,.6,1) forwards}
+@keyframes coinRain{0%{transform:translateY(0) rotate(0);opacity:1}85%{opacity:1}100%{transform:translateY(105vh) rotate(540deg);opacity:0}}
+.gemFx{position:fixed;left:50%;top:42%;z-index:131;font-size:74px;pointer-events:none;transform:translate(-50%,-50%);animation:gem 1.4s var(--spring) forwards;filter:drop-shadow(0 0 18px rgba(120,190,255,.9))}
+@keyframes gem{0%{transform:translate(-50%,-50%) scale(.2) rotate(-30deg);opacity:0}35%{transform:translate(-50%,-50%) scale(1.25) rotate(8deg);opacity:1}70%{transform:translate(-50%,-50%) scale(1);opacity:1}100%{transform:translate(-50%,-160%) scale(.4);opacity:0}}
+.trophyOv{position:fixed;inset:0;z-index:160;background:radial-gradient(circle at 50% 40%,rgba(40,60,80,.55),rgba(5,10,15,.85));backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;text-align:center;padding:30px;animation:fadeIn .3s both}
+.trophyOv.out{opacity:0;transition:opacity .3s}.trophyOv b{font-size:22px;margin-top:22px}.trophyOv small{opacity:.85;margin-top:6px;font-size:14px}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+.trophy3d{width:96px;height:96px;margin:0 auto;border-radius:50%;display:grid;place-items:center;perspective:400px;background:radial-gradient(circle at 35% 30%,#FFF6C8,#E8B923 45%,#9C7410);box-shadow:inset 0 3px 6px rgba(255,255,255,.7),inset 0 -6px 12px rgba(0,0,0,.25),0 10px 30px rgba(232,185,35,.45);animation:spinY 3.2s linear infinite;transform-style:preserve-3d}
+.trophy3d span{font-size:48px;filter:drop-shadow(0 2px 3px rgba(0,0,0,.3))}.trophy3d.big{width:150px;height:150px;animation:spinIn 1s var(--spring) both,spinY 4s 1s linear infinite}.trophy3d.big span{font-size:76px}
+@keyframes spinY{from{transform:rotateY(0)}to{transform:rotateY(360deg)}}@keyframes spinIn{from{transform:scale(.2) rotateY(-540deg)}to{transform:scale(1) rotateY(0)}}
+.yearCard{display:flex;gap:14px;align-items:center;padding:16px;border-radius:20px;margin-bottom:10px;color:#fff;background:linear-gradient(135deg,hsl(calc(200deg + var(--h)) 45% 38%),hsl(calc(240deg + var(--h)) 45% 55%));box-shadow:inset 0 1px 1px rgba(255,255,255,.35),0 8px 24px rgba(20,30,50,.18);animation:rise .6s var(--spring) both}
+.yearCard span{font-size:36px}.yearCard b{font-size:20px;display:block}.yearCard small{opacity:.9}
+.photoView{position:fixed;inset:0;z-index:170;background:rgba(0,0,0,.9);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px;animation:fadeIn .25s}
+.photoView img{max-width:100%;max-height:80vh;border-radius:14px}
+.fxIn{display:flex;gap:8px;margin:2px 0 8px}.fxIn .field{flex:1}
+.rcThumb{display:flex;align-items:center;gap:10px;margin-top:8px}
+/* ciel selon l'heure (style Liquid Glass) */
+:root.st-glass.sky body::before{background:radial-gradient(42% 32% at 18% 18%,color-mix(in srgb,var(--sky1) 70%,transparent),transparent 70%),radial-gradient(36% 30% at 85% 28%,color-mix(in srgb,var(--sky2) 65%,transparent),transparent 70%),radial-gradient(42% 34% at 30% 80%,color-mix(in srgb,var(--sky3) 55%,transparent),transparent 70%),radial-gradient(30% 26% at 80% 85%,color-mix(in srgb,var(--money) 30%,transparent),transparent 70%)}
+:root.st-glass.sky-night body::after{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.55;background-image:radial-gradient(1.2px 1.2px at 12% 18%,#fff,transparent),radial-gradient(1px 1px at 32% 8%,#fff,transparent),radial-gradient(1.4px 1.4px at 58% 22%,#fff,transparent),radial-gradient(1px 1px at 76% 12%,#fff,transparent),radial-gradient(1.2px 1.2px at 88% 34%,#fff,transparent),radial-gradient(1px 1px at 22% 44%,#fff,transparent),radial-gradient(1.3px 1.3px at 66% 52%,#fff,transparent),radial-gradient(1px 1px at 44% 66%,#fff,transparent),radial-gradient(1.2px 1.2px at 8% 74%,#fff,transparent),radial-gradient(1px 1px at 92% 70%,#fff,transparent);animation:twinkle 5s ease-in-out infinite alternate}
+@keyframes twinkle{from{opacity:.3}to{opacity:.7}}
+:root.warm .warmOv{opacity:1}.warmOv{position:fixed;inset:0;z-index:119;pointer-events:none;opacity:0;transition:opacity 1.5s;background:rgba(255,150,60,.07);mix-blend-mode:multiply}
+/* motif pagne (thème Pagne) */
+:root.pat-wax body{background-image:radial-gradient(circle at 25% 25%,color-mix(in srgb,var(--second) 22%,transparent) 0 9px,transparent 10px),radial-gradient(circle at 75% 75%,color-mix(in srgb,var(--money) 18%,transparent) 0 6px,transparent 7px),repeating-linear-gradient(45deg,transparent 0 22px,color-mix(in srgb,var(--primary) 6%,transparent) 22px 24px);background-size:56px 56px,56px 56px,auto;background-attachment:fixed}
+/* fond photo personnel */
+:root.has-bgimg body::before{content:"";position:fixed;inset:-40px;z-index:0;pointer-events:none;background:var(--bgimg) center/cover no-repeat;filter:blur(18px) saturate(1.15);opacity:.6;animation:none}
+:root.dark.has-bgimg body::before{opacity:.42}
+/* écran de démarrage animé */
+#splash svg.splogo{width:124px;height:124px;border-radius:32px;box-shadow:0 18px 50px rgba(0,0,0,.35);animation:splogo 1s cubic-bezier(.2,.9,.25,1.2) both}
+.spC{stroke-dasharray:260;stroke-dashoffset:260;animation:draw 1s .2s cubic-bezier(.6,0,.2,1) forwards}
+.spB{transform-box:fill-box;transform-origin:bottom;transform:scaleY(0);animation:grow .5s var(--spring) forwards}
+.spA{stroke-dasharray:80;stroke-dashoffset:80;animation:draw .6s 1.15s ease-out forwards}.spS{opacity:0;animation:pop .5s 1.5s var(--spring) forwards}
+@keyframes draw{to{stroke-dashoffset:0}}@keyframes grow{to{transform:scaleY(1)}}@keyframes pop{from{opacity:0;transform:scale(0)}to{opacity:1;transform:scale(1)}}
 </style>
 </head>
 <body>
-<div id="splash"><img src="icon-512.png?v=3" alt=""><b>Mon Argent</b><small>par Clément SIE</small></div>
+<div id="splash"><svg class="splogo" viewBox="0 0 128 128" aria-hidden="true"><defs><linearGradient id="spg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2B455C"/><stop offset="1" stop-color="#3F8F94"/></linearGradient></defs><rect width="128" height="128" rx="30" fill="url(#spg)"/>
+ <path class="spC" d="M92 40 A36 36 0 1 0 92 88" fill="none" stroke="#8EE0BF" stroke-width="13" stroke-linecap="round"/>
+ <rect class="spB" x="47" y="70" width="9" height="16" rx="2.5" fill="#fff" style="animation-delay:.75s"/><rect class="spB" x="60" y="60" width="9" height="26" rx="2.5" fill="#fff" style="animation-delay:.87s"/><rect class="spB" x="73" y="50" width="9" height="36" rx="2.5" fill="#fff" style="animation-delay:.99s"/>
+ <path class="spA" d="M44 62 L60 50 L70 56 L92 34" fill="none" stroke="#3FD08F" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path class="spS" d="M84 30 L96 30 L96 42" fill="none" stroke="#3FD08F" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" style="transform-origin:96px 30px"/>
+ <circle class="spS" cx="104" cy="22" r="3" fill="#fff" style="animation-delay:1.65s;transform-origin:104px 22px"/></svg><b>Mon Argent</b><small>par Clément SIE</small></div>
 <canvas id="fx"></canvas>
 <div class="app">
   <header class="top">
@@ -330,7 +372,7 @@ body.sheet-open nav.tabs .fab{transform:rotate(45deg) scale(.92)}
 <div class="sheet" id="sheet"><div class="grab"></div><div id="sheetBody"></div></div>
 <div id="zoom"><div class="zc" id="zoomBody"></div></div>
 <div id="bigspend"><div class="bc" id="bigBody"></div></div>
-<div class="statusbar"></div><div class="toast" id="toast"></div>
+<div class="statusbar"></div><div class="warmOv"></div><div class="toast" id="toast"></div>
 <div class="notif" id="notif"><img src="icon-180.png" alt=""><div style="flex:1"><b>Mon Argent</b><small>maintenant</small><p id="notifTxt"></p></div></div>
 <canvas id="confetti"></canvas>
 <div id="lock"><img src="icon-180.png" alt=""><div style="font-size:18px;font-weight:700;text-align:center" id="lockTitle">Entre ton code</div><div class="dots" id="dots"><i></i><i></i><i></i><i></i></div><div class="lockpad" id="lockpad"></div>
@@ -340,7 +382,7 @@ body.sheet-open nav.tabs .fab{transform:rotate(45deg) scale(.92)}
 <script>
 "use strict";
 /* ================= RÉFÉRENTIEL ================= */
-const KEY="monargent.v1";const VERSION="3.2.1";
+const KEY="monargent.v1";const VERSION="4.0";
 const BASE_CATS=[
  ["Alimentation","🍽️","#2F9E77"],["Transport","🚌","#6F9FA8"],["Logement & maison","🏠","#34526B"],["Communication & digital","📱","#5B8DBE"],
  ["Habillement & beauté","👕","#8E7CC3"],["Santé","🩺","#D98C8C"],["Formation & carrière","💼","#4E7E88"],["Religion & dons","🙏","#B59A5B"],
@@ -453,6 +495,10 @@ const THEMES={
  sable:{n:"Sable doré",p:"#7A5C3A",s:"#C9A46A",m:"#3E9E77",a:"#6B4F31",b:"#B8925A",bg:"#F8F4EC"},
  rose:{n:"Rose poudré",p:"#8A4F63",s:"#D59AAE",m:"#3E9E7F",a:"#74404F",b:"#C07A93",bg:"#FBF2F4"},
  graphite:{n:"Graphite",p:"#3A3F45",s:"#8A939C",m:"#2F9E77",a:"#2A2E33",b:"#5B636B",bg:"#F3F4F5"},
+ lagune:{n:"Lagune d'Abidjan",p:"#13606E",s:"#3FA7A3",m:"#1F9D7A",a:"#0E4C5A",b:"#2E8F99",bg:"#EEF6F6"},
+ pagne:{n:"Pagne",p:"#7A3B1D",s:"#D98E2B",m:"#2E8B57",a:"#5E2C16",b:"#B8652A",bg:"#FBF5EC"},
+ aurore:{n:"Aurore",p:"#4B4A9A",s:"#58B7C4",m:"#37A98A",a:"#3B3A82",b:"#8A6CC9",bg:"#F3F2FA"},
+ ornoir:{n:"Or et noir",p:"#D9B35B",s:"#8C7A55",m:"#E2BE5E",a:"#16140F",b:"#4A3F25",bg:"#0E0D0A",dark:true},
  minuit:{n:"Minuit",p:"#7FA6C4",s:"#4E7E88",m:"#3FC08F",a:"#0E1A2B",b:"#26476B",bg:"#0B121A",dark:true}};
 const STYLES=[["glass","Liquid Glass ✨"],["cards","Cartes"],["minimal","Minimal"],["neon","Néon"]];
 const HOME_SECTIONS=[["festive","🎉 Animation des fêtes"],["wallets","👛 Mes comptes"],["tip","💡 Conseil du jour"],["streak","🔥 Série"],["level","🏆 Niveau"],["pays","💳 Moyens de paiement"],["budgets","📊 Budgets"],["invest","📈 Investissements"],["pots","🛍️ Cagnottes"],["loans","🤝 Prêts"],["recent","🕒 Dernières opérations"]];
@@ -460,7 +506,7 @@ const HOME_SECTIONS=[["festive","🎉 Animation des fêtes"],["wallets","👛 Me
 /* ================= ÉTAT ================= */
 function defaultState(){return{v:2,profile:{name:"",salary:0,other:0,startCash:0,rate:.2,birthday:"",payday:0},
  budgets:{...DEFAULT_BUDGET},entries:[],loans:[],customCats:[],customSubs:[],
- pots:[],
+ pots:[],recur:[],fees:{},tontines:[],
  xp:{quiz:0,chest:0,guess:0,defis:0},games:{},defisDone:{},
  settings:{pin:null,face:null,theme:"auto",palette:"ardoise",style:"glass",lastBackup:null,onboarded:false,fx:true,bigThr:15000,home:HOME_SECTIONS.map(s=>[s[0],true]),festDismiss:"",notifDay:""}}}
 let S;
@@ -588,7 +634,10 @@ function confetti(n=140,cols){const c=$("#confetti"),x=c.getContext("2d");c.widt
   let t=0;(function f(){x.clearRect(0,0,innerWidth,innerHeight);for(const p of P){p.vy+=.32;p.x+=p.vx;p.y+=p.vy;p.a+=p.va;x.save();x.translate(p.x,p.y);x.rotate(p.a);x.fillStyle=p.c;x.globalAlpha=Math.max(0,1-t/110);x.fillRect(-p.r/2,-p.r/3,p.r,p.r*.6);x.restore()}if(++t<115)requestAnimationFrame(f);else x.clearRect(0,0,innerWidth,innerHeight)})()}
 function coinBurst(){for(let i=0;i<5;i++){const s=document.createElement("div");s.className="coin";s.textContent=["🪙","💰","✨"][i%3];s.style.left=(innerWidth/2-14+(i-2)*34)+"px";s.style.bottom=(90+Math.random()*30)+"px";s.style.animationDelay=(i*70)+"ms";document.body.appendChild(s);setTimeout(()=>s.remove(),1300)}}
 function countUp(el,to,suffix=" F"){if(!el)return;const d=700,t0=performance.now();(function f(t){const k=Math.min(1,(t-t0)/d),v=to*(1-Math.pow(1-k,3));el.textContent=fmt(v)+suffix;if(k<1)requestAnimationFrame(f)})(t0)}
-function openSheet(html){$("#sheetBody").innerHTML=html;$("#sheet").classList.add("on");$("#overlay").classList.add("on");$("#sheet").scrollTop=0;document.body.classList.add("sheet-open")}
+function openSheet(html){const sh=$("#sheet"),bd=$("#sheetBody"),wasOn=sh.classList.contains("on");
+  const t=x=>{const m=/<h2[^>]*>([\s\S]*?)<(?:button|\/h2)/.exec(x);return m?m[1].replace(/<[^>]+>/g,"").trim():""};
+  const same=wasOn&&t(html)&&t(html)===t(bd.innerHTML),y=sh.scrollTop;
+  sh.classList.toggle("redraw",same);bd.innerHTML=html;sh.classList.add("on");$("#overlay").classList.add("on");sh.scrollTop=same?y:0;document.body.classList.add("sheet-open")}
 function closeSheet(){$("#sheet").classList.remove("on");$("#overlay").classList.remove("on");document.body.classList.remove("sheet-open")}
 $("#overlay").onclick=closeSheet;
 function bar(p,col){return`<div class="bar"><i style="width:0;background:${col||"var(--money)"}" data-w="${Math.min(100,Math.max(0,p*100)).toFixed(1)}"></i></div>`}
@@ -598,7 +647,7 @@ function statusCol(p){return p>1?"var(--alert)":p>.8?"var(--warn)":"var(--money)
 /* ================= THÈMES ================= */
 function applyTheme(){const r=document.documentElement,t=THEMES[S.settings.palette]||THEMES.ardoise;
   const dark=t.dark||S.settings.theme==="dark"||S.settings.style==="neon"||(S.settings.theme==="auto"&&matchMedia("(prefers-color-scheme:dark)").matches);
-  r.classList.toggle("dark",!!dark);
+  r.classList.toggle("dark",!!dark);r.classList.toggle("pat-wax",S.settings.palette==="pagne");
   r.style.setProperty("--primary",dark&&!t.dark?shade(t.p,.35):t.p);r.style.setProperty("--second",t.s);r.style.setProperty("--money",t.m);r.style.setProperty("--heroA",t.a);r.style.setProperty("--heroB",t.b);
   r.style.setProperty("--bg",dark?(t.dark?t.bg:"#10171D"):t.bg);
   STYLES.forEach(([k])=>r.classList.toggle("st-"+k,S.settings.style===k));
@@ -698,9 +747,12 @@ function onTilt(e){if(e.gamma!=null){if(!FX.motionGranted){FX.motionGranted=true
 function motionOn(){return S.settings.motion==="on"}
 async function enableMotion(){try{if(typeof DeviceOrientationEvent!=="undefined"&&typeof DeviceOrientationEvent.requestPermission==="function"){const r=await DeviceOrientationEvent.requestPermission();if(r!=="granted"){toast("Mouvement refusé (réglable dans Safari)");return}}
   addEventListener("deviceorientation",onTilt);S.settings.motion="on";save();toast("📱 Incline ton téléphone pour faire bouger l'animation !");render()}catch(e){toast("Mouvement non disponible ici")}}
-if(motionOn())addEventListener("deviceorientation",onTilt);
+if(motionOn()){addEventListener("deviceorientation",onTilt);
+  /* iOS oublie l'autorisation à chaque lancement : on la redemande sans fenêtre au premier toucher (déjà accordée = pas de question) */
+  if(typeof DeviceOrientationEvent!=="undefined"&&typeof DeviceOrientationEvent.requestPermission==="function"){const re=()=>{removeEventListener("touchend",re,true);removeEventListener("click",re,true);
+    DeviceOrientationEvent.requestPermission().then(r=>{if(r==="granted"){FX.motionGranted=true;const m=$("#festMv");if(m)m.remove()}}).catch(()=>{})};addEventListener("touchend",re,true);addEventListener("click",re,true)}}
 function festiveCard(){const ev=activeEvent();if(!ev||!S.settings.fx)return"";if(S.settings.festDismiss===today()+ev)return"";const E2=EVENTS[ev];
-  const needMotion=S.settings.fx&&typeof DeviceOrientationEvent!=="undefined"&&typeof DeviceOrientationEvent.requestPermission==="function"&&!FX.motionGranted;
+  const needMotion=S.settings.fx&&!motionOn()&&typeof DeviceOrientationEvent!=="undefined"&&typeof DeviceOrientationEvent.requestPermission==="function"&&!FX.motionGranted;
   return`<div class="festive" style="background:linear-gradient(135deg,${E2.g[0]},${E2.g[1]})"><button class="x" id="festX">✕</button><b>${esc(fill(E2.t))}</b><div style="font-size:13px;opacity:.92;margin-top:3px">${esc(fill(E2.m))}</div>
    ${ev==="newyear"?`<div class="cd" id="nycd"></div>`:""}${ev==="paie"?`<button class="mv" id="festPaie">💼 Enregistrer salaire, retrait & répartition</button>`:""}${needMotion?`<button class="mv" id="festMv">📱 Activer l'effet mouvement</button>`:""}</div>`}
 function tickCountdown(){const el=$("#nycd");if(!el)return;const t=new Date(nyYear(),0,1)-new Date();if(t<=0){el.textContent="🎉 "+nyYear()+" !";return}
@@ -727,6 +779,7 @@ function renderHome(){
   const recent=[...S.entries].sort((a,b)=>sortKey(b).localeCompare(sortKey(a))).slice(0,5);
   const chestReady=hasToday&&S.games.chestDay!==today();
   const sec={
+   recur:recurCard(),forecast:forecastCard(),tontines:tontCard(),
    festive:festiveCard(),
    wallets:(()=>{const bl=balances(),ws=WALLETS.map(w=>[w[0],bl[w[0]]||0]).filter(([w,v])=>v||S.wallets.start[w]||S.entries.some(e=>walletOf(e.pay)===w||walletOf(e.to)===w));
      if(!S.wallets.userSet)return`<div class="card" style="box-shadow:0 0 0 2px var(--money) inset,var(--shadow)"><h3>👛 Ton point de départ</h3><div class="small" style="line-height:1.5">Combien as-tu <b>aujourd'hui</b> en espèces, sur Wave, Orange Money, MTN, Moov, à la banque ? L'app calculera ensuite tes soldes automatiquement.</div><div style="height:10px"></div><button class="btn" id="startNow">💰 Faire mon point de départ</button></div>`;
@@ -751,7 +804,7 @@ function renderHome(){
   const fest=order.includes("festive")?sec.festive:"";
   const inst=installEvt?`<div class="banner warn" style="background:var(--moneyL);color:var(--money)">📲 <div style="flex:1">Installe l'app sur ton écran d'accueil pour l'utiliser hors ligne.</div><button class="btn sm" id="instHome">Installer</button></div>`:(IS_IOS&&!STANDALONE&&S.settings.iosHint!==today()?`<div class="banner warn">📲 <div style="flex:1">Ajoute l'app à l'écran d'accueil : Partager ⬆️ → « Sur l'écran d'accueil ».</div><button class="btn sm sec" id="iosHintX">OK</button></div>`:"");
   $("#s-home").innerHTML=inst+fest+`
-  <div class="hero${lv===4?" lv4":""}" data-zoom="hero" style="${L?`--heroA:${L.a};--heroB:${L.b}`:""}"><div class="ring">${ring(p,pt,L&&L.r)}<div class="c"><div><b>${Math.round(p*100)}%</b>du budget</div></div></div>
+  <div class="hero${lv===4?" lv4":""}" data-zoom="hero" style="${L?`--heroA:${L.a};--heroB:${L.b}`:""}"><div class="ring">${liquid(p,L&&L.r)}${ring(p,pt,L&&L.r)}<div class="c"><div><b>${Math.round(p*100)}%</b>du budget</div></div></div>
    <div class="info"><small>Dépensé en ${MOIS[+k.slice(5)-1].toLowerCase()}</small><div class="big" id="hdep">0 F</div><small>sur ${F(bud)} · anneau blanc = temps écoulé</small><div class="msg">${L?`<span class="lvpill">${L.e} ${L.t}</span><br>`:""}${msg}</div></div></div>
   <div class="grid2">
    <div class="kpi" data-zoom="perday"><small>📆 Reste par jour</small><b class="${perDay<=0&&s.dep?"alert":"money"}">${F(perDay)}</b><span>${perDay<=0&&s.dep&&bud?"plus de budget · "+daysLeft+" j":daysLeft+" jours restants"}</span></div>
@@ -908,6 +961,7 @@ function drawAdd(){
   const MODELBL={"Dépense":"💸<br>Dépense","Revenu":"💵<br>Revenu","Épargne":"💎<br>Épargne","Investissement":"📈<br>Placement","Autre":"🔁<br>Autre"};
   openSheet(`<h2>${F_.id?"Modifier":"Nouvelle opération"} <button class="iconbtn" id="xclose">✕</button></h2>
   <div class="seg">${Object.keys(MODELBL).map(m=>`<button data-mode="${m}" class="${F_.mode===m?"on":""}">${MODELBL[m]}</button>`).join("")}</div>
+  ${F_.id?"":`<div class="fxIn"><input class="field" id="fx_in" placeholder="⚡ Saisie express : gbaka 300 espèces" enterkeyhint="go" autocomplete="off"><button class="btn sm" id="fx_go" style="width:auto;padding:0 14px">OK</button></div>`}
   <div class="amount" id="amt">${amt?fmt(amt):"0"} <small>F</small></div><div class="center" style="margin:-4px 0 4px"><button class="pill" id="fCalc" style="padding:6px 12px;font-size:12.5px">🧮 Calculer le montant</button></div>
   <div class="keypad">${["1","2","3","4","5","6","7","8","9","000","0","⌫"].map(k=>`<button data-k="${k}">${k}</button>`).join("")}</div>
   ${!F_.id&&F_.mode==="Dépense"&&Hb.length?`<div class="lbl">⚡ Mes habitudes (1 toucher)</div><div class="habits">${Hb.map(h=>`<button class="habit" data-h="${esc(h.join("|"))}">${emo(h[0])} ${esc(h[0])} · ${fmt(h[1])}${h[2]?" · "+esc(h[2]):""}</button>`).join("")}</div>`:""}
@@ -915,17 +969,18 @@ function drawAdd(){
   ${subs.length||F_.mode!=="Dépense"?`<div class="lbl">${F_.mode==="Dépense"?"Sous-catégorie":"Type"}</div><div class="chips">${subs.map(([s,e,sg])=>`<button class="chip ${F_.sub===s?"on":""}" data-sub="${esc(s)}">${e||""} ${esc(s)}${(F_.mode==="Épargne"||F_.mode==="Investissement")&&sg>0?" ↩︎":""}</button>`).join("")}${F_.mode!=="Autre"?`<button class="chip add" data-newsub="1">➕ Ajouter</button>`:""}</div>`:""}
   ${F_.mode==="Épargne"||F_.mode==="Investissement"?`<div class="muted small" style="margin-top:6px">↩︎ = argent qui revient vers toi (retrait, vente, pot reçu)</div>`:""}
   ${F_.sub==="Journée sans dépense"?"":F_.sub==="Transfert entre mes comptes"?`<div class="lbl">De (compte qui donne)</div><div class="pays">${WALLETS.map(([w,e])=>`<button class="pay ${F_.pay===w?"on":""}" data-pay="${w}"><i style="background:${WCOL[w]}"></i>${esc(wn(w))}</button>`).join("")}</div><div class="lbl">Vers (compte qui reçoit)</div><div class="pays">${WALLETS.map(([w,e])=>`<button class="pay ${F_.to===w?"on":""}" data-to="${w}"><i style="background:${WCOL[w]}"></i>${esc(wn(w))}</button>`).join("")}</div><div class="muted small" style="margin-top:6px">Ex. retrait Wave → Espèces. Les frais éventuels se saisissent à part (Frais de retrait).</div>`:`<div class="lbl">Payé avec / reçu sur</div><div class="pays">${PAYS.map(([p,c])=>`<button class="pay ${F_.pay===p?"on":""}" data-pay="${p}"><i style="background:${c}"></i>${p}</button>`).join("")}</div>`}
-  <div id="availHint" class="small" style="margin-top:8px;line-height:1.45"></div>
+  <div id="availHint" class="small" style="margin-top:8px;line-height:1.45"></div><div id="feeLine" class="small" style="margin-top:6px"></div>
   <div class="lbl">Date et heure</div><div class="chips" style="align-items:center"><button class="chip ${F_.date===today()?"on":""}" data-date="${today()}">Aujourd'hui</button><button class="chip ${F_.date===addDays(today(),-1)?"on":""}" data-date="${addDays(today(),-1)}">Hier</button><button class="chip ${F_.date===addDays(today(),-2)?"on":""}" data-date="${addDays(today(),-2)}">Avant-hier</button></div>
   <div style="display:flex;gap:8px;margin-top:8px"><input type="date" class="field" id="fdate" value="${F_.date}" max="${addDays(today(),365)}" style="flex:1.4"><input type="time" class="field" id="ftime" value="${F_.time||""}" style="flex:1"></div>
   <div class="lbl">Note (facultatif)</div><input class="field" id="fnote" placeholder="ex. aller-retour bureau" value="${esc(F_.note)}">
+  ${F_.sub==="Journée sans dépense"?"":`<div class="rcThumb"><label class="pill" style="padding:8px 12px;cursor:pointer">📷 ${F_.photo?"Reçu joint ✓ (changer)":"Joindre le reçu"}<input type="file" accept="image/*" id="fPhoto" style="display:none"></label>${F_.photo?`<button class="pill" id="fPhView" style="padding:8px 12px">👁️ Voir</button>`:""}</div>`}
   <div style="height:14px"></div><button class="btn" id="fsave">${F_.id?"Enregistrer":"Ajouter"} ✓</button>
   ${F_.id?`<div style="height:10px"></div><button class="btn dang" id="fdel">Supprimer</button>`:""}`);
   const b=$("#sheetBody");
   b.querySelector("#xclose").onclick=closeSheet;b.querySelector("#fCalc").onclick=()=>{keepInputs();CALC.ex=F_.amountStr||"";openCalc(true)};
   b.querySelectorAll("[data-mode]").forEach(x=>x.onclick=()=>{keepInputs();F_.mode=x.dataset.mode;F_.sub=null;F_.cat=null;drawAdd()});
   b.querySelectorAll("[data-k]").forEach(x=>x.onclick=()=>{haptic();const k=x.dataset.k;if(k==="⌫")F_.amountStr=F_.amountStr.slice(0,-1);else if(F_.amountStr.length<10)F_.amountStr=(F_.amountStr+k).replace(/^0+/,"");$("#amt").innerHTML=(+F_.amountStr?fmt(+F_.amountStr):"0")+" <small>F</small>";availHint()});
-  b.querySelectorAll("[data-cat]").forEach(x=>x.onclick=()=>{keepInputs();F_.cat=x.dataset.cat;F_.sub=null;drawAdd();setTimeout(()=>{const l=[...b.querySelectorAll(".lbl")].find(e=>e.textContent==="Sous-catégorie");l&&l.scrollIntoView({behavior:"smooth",block:"center"})},60)});
+  b.querySelectorAll("[data-cat]").forEach(x=>x.onclick=()=>{keepInputs();F_.cat=x.dataset.cat;F_.sub=null;drawAdd();requestAnimationFrame(()=>{const l=[...$("#sheetBody").querySelectorAll(".lbl")].find(e=>e.textContent==="Sous-catégorie");if(l){const sh=$("#sheet"),top=l.getBoundingClientRect().top-sh.getBoundingClientRect().top+sh.scrollTop-90;sh.scrollTo({top:Math.max(sh.scrollTop,top),behavior:"smooth"})}})});
   b.querySelectorAll("[data-sub]").forEach(x=>x.onclick=()=>{keepInputs();F_.sub=x.dataset.sub;if(F_.sub==="Transfert entre mes comptes"){if(!WALLETS.some(w=>w[0]===F_.pay))F_.pay="Wave";if(!F_.to||F_.to===F_.pay)F_.to=F_.pay==="Espèces"?"Wave":"Espèces"}drawAdd()});
   b.querySelectorAll("[data-pay]").forEach(x=>x.onclick=()=>{F_.pay=x.dataset.pay;b.querySelectorAll("[data-pay]").forEach(y=>y.classList.toggle("on",y===x));availHint()});
   b.querySelectorAll("[data-to]").forEach(x=>x.onclick=()=>{F_.to=x.dataset.to;b.querySelectorAll("[data-to]").forEach(y=>y.classList.toggle("on",y===x));availHint()});
@@ -935,6 +990,8 @@ function drawAdd(){
   if(b.querySelector("[data-newcat]"))b.querySelector("[data-newcat]").onclick=()=>{keepInputs();newCatForm(true)};
   $("#fdate").onchange=()=>{F_.date=$("#fdate").value||today();keepInputs();drawAdd()};
   b.querySelector("#fsave").onclick=()=>{keepInputs();submitAdd()};availHint();
+  if($("#fx_go")){$("#fx_go").onclick=applyExpress;$("#fx_in").onkeydown=ev=>{if(ev.key==="Enter"){ev.preventDefault();applyExpress()}}}
+  if($("#fPhoto"))$("#fPhoto").onchange=ev=>{keepInputs();const f=ev.target.files[0];if(f)attachReceipt(f)};if($("#fPhView"))$("#fPhView").onclick=()=>showReceipt(F_.rid||F_.id);
   if(b.querySelector("#fdel"))b.querySelector("#fdel").onclick=()=>{const id=F_.id;if(confirm("Supprimer cette opération ?"))deleteEntry(id)};
 }
 function keepInputs(){const d=$("#fdate"),n=$("#fnote"),t=$("#ftime");if(d&&d.value)F_.date=d.value;if(n)F_.note=n.value;if(t)F_.time=t.value}
@@ -942,22 +999,23 @@ let lastSubmit=0;function submitAdd(){if(Date.now()-lastSubmit<900)return;const 
   if(!F_.sub){toast("Choisis une "+(F_.mode==="Dépense"?"sous-catégorie":"option"));return}
   if(amt<=0&&F_.sub!=="Journée sans dépense"){toast("Entre un montant");return}
   if(F_.sub==="Transfert entre mes comptes"&&F_.pay===F_.to){toast("Choisis deux comptes différents");return}
-  const e={id:F_.id||uid(),date:F_.date||today(),time:F_.time||"",sub:F_.sub,amount:F_.sub==="Journée sans dépense"?0:amt,pay:F_.sub==="Journée sans dépense"?"":F_.pay,note:F_.note||"",ts:F_.ts||Date.now()};if(F_.sub==="Transfert entre mes comptes")e.to=F_.to;
+  const e={id:F_.id||F_.rid||uid(),date:F_.date||today(),time:F_.time||"",sub:F_.sub,amount:F_.sub==="Journée sans dépense"?0:amt,pay:F_.sub==="Journée sans dépense"?"":F_.pay,note:F_.note||"",ts:F_.ts||Date.now()};if(F_.sub==="Transfert entre mes comptes")e.to=F_.to;if(F_.photo||(F_.id&&S.entries.find(x=>x.id===F_.id&&x.photo)))e.photo=1;
+  const feeE=!F_.id&&F_.feeAmt&&F_.addFee?{date:e.date,time:e.time,sub:"Frais de transfert / retrait",amount:F_.feeAmt,pay:e.pay,note:"Frais auto · "+F(e.amount)}:null;
   if(e.date>today()&&!confirm("Cette opération est datée du "+e.date.split("-").reverse().join("/")+" (dans le futur). C'est bien voulu ?"))return;
   lastSubmit=Date.now();if(F_.id)e.edited=Date.now();
   const go=()=>{if(F_.id){const i=S.entries.findIndex(x=>x.id===F_.id);S.entries[i]=e;save();closeSheet();toast("✅ Modifiée");render();return}
-    S.lastPay=e.pay||S.lastPay;addEntry(e);closeSheet()};
-  checkFunds(deltasOf(e),F_.id,go,()=>drawAdd())}
+    S.lastPay=e.pay||S.lastPay;if(feeE){feeE.id=uid();feeE.ts=Date.now()+1;S.entries.push(feeE)}addEntry(e);closeSheet();if(feeE)setTimeout(()=>toast("💸 Frais ajoutés : "+F(feeE.amount)),1600)};
+  const dl=deltasOf(e);if(feeE){const w=walletOf(e.pay);dl[w]=(dl[w]||0)-feeE.amount}checkFunds(dl,F_.id,go,()=>drawAdd())}
 function addEntry(e){e.id=e.id||uid();e.ts=e.ts||Date.now();const first=!S.entries.some(x=>x.date===e.date);
   const bBefore=badgeList().filter(b=>b[2]).map(b=>b[1]),lvBefore=level(xpTotal());
   const big=isBigSpend(e);
-  S.entries.push(e);save();coinBurst();haptic();
+  S.entries.push(e);save();moneyFx(info(e.sub).type);haptic();
   if(first&&e.date===today()&&e.sub!=="Journée sans dépense")toast("✅ Noté ! +10 XP · série "+streak()+" 🔥");else if(e.sub!=="Journée sans dépense")toast("✅ "+e.sub+" · "+F(e.amount));
   checkRewards(bBefore,lvBefore);render();
   if(big)setTimeout(()=>showBigSpend(e),700)}
 function checkRewards(bBefore,lvBefore){const now=badgeList().filter(b=>b[2]);const nb=now.filter(b=>!bBefore.includes(b[1]));const lv=level(xpTotal());
-  if(nb.length){setTimeout(()=>{confetti();toast("🏅 Badge débloqué : "+nb[0][0]+" "+nb[0][1])},500)}
-  else if(lv>lvBefore){setTimeout(()=>{confetti(200);toast("🎉 Niveau "+LEVELS[lv][1]+" "+LEVELS[lv][2]+" !")},500)}}
+  if(nb.length){setTimeout(()=>{confetti();trophy(nb[0][0],"Badge débloqué",nb[0][1])},700)}
+  else if(lv>lvBefore){setTimeout(()=>{confetti(200);trophy(LEVELS[lv][1],"Nouveau niveau !",LEVELS[lv][2])},700)}}
 /* nouvelles sous-catégories / catégories */
 const EMO_PICK=["🛒","🍕","🥗","🍺","☕","🚗","🛵","⛽","🏠","💡","📱","💻","👗","👟","💄","💊","🎓","📚","🙏","⛪","🎬","🎮","⚽","🏖️","🎁","👶","🐶","🔧","💳","🧾","💼","📈","🪙","💎","🤝","❤️","🎉","✈️","🧴","🌿"];
 function newSubForm(){const mode=F_.mode,isDep=mode==="Dépense";
@@ -1032,7 +1090,7 @@ function renderStats(){smonth=smonth||curYM();const s=monthStats(smonth),prev=mo
   const mx=Math.max(...daily,bud/dim,1),bw=300/dim;
   const subs=Object.entries(s.bySub).sort((a,b)=>b[1]-a[1]).slice(0,5);const dd=s.dep-prev.dep;
   const allS=statsList(S.entries);
-  $("#s-stats").innerHTML=`<div class="card" data-zoom="bilan" id="bilanCard" style="background:linear-gradient(135deg,var(--heroA),var(--heroB));color:#fff;cursor:pointer"><div style="display:flex;align-items:center;gap:12px"><span style="font-size:34px">🧾</span><div style="flex:1"><b style="font-size:16px">Mon bilan depuis le début</b><div style="font-size:12.5px;opacity:.85">Dépensé ${F(allS.dep)} · Épargné ${F(allS.epa)}</div></div><span style="font-size:20px">›</span></div><div style="font-size:11px;opacity:.75;margin-top:6px">👆 Touche ou maintiens pour tout voir</div></div>
+  $("#s-stats").innerHTML=`<div class="grid2" style="margin-bottom:12px"><button class="btn sec" id="yearBtn">🎁 Mon année</button><button class="btn sec" id="closeBtn">📅 Bilan du mois</button></div><div class="card" data-zoom="bilan" id="bilanCard" style="background:linear-gradient(135deg,var(--heroA),var(--heroB));color:#fff;cursor:pointer"><div style="display:flex;align-items:center;gap:12px"><span style="font-size:34px">🧾</span><div style="flex:1"><b style="font-size:16px">Mon bilan depuis le début</b><div style="font-size:12.5px;opacity:.85">Dépensé ${F(allS.dep)} · Épargné ${F(allS.epa)}</div></div><span style="font-size:20px">›</span></div><div style="font-size:11px;opacity:.75;margin-top:6px">👆 Touche ou maintiens pour tout voir</div></div>
   <div class="monthsw"><button id="sp">‹</button><b>${ymLabel(smonth)}</b><button id="sn">›</button></div>
   <div class="grid2"><div class="kpi"><small>💸 Dépenses</small><b>${F(s.dep)}</b><span class="${dd>0?"alert":"money"}">${prev.dep?(dd>0?"▲ +":"▼ ")+F(Math.abs(dd))+" vs mois préc.":"—"}</span></div>
   <div class="kpi"><small>🎯 Budget</small><b class="${s.dep>bud?"alert":"money"}">${bud?Math.round(s.dep/bud*100):0} %</b><span>reste ${F(bud-s.dep)}</span></div></div>
@@ -1124,6 +1182,9 @@ function renderPage(){const el=$("#s-page");
   if(curPage==="cats")renderCats(el);
   if(curPage==="fetes")renderFetes(el);
   if(curPage==="wallets")renderWallets(el);
+  if(curPage==="recur")renderRecur(el);
+  if(curPage==="fees")renderFees(el);
+  if(curPage==="tontines")renderTontines(el);
   const pb=$("#pback");if(pb)pb.onclick=()=>{const to=pb.dataset.to;if(["home","journal","stats","games"].includes(to))go(to);else page(to)}}
 /* budgets */
 function renderBudgets(el){const s=monthStats(curYM()),inc=income(),ep=Math.round(inc*S.profile.rate),marge=inc-totalBudget()-ep;
@@ -1275,7 +1336,7 @@ function paySheet(){const k=curYM(),already=S.entries.some(e=>e.sub==="Salaire"&
      if(fr2)push({sub:"Frais de retrait",amount:fr2,pay:P.recvOn,note:"Frais retrait caisse"});
      for(const [w] of MOB){const a=+P.dep[w]||0;if(a)push({sub:"Transfert entre mes comptes",amount:a,pay:"Espèces",to:w,note:"Dépôt "+wn(w)})}
      if(fd2)push({sub:"Frais de transfert",amount:fd2,pay:"Espèces",note:"Frais de dépôt"});
-     save();closeSheet();confetti(160,["#2F9E77","#E8B923","#6F9FA8"]);toast("💼 Jour de paie enregistré ("+n+" opérations)");checkRewards(bB,lB);render();
+     save();closeSheet();confetti(160,["#2F9E77","#E8B923","#6F9FA8"]);moneyFx("Revenu");toast("💼 Jour de paie enregistré ("+n+" opérations)");checkRewards(bB,lB);render();
      setTimeout(()=>notify("💎 C'est le moment de mettre ton épargne de côté : bouton + → Épargne."),1800)}};draw()}
 function namesSheet(){openSheet(`<h2>✏️ Noms de mes comptes <button class="iconbtn" onclick="closeSheet()">✕</button></h2><div class="muted small">Ex. « Compte CREDIT ACCESS » pour ton compte salaire.</div>
   ${WALLETS.map(([w,e])=>`<div class="lbl">${e} ${w}</div><input class="field" data-wn="${w}" value="${esc(wn(w))}" maxlength="28">`).join("")}<div style="height:14px"></div><button class="btn" id="wnSave">Enregistrer</button>`);
@@ -1348,9 +1409,16 @@ function renderFetes(el){el.innerHTML=back("settings")+`<div class="card"><h3>�
 function renderAppearance(el){const h=S.settings.home;
   el.innerHTML=back("settings")+`<div class="card"><h3>🎨 Couleurs</h3><div class="swatch">${Object.entries(THEMES).map(([k,t])=>`<button data-pal="${k}" class="${S.settings.palette===k?"on":""}"><i style="background:linear-gradient(135deg,${t.a},${t.b} 60%,${t.m})"></i>${t.n}</button>`).join("")}</div></div>
   <div class="card"><h3>🧩 Style d'interface</h3><div class="seg">${STYLES.map(([k,n])=>`<button data-sty="${k}" class="${S.settings.style===k?"on":""}">${n}</button>`).join("")}</div><div class="muted small">Cartes = classique · Verre = effet transparent · Minimal = épuré · Néon = sombre lumineux</div></div>
+  <div class="card"><h3>🌅 Ambiance</h3>
+   <div class="row" id="skyT"><div class="mid"><b>Ciel selon l'heure</b><small>Le fond Liquid Glass suit la journée : aube, midi, coucher de soleil, nuit étoilée</small></div><div class="tgl ${S.settings.sky?"on":""}"></div></div>
+   <div class="row" id="warmT"><div class="mid"><b>Nuit douce</b><small>Couleurs plus chaudes de 21 h à 6 h, pour tes saisies du soir</small></div><div class="tgl ${S.settings.warm?"on":""}"></div></div>
+   <div class="row"><div class="mid"><b>Fond d'écran photo</b><small>${S.settings.bgPhoto?"Ta photo est en fond, floutée":"Une de tes photos derrière le verre"}</small></div><label class="pill" style="cursor:pointer;padding:7px 12px">${S.settings.bgPhoto?"Changer":"Choisir"}<input type="file" accept="image/*" id="bgPick" style="display:none"></label>${S.settings.bgPhoto?`<button class="pill" id="bgDel" style="padding:7px 10px;margin-left:6px">✕</button>`:""}</div></div>
   <div class="card"><h3>🌗 Mode</h3><div class="seg">${[["auto","Auto"],["light","Clair"],["dark","Sombre"]].map(([k,l])=>`<button data-th="${k}" class="${S.settings.theme===k?"on":""}">${l}</button>`).join("")}</div></div>
   <div class="card"><h3>🏠 Mon accueil</h3><div class="muted small">Choisis les zones à afficher et leur ordre.</div>
    ${h.map(([k,on],i)=>{const lab=(HOME_SECTIONS.find(x=>x[0]===k)||[k,k])[1];return`<div class="row"><div class="mid"><b style="font-weight:600">${lab}</b></div><button class="iconbtn" data-up="${i}" style="width:34px;height:34px;box-shadow:none;background:var(--chip)">↑</button><button class="iconbtn" data-dn="${i}" style="width:34px;height:34px;box-shadow:none;background:var(--chip)">↓</button><div class="tgl ${on?"on":""}" data-tg="${i}"></div></div>`}).join("")}</div>`;
+  $("#skyT").onclick=()=>{S.settings.sky=!S.settings.sky;save();applySky();renderPage()};$("#warmT").onclick=()=>{S.settings.warm=!S.settings.warm;save();applySky();renderPage()};
+  $("#bgPick").onchange=async ev=>{const f=ev.target.files[0];if(!f)return;try{const b=await shrinkImage(f,1200,.75);await IDB.put("bg",b);S.settings.bgPhoto=1;save();await applyBgPhoto();toast("🖼️ Fond d'écran appliqué");renderPage()}catch(e){toast("Photo illisible")}};
+  if($("#bgDel"))$("#bgDel").onclick=async()=>{await IDB.del("bg");S.settings.bgPhoto=0;save();applyBgPhoto();renderPage()};
   el.querySelectorAll("[data-pal]").forEach(b=>b.onclick=()=>{S.settings.palette=b.dataset.pal;save();applyTheme();renderPage()});
   el.querySelectorAll("[data-sty]").forEach(b=>b.onclick=()=>{S.settings.style=b.dataset.sty;save();applyTheme();renderPage()});
   el.querySelectorAll("[data-th]").forEach(b=>b.onclick=()=>{S.settings.theme=b.dataset.th;save();applyTheme();renderPage()});
@@ -1362,6 +1430,12 @@ function renderSettings(el){const lb=S.settings.lastBackup?new Date(S.settings.l
   el.innerHTML=back()+`
   <div class="card set" style="${due?"box-shadow:0 0 0 2px #E5484D inset,var(--shadow)":""}"><h3>💾 Sauvegarde de la semaine ${due?`<span class="pill" style="background:#FDE2E2;color:#C0392B">À faire</span>`:`<span class="pill" style="background:var(--moneyL);color:var(--money)">✅ À jour</span>`}</h3>
    <div class="muted small">Dernière sauvegarde : ${lb}. Tes données restent uniquement sur ce téléphone : garde ce fichier dans Fichiers, iCloud ou WhatsApp.</div><div style="height:10px"></div><button class="btn ${due?"":"sec"}" id="eJson">💾 Faire ma sauvegarde</button></div>
+  <div class="card set"><h3>🧰 Mes outils</h3>
+   <div class="row" data-page="recur"><div class="ic">🔁</div><div class="mid"><b>Opérations récurrentes</b><small>${S.recur.length} récurrence(s) · loyer, forfait, tontine…</small></div><div>›</div></div>
+   <div class="row" data-page="tontines"><div class="ic">🤝</div><div class="mid"><b>Mes tontines</b><small>${S.tontines.length} tontine(s) · cotisations et tour</small></div><div>›</div></div>
+   <div class="row" data-page="fees"><div class="ic">💸</div><div class="mid"><b>Frais Mobile Money</b><small>${Object.keys(S.fees).length?Object.keys(S.fees).map(w=>wn(w)).join(", "):"non configurés"}</small></div><div>›</div></div>
+   <div class="row" id="closeBtn"><div class="ic">📅</div><div class="mid"><b>Bilan du mois dernier</b><small>Médaille, défis et points à surveiller</small></div><div>›</div></div>
+   <div class="row" id="yearBtn"><div class="ic">🎁</div><div class="mid"><b>Mon année</b><small>Ton récap annuel animé</small></div><div>›</div></div></div>
   <div class="card set"><h3>📤 Exports</h3>
    <div class="row" id="eXlsMonth"><div class="ic">📗</div><div class="mid"><b>Excel du mois</b><small>Tableau de bord, graphiques, budgets, analyses, journal</small></div><div>›</div></div>
    <div class="row" id="eXlsAll"><div class="ic">📚</div><div class="mid"><b>Excel complet</b><small>Tout l'historique : synthèse mois par mois, comptes, projets</small></div><div>›</div></div>
@@ -1451,7 +1525,7 @@ function balancesWithout(id){const b=balances();if(!id)return b;const old=S.entr
 function shortfalls(d,id){const b=balancesWithout(id),out=[];for(const w in d){if(d[w]>=0)continue;const have=b[w]||0,after=have+d[w];if(after<0)out.push({w,have,need:-d[w],miss:-after})}return out}
 /* true si le solde suffit ; sinon ouvre l'alerte (go = enregistrer quand même, back = corriger) */
 function checkFunds(d,id,go,back,retBool){const sf=shortfalls(d,id);if(!sf.length){if(!retBool)go();return true}
-  haptic();openSheet(`<div class="center"><div style="font-size:50px">⚠️</div><h2 style="justify-content:center;margin:6px 0">Solde insuffisant</h2></div>
+  hapticStrong();openSheet(`<div class="center"><div style="font-size:50px">⚠️</div><h2 style="justify-content:center;margin:6px 0">Solde insuffisant</h2></div>
   ${sf.map(x=>`<div class="card" style="border:2px solid var(--alert);padding:12px 14px"><b>${esc(wn(x.w))}</b>
    <div class="row" style="border:0;padding:6px 0 0"><div class="mid"><small>Disponible</small></div><div class="amt">${x.have<0?"−":""}${F(Math.abs(x.have))}</div></div>
    <div class="row" style="border:0;padding:2px 0"><div class="mid"><small>Tu veux sortir</small></div><div class="amt">${F(x.need)}</div></div>
@@ -1462,7 +1536,9 @@ function checkFunds(d,id,go,back,retBool){const sf=shortfalls(d,id);if(!sf.lengt
   <button class="btn dang" id="fcGo">Enregistrer quand même</button>
   <div class="muted small center" style="margin-top:6px">Le compte passera en négatif et restera signalé jusqu'à ce que tu fasses le point.</div>`);
   $("#fcBack").onclick=back;if($("#fcRe"))$("#fcRe").onclick=()=>rechargeSheet(sf[0].w);$("#fcGo").onclick=()=>{if(confirm("Enregistrer malgré le solde insuffisant ?"))go()};return false}
-function availHint(){const el=$("#availHint");if(!el||typeof F_==="undefined"||!F_)return;const a=+F_.amountStr||0,sub=F_.sub;
+function feeHint(){const fl=$("#feeLine");if(!fl)return;const a=+F_.amountStr||0,w=walletOf(F_.pay||"");F_.feeAmt=F_.sub==="Transfert entre mes comptes"&&!F_.id&&MOB_W.includes(w)?feeFor(w,a):0;
+  if(!F_.feeAmt){fl.innerHTML="";return}if(F_.addFee==null)F_.addFee=true;fl.innerHTML=`<label style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="feeChk" ${F_.addFee?"checked":""}> Ajouter les frais ${esc(wn(w))} : <b>${F(F_.feeAmt)}</b></label>`;$("#feeChk").onchange=ev=>{F_.addFee=ev.target.checked}}
+function availHint(){feeHint();const el=$("#availHint");if(!el||typeof F_==="undefined"||!F_)return;const a=+F_.amountStr||0,sub=F_.sub;
   const out=sub?(info(sub).type==="Transfert"||info(sub).sign<0):F_.mode==="Dépense";if(!out||sub==="Journée sans dépense"||!F_.pay){el.innerHTML="";return}
   const w=walletOf(F_.pay);if(w==="Non précisé"){el.innerHTML="";return}const have=balancesWithout(F_.id)[w]||0;
   el.innerHTML=a>have?`<span style="color:var(--alert);font-weight:700">⚠️ Disponible sur ${esc(wn(w))} : ${have<0?"−":""}${F(Math.abs(have))} · il manque ${F(a-have)}</span>`:`<span class="muted">💳 Disponible sur ${esc(wn(w))} : <b class="money">${F(have)}</b>${a?" → après : "+F(have-a):""}</span>`}
@@ -1485,9 +1561,10 @@ function openDetail(e){const i=info(e.sub),sg=i.sign>0?"+":i.sign<0?"−":"⇄ "
    ${e.ts>1e12?`<div class="row"><div class="mid"><small>Saisie le</small></div><b>${dt(e.ts)}</b></div>`:""}
    ${e.edited?`<div class="row"><div class="mid"><small>Modifiée le</small></div><b>✏️ ${dt(e.edited)}</b></div>`:""}</div>
   <div class="muted small center" style="margin:4px 0 12px">🔒 Opération verrouillée : ton code ou ${BIO} est demandé pour la modifier.</div>
-  <button class="btn" id="dtDup">📋 Refaire la même opération</button><div style="height:8px"></div><div class="grid2"><button class="btn sec" id="dtEdit">✏️ Modifier</button><button class="btn dang" id="dtDel">🗑️ Supprimer</button></div>`);
+  ${e.photo?`<button class="btn sec" id="dtPh">📷 Voir le reçu</button><div style="height:8px"></div>`:""}<div class="grid2"><button class="btn" id="dtDup">📋 Refaire</button><button class="btn sec" id="dtRec">🔁 Rendre récurrente</button></div><div style="height:8px"></div><div class="grid2"><button class="btn sec" id="dtEdit">✏️ Modifier</button><button class="btn dang" id="dtDel">🗑️ Supprimer</button></div>`);
   $("#dtEdit").onclick=()=>guardEdit("modifier l'opération",()=>openAdd(e));
   $("#dtDel").onclick=()=>guardEdit("supprimer l'opération",()=>{if(confirm("Supprimer « "+e.sub+" · "+F(e.amount)+" » ?"))deleteEntry(e.id)});
+  $("#dtRec").onclick=()=>{const ex=S.recur.find(r=>r.sub===e.sub&&+r.amount===+e.amount&&r.pay===e.pay);ex?recurSheet(ex,ex):recurSheet(e)};if($("#dtPh"))$("#dtPh").onclick=()=>showReceipt(e.id);
   $("#dtDup").onclick=()=>{openAdd();Object.assign(F_,{mode:modeOf(e.sub),cat:info(e.sub).type==="Dépense"?info(e.sub).cat:null,sub:e.sub,amountStr:String(e.amount),pay:e.pay||F_.pay,to:e.to,note:e.note||""});drawAdd();toast("📋 Copie prête : vérifie puis Ajouter")}}
 function requireAuth(reason,cb){if(!S.settings.pin){cb();return}lockCb=cb;showLock("confirm","Confirme pour "+reason)}
 function secureExport(label,fn){
@@ -1954,8 +2031,184 @@ function dailyNotif(){if(S.settings.notifDay===today()||!S.settings.onboarded)re
 /* ================= DÉMARRAGE ================= */
 setTimeout(()=>{const sp=$("#splash");sp.classList.add("out");setTimeout(()=>sp.remove(),600)},1300);$("#splash").onclick=()=>$("#splash").classList.add("out");
 if(!S.wallets||!S.wallets.start){const first=S.entries.map(e=>e.date).sort()[0];S.wallets={start:{"Espèces":+S.profile.startCash||0},startDate:first?addDays(first,-1):today(),startTs:0};save()}
+/* ======================= v4.0 : nouvelles fonctions ======================= */
+S.recur=S.recur||[];S.fees=S.fees||{};S.tontines=S.tontines||[];
+if(S.settings.sky==null)S.settings.sky=true;if(S.settings.warm==null)S.settings.warm=true;
+(function(){const h=S.settings.home,ks=h.map(x=>x[0]);if(!ks.includes("recur"))h.unshift(["recur",true]);if(!ks.includes("forecast")){const i=h.findIndex(x=>x[0]==="wallets");h.splice(i<0?1:i+1,0,["forecast",true])}if(!ks.includes("tontines"))h.push(["tontines",true])})();
+HOME_SECTIONS.unshift(["recur","🔁 Opérations à valider"]);HOME_SECTIONS.push(["forecast","🔮 Prévision fin de mois"],["tontines","🤝 Tontines"]);
+const MOB_W=["Wave","Orange Money","MTN MoMo","Moov Money","Djamo"];
+const WDAYS=["dimanche","lundi","mardi","mercredi","jeudi","vendredi","samedi"];
+const normT=t=>String(t||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9 ]/g," ").replace(/\s+/g," ").trim();
+
+/* ---------- petite base locale pour les photos (IndexedDB) ---------- */
+const IDB={db:null,open(){return this.db?Promise.resolve(this.db):new Promise((ok,ko)=>{const r=indexedDB.open("monargent-media",1);r.onupgradeneeded=()=>r.result.createObjectStore("files");r.onsuccess=()=>{this.db=r.result;ok(this.db)};r.onerror=()=>ko(r.error)})},
+  async put(k,v){const d=await this.open();return new Promise((ok,ko)=>{const t=d.transaction("files","readwrite");t.objectStore("files").put(v,k);t.oncomplete=ok;t.onerror=()=>ko(t.error)})},
+  async get(k){const d=await this.open();return new Promise(ok=>{const q=d.transaction("files").objectStore("files").get(k);q.onsuccess=()=>ok(q.result||null);q.onerror=()=>ok(null)})},
+  async del(k){const d=await this.open();return new Promise(ok=>{const t=d.transaction("files","readwrite");t.objectStore("files").delete(k);t.oncomplete=ok;t.onerror=ok})}};
+function shrinkImage(file,max,q){return new Promise((ok,ko)=>{const u=URL.createObjectURL(file),im=new Image();im.onload=()=>{const k=Math.min(1,max/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext("2d").drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);c.toBlob(b=>b?ok(b):ko(),"image/jpeg",q||.72)};im.onerror=()=>{URL.revokeObjectURL(u);ko()};im.src=u})}
+
+/* ---------- 1. opérations récurrentes ---------- */
+const FREQS={m:"Chaque mois",w:"Chaque semaine",d:"Chaque jour"};
+function recurLabel(r){return r.freq==="m"?`le ${r.day} de chaque mois`:r.freq==="w"?`chaque ${WDAYS[r.day]}`:"chaque jour"}
+function recurDates(r,from,to){const out=[];let d=parseD(from);const end=parseD(to);let guard=0;
+  while(d<=end&&guard++<400){const ds=dstr(d);if(r.freq==="d")out.push(ds);else if(r.freq==="w"){if(d.getDay()===+r.day)out.push(ds)}else{const dim=new Date(d.getFullYear(),d.getMonth()+1,0).getDate();if(d.getDate()===Math.min(+r.day,dim))out.push(ds)}d.setDate(d.getDate()+1)}return out}
+function dueRecur(){const t=today(),out=[];for(const r of S.recur){if(r.paused)continue;const from=r.from||t;const start=addDays(from,0);const ds=recurDates(r,start<addDays(t,-62)?addDays(t,-62):start,t);for(const d of ds)if(!(r.done||[]).includes(d))out.push({r,date:d})}return out.sort((a,b)=>a.date.localeCompare(b.date))}
+function upcomingRecur(to){const t=addDays(today(),1),out=[];for(const r of S.recur){if(r.paused)continue;for(const d of recurDates(r,t,to))out.push({r,date:d})}return out}
+function recurDone(r,d){r.done=[...(r.done||[]),d].slice(-60);save()}
+function recurCard(){const L=dueRecur();if(!L.length)return"";
+  return`<div class="card" style="box-shadow:0 0 0 2px var(--money) inset,var(--shadow)"><h3>🔁 À valider (${L.length}) <span class="lnk" data-page="recur">Gérer ›</span></h3>
+  ${L.slice(0,6).map(({r,date})=>`<div class="row"><div class="ic">${emo(r.sub)}</div><div class="mid"><b>${esc(r.sub)}</b><small>${dayLabel(date)} · ${esc(r.pay?wn(walletOf(r.pay)):"")}${r.to?" → "+esc(wn(r.to)):""}${r.note?" · "+esc(r.note):""}</small></div><div style="display:flex;gap:6px;align-items:center"><b style="margin-right:4px">${fmt(r.amount)}</b><button class="iconbtn" data-rok="${r.id}|${date}" style="width:36px;height:36px;color:var(--money)">✓</button><button class="iconbtn" data-rskip="${r.id}|${date}" style="width:36px;height:36px">✕</button></div></div>`).join("")}
+  ${L.length>6?`<div class="muted small center">+ ${L.length-6} autre(s)</div>`:""}<div class="muted small" style="margin-top:6px">✓ enregistre l'opération · ✕ ignore cette fois</div></div>`}
+function recurValidate(id,date){const r=S.recur.find(x=>x.id===id);if(!r)return;const e={date,time:"",sub:r.sub,amount:+r.amount,pay:r.pay,note:r.note||"",auto:1};if(r.to)e.to=r.to;
+  checkFunds(deltasOf(e),null,()=>{recurDone(r,date);addEntry(e);closeSheet()},()=>closeSheet())}
+function recurSheet(base,edit){const R={sub:base.sub,amount:+base.amount||0,pay:base.pay||"Espèces",to:base.to,note:base.note||"",freq:edit?edit.freq:"m",day:edit?edit.day:(base.date?+base.date.slice(8):1)};if(R.freq==="w"&&!edit)R.day=parseD(base.date||today()).getDay();
+  const draw=()=>{openSheet(`<h2>🔁 Opération récurrente <button class="iconbtn" onclick="closeSheet()">✕</button></h2>
+   <div class="card" style="padding:10px 14px"><div class="row" style="border:0"><div class="ic">${emo(R.sub)}</div><div class="mid"><b>${esc(R.sub)}</b><small>${esc(wn(walletOf(R.pay)))}${R.to?" → "+esc(wn(R.to)):""}</small></div><b>${fmt(R.amount)} F</b></div></div>
+   <div class="lbl">Montant</div><input class="field" id="rcAmt" inputmode="numeric" value="${R.amount}">
+   <div class="lbl">Fréquence</div><div class="seg">${Object.entries(FREQS).map(([k,l])=>`<button data-fq="${k}" class="${R.freq===k?"on":""}">${l}</button>`).join("")}</div>
+   ${R.freq==="m"?`<div class="lbl">Jour du mois</div><input class="field" id="rcDay" inputmode="numeric" value="${R.day}">`:R.freq==="w"?`<div class="lbl">Jour de la semaine</div><div class="chips">${[1,2,3,4,5,6,0].map(d=>`<button class="chip ${+R.day===d?"on":""}" data-wd="${d}">${WDAYS[d]}</button>`).join("")}</div>`:""}
+   <div class="lbl">Note</div><input class="field" id="rcNote" value="${esc(R.note)}" placeholder="ex. loyer de la maison">
+   <div class="muted small" style="margin:8px 0 12px;line-height:1.45">Le jour venu, l'opération apparaît en haut de l'accueil : tu la valides d'un toucher (rien n'est enregistré sans ton accord).</div>
+   <button class="btn" id="rcSave">${edit?"Enregistrer":"Créer la récurrence"} ✓</button>${edit?`<div style="height:8px"></div><button class="btn dang" id="rcDel">Supprimer cette récurrence</button>`:""}`);
+   const keep=()=>{R.amount=Math.max(0,parseInt(($("#rcAmt").value||"").replace(/\D/g,""))||0);R.note=$("#rcNote").value;if($("#rcDay"))R.day=Math.min(31,Math.max(1,parseInt($("#rcDay").value)||1))};
+   document.querySelectorAll("[data-fq]").forEach(b=>b.onclick=()=>{keep();R.freq=b.dataset.fq;R.day=R.freq==="w"?1:R.freq==="m"?(+R.day||1)%32||1:0;draw()});
+   document.querySelectorAll("[data-wd]").forEach(b=>b.onclick=()=>{keep();R.day=+b.dataset.wd;draw()});
+   $("#rcSave").onclick=()=>{keep();if(!R.amount){toast("Entre un montant");return}if(edit){Object.assign(edit,{amount:R.amount,freq:R.freq,day:R.day,note:R.note})}else S.recur.push({id:uid(),sub:R.sub,amount:R.amount,pay:R.pay,to:R.to,note:R.note,freq:R.freq,day:R.day,from:today(),done:base.date?[base.date]:[]});
+     save();closeSheet();toast("🔁 Récurrence "+(edit?"modifiée":"créée : "+recurLabel(R)));render()};
+   if($("#rcDel"))$("#rcDel").onclick=()=>{if(confirm("Supprimer cette récurrence ? (les opérations déjà enregistrées restent)")){S.recur=S.recur.filter(x=>x!==edit);save();closeSheet();render()}}};draw()}
+function renderRecur(el){const L=S.recur;
+  el.innerHTML=back("settings")+`<div class="card"><h3>🔁 Opérations récurrentes</h3><div class="muted small" style="line-height:1.5">Loyer, forfait internet, tontine, transport… Pour en créer une : ouvre une opération dans le Journal puis touche <b>« 🔁 Rendre récurrente »</b>.</div></div>
+  ${L.length?`<div class="card" style="padding:4px 14px">${L.map((r,i)=>`<div class="row" data-ri="${i}"><div class="ic">${emo(r.sub)}</div><div class="mid"><b>${esc(r.sub)}${r.paused?" · ⏸️":""}</b><small>${recurLabel(r)} · ${esc(wn(walletOf(r.pay)))}${r.to?" → "+esc(wn(r.to)):""}</small></div><b>${fmt(r.amount)}</b></div>`).join("")}</div>
+  <div class="card"><div class="row" style="border:0"><div class="mid"><small>Total des sorties récurrentes par mois (estimation)</small></div><b class="alert">${F(Math.round(L.filter(r=>!r.paused&&info(r.sub).sign<0).reduce((a,r)=>a+r.amount*(r.freq==="m"?1:r.freq==="w"?4.33:30.4),0)))}</b></div></div>`:`<div class="empty"><span class="e">🔁</span>Aucune récurrence pour l'instant.</div>`}`;
+  el.querySelectorAll("[data-ri]").forEach(x=>x.onclick=()=>{const r=L[+x.dataset.ri];openSheet(`<h2>${emo(r.sub)} ${esc(r.sub)} <button class="iconbtn" onclick="closeSheet()">✕</button></h2><div class="muted" style="margin-bottom:12px">${fmt(r.amount)} F · ${recurLabel(r)}</div>
+    <button class="btn" id="riEdit">✏️ Modifier</button><div style="height:8px"></div><button class="btn sec" id="riPause">${r.paused?"▶️ Reprendre":"⏸️ Mettre en pause"}</button>`);
+    $("#riEdit").onclick=()=>recurSheet(r,r);$("#riPause").onclick=()=>{r.paused=!r.paused;save();closeSheet();renderPage()}});bindCommon(el)}
+
+/* ---------- 2. prévision de fin de mois ---------- */
+function forecast(){const H=homeData(),k=H.k,dim=H.dim,d=H.d,end=k+"-"+pad(dim),cashNow=cash();
+  const spentDays=Math.max(1,d),dep=H.s.dep;
+  const recDep=S.entries.filter(e=>ym(e.date)===k&&e.auto&&info(e.sub).type==="Dépense").reduce((a,e)=>a+ +e.amount,0);
+  const rate=Math.max(0,(dep-recDep)/spentDays),left=dim-d;
+  const up=upcomingRecur(end),upOut=up.filter(x=>info(x.r.sub).sign<0&&info(x.r.sub).type!=="Transfert").reduce((a,x)=>a+ +x.r.amount,0),upIn=up.filter(x=>info(x.r.sub).sign>0).reduce((a,x)=>a+ +x.r.amount,0);
+  const pd=+S.profile.payday||0,salGot=S.entries.some(e=>ym(e.date)===k&&e.sub==="Salaire"),salUp=!salGot&&pd>d&&pd<=dim&&!up.some(x=>x.r.sub==="Salaire")?(+S.profile.salary||0):0;
+  const proj=Math.round(rate*left),val=Math.round(cashNow+upIn+salUp-upOut-proj);
+  const maxDay=left>0?Math.max(0,Math.floor((cashNow+upIn+salUp-upOut)/left)):0;
+  return{val,cashNow,rate:Math.round(rate),left,proj,upOut,upIn,salUp,pd,end,maxDay}}
+function forecastCard(){const f=forecast();const lim=(+S.profile.salary||0)*.1,c=f.val<0?"alert":f.val<lim?"warn":"money";
+  return`<div class="card" data-zoom2="forecast"><h3>🔮 Prévision fin de mois</h3>
+   <div style="display:flex;align-items:baseline;gap:8px"><b class="${c==="alert"?"alert":c==="warn"?"":"money"}" style="font-size:26px;font-weight:800;${c==="warn"?"color:var(--amber,#C9733A)":""}">≈ ${f.val<0?"−":""}${fmt(Math.abs(f.val))} F</b><span class="muted small">le ${dFR(f.end)}</span></div>
+   <div class="small" style="margin-top:6px;line-height:1.55">${f.left?`À ton rythme actuel (<b>${fmt(f.rate)} F/jour</b>) sur les ${f.left} jours restants.${f.val<0?` <b class="alert">Tu risques de manquer d'argent.</b>`:""}<br>Pour finir sans dette : <b>${fmt(f.maxDay)} F/jour maximum</b>.`:`Dernier jour du mois : c'est ton solde réel.`}</div>
+   <div class="muted small" style="margin-top:6px">Détail : disponible ${F(f.cashNow)}${f.salUp?` + salaire attendu le ${f.pd} (${F(f.salUp)})`:""}${f.upIn?` + entrées prévues ${F(f.upIn)}`:""}${f.upOut?` − récurrentes ${F(f.upOut)}`:""} − dépenses estimées ${F(f.proj)}</div></div>`}
+
+/* ---------- 3. frais Mobile Money automatiques ---------- */
+function feeFor(w,amt){const f=S.fees[w];if(!f||!amt)return 0;let v=amt*(+f.pct||0)/100;if(f.min)v=Math.max(v,+f.min);if(f.max)v=Math.min(v,+f.max);return Math.round(v/5)*5}
+function renderFees(el){el.innerHTML=back("settings")+`<div class="card"><h3>💸 Frais Mobile Money</h3><div class="muted small" style="line-height:1.5">Indique les frais que <b>ton opérateur</b> te prend sur un retrait ou un envoi (regarde ton dernier reçu). Ensuite, à chaque transfert depuis ce compte, l'app propose d'ajouter les frais automatiquement. Laisse 0 si c'est gratuit.</div></div>
+  <div class="card">${MOB_W.map(w=>{const f=S.fees[w]||{};return`<div style="padding:8px 0;border-bottom:1px solid var(--line)"><b>${esc(wn(w))}</b><div style="display:flex;gap:8px;margin-top:6px"><label class="small" style="flex:1">% du montant<input class="field" data-fp="${w}" inputmode="decimal" value="${f.pct||0}"></label><label class="small" style="flex:1">minimum (F)<input class="field" data-fm="${w}" inputmode="numeric" value="${f.min||0}"></label><label class="small" style="flex:1">maximum (F)<input class="field" data-fx="${w}" inputmode="numeric" value="${f.max||""}" placeholder="aucun"></label></div></div>`}).join("")}
+  <div style="height:12px"></div><button class="btn" id="feeSave">Enregistrer ✓</button></div>`;
+  $("#feeSave").onclick=()=>{for(const w of MOB_W){const p=parseFloat(($(`[data-fp="${w}"]`).value||"0").replace(",","."))||0,m=parseInt($(`[data-fm="${w}"]`).value)||0,x=parseInt($(`[data-fx="${w}"]`).value)||0;if(p||m)S.fees[w]={pct:p,min:m,max:x};else delete S.fees[w]}save();toast("✅ Frais enregistrés");page("settings")};bindCommon(el)}
+
+/* ---------- 4. tontines ---------- */
+function tontStats(t){const n=normT(t.name);const mine=S.entries.filter(e=>normT(e.note).includes(n));const paid=mine.filter(e=>e.sub==="Tontine – cotisation").reduce((a,e)=>a+ +e.amount,0),got=mine.filter(e=>e.sub==="Tontine – je reçois le pot").reduce((a,e)=>a+ +e.amount,0);return{paid,got,n:mine.filter(e=>e.sub==="Tontine – cotisation").length,pot:(+t.amount||0)*(+t.members||0)}}
+function tontCard(){if(!S.tontines.length)return"";return`<div class="card"><h3>🤝 Mes tontines <span class="lnk" data-page="tontines">Ouvrir ›</span></h3>${S.tontines.map(t=>{const s=tontStats(t);return`<div class="row"><div class="ic">🤝</div><div class="mid"><b>${esc(t.name)}</b><small>versé ${F(s.paid)} · reçu ${F(s.got)}${t.turn?" · mon tour : "+dFR(t.turn):""}</small></div></div>`}).join("")}</div>`}
+function renderTontines(el){el.innerHTML=back("settings")+`<div class="card"><h3>🤝 Mes tontines</h3><div class="muted small" style="line-height:1.5">Une tontine est une épargne de groupe : chacun cotise, et à tour de rôle un membre reçoit le pot. Ici tu suis ce que tu as versé, ce que tu as reçu et ton tour.</div><div style="height:10px"></div><button class="btn" id="tNew">➕ Nouvelle tontine</button></div>
+  ${S.tontines.map((t,i)=>{const s=tontStats(t),bal=s.got-s.paid;return`<div class="card"><h3>🤝 ${esc(t.name)} <span class="lnk" data-tedit="${i}">Modifier</span></h3>
+   <div class="grid2"><div><small class="muted">Cotisation</small><div style="font-weight:800">${F(t.amount)} <small class="muted">${t.freq==="w"?"/ semaine":"/ mois"}</small></div></div><div><small class="muted">Pot (${t.members||"?"} membres)</small><div style="font-weight:800">${F(s.pot)}</div></div>
+   <div><small class="muted">J'ai versé (${s.n} fois)</small><div class="alert" style="font-weight:800">${F(s.paid)}</div></div><div><small class="muted">J'ai reçu</small><div class="money" style="font-weight:800">${F(s.got)}</div></div></div>
+   <div class="small" style="margin:8px 0">${t.turn?`📅 Mon tour : <b>${dFR(t.turn)}</b>${t.turn>=today()?` (dans ${Math.round((parseD(t.turn)-parseD(today()))/864e5)} j)`:""}`:"📅 Date de mon tour non renseignée"} · solde ${bal>=0?"+":"−"}${F(Math.abs(bal))}</div>
+   <div class="grid2"><button class="btn sm" data-tpay="${i}">💸 Cotiser</button><button class="btn sm sec" data-tgot="${i}">🎉 J'ai reçu le pot</button></div></div>`}).join("")}`;
+  const form=(t)=>{const T=t?{...t}:{name:"",amount:"",freq:"m",members:"",turn:""};openSheet(`<h2>🤝 ${t?"Modifier":"Nouvelle"} tontine <button class="iconbtn" onclick="closeSheet()">✕</button></h2>
+   <div class="lbl">Nom</div><input class="field" id="tN" value="${esc(T.name)}" placeholder="ex. Tontine du bureau"><div class="lbl">Cotisation (F)</div><input class="field" id="tA" inputmode="numeric" value="${T.amount}">
+   <div class="lbl">Rythme</div><div class="seg"><button data-tf="m" class="${T.freq!=="w"?"on":""}">Chaque mois</button><button data-tf="w" class="${T.freq==="w"?"on":""}">Chaque semaine</button></div>
+   <div class="lbl">Nombre de membres</div><input class="field" id="tM" inputmode="numeric" value="${T.members}"><div class="lbl">Date de mon tour</div><input class="field" id="tT" type="date" value="${T.turn}">
+   <div style="height:12px"></div><button class="btn" id="tS">Enregistrer ✓</button>${t?`<div style="height:8px"></div><button class="btn dang" id="tD">Supprimer</button>`:""}`);
+   document.querySelectorAll("[data-tf]").forEach(b=>b.onclick=()=>{T.freq=b.dataset.tf;document.querySelectorAll("[data-tf]").forEach(y=>y.classList.toggle("on",y===b))});
+   $("#tS").onclick=()=>{const o={name:$("#tN").value.trim(),amount:parseInt($("#tA").value)||0,freq:T.freq,members:parseInt($("#tM").value)||0,turn:$("#tT").value};if(!o.name||!o.amount){toast("Nom et cotisation obligatoires");return}if(t)Object.assign(t,o);else S.tontines.push({id:uid(),...o});save();closeSheet();renderPage()};
+   if($("#tD"))$("#tD").onclick=()=>{if(confirm("Supprimer cette tontine ? (les opérations restent dans ton journal)")){S.tontines=S.tontines.filter(x=>x!==t);save();closeSheet();renderPage()}}};
+  $("#tNew").onclick=()=>form(null);el.querySelectorAll("[data-tedit]").forEach(b=>b.onclick=()=>form(S.tontines[+b.dataset.tedit]));
+  const pre=(t,sub,amt)=>{openAdd();Object.assign(F_,{mode:modeOf(sub),cat:null,sub,amountStr:String(amt),note:"Tontine "+t.name});drawAdd()};
+  el.querySelectorAll("[data-tpay]").forEach(b=>b.onclick=()=>{const t=S.tontines[+b.dataset.tpay];pre(t,"Tontine – cotisation",t.amount)});
+  el.querySelectorAll("[data-tgot]").forEach(b=>b.onclick=()=>{const t=S.tontines[+b.dataset.tgot];pre(t,"Tontine – je reçois le pot",(+t.amount||0)*(+t.members||0))});bindCommon(el)}
+
+/* ---------- 5. clôture du mois ---------- */
+function monthClose(force){const prev=shiftYM(curYM(),-1);if(!force&&(S.settings.lastClose===prev||!S.settings.onboarded))return;const s=monthStats(prev);if(!s.L.length){S.settings.lastClose=prev;save();return}
+  const bud=totalBudget(),rate=s.rev?s.epa/s.rev:0,target=+S.profile.rate||.2,p=bud?s.dep/bud:0;
+  const medal=!bud?["📊","Mois suivi","Fixe tes budgets pour obtenir une médaille."]:p<=1&&rate>=target?["🥇","Mois en or","Budget respecté et objectif d'épargne atteint !"]:p<=1?["🥈","Mois en argent","Budget respecté. Prochain cap : l'objectif d'épargne."]:p<=1.1?["🥉","Mois en bronze","Budget presque tenu (moins de 10 % de dépassement)."]:["💪","Mois de leçon","Budget dépassé : on corrige le tir ce mois-ci."];
+  const rows=CATS.map(c=>({c:c[0],e:c[1],v:s.byCat[c[0]]||0,b:+S.budgets[c[0]]||0})).filter(r=>r.v||r.b);
+  const worst=rows.filter(r=>r.b&&r.v>r.b).sort((a,b)=>(b.v-b.b)-(a.v-a.b))[0],best=rows.filter(r=>r.b&&r.v<=r.b).sort((a,b)=>(b.b-b.v)-(a.b-a.v))[0];
+  const top=Object.entries(s.byCat).sort((a,b)=>b[1]-a[1]).slice(0,3);
+  const chal=worst?`Garder ${worst.e} ${worst.c} sous ${F(worst.b)} ce mois-ci (dépassé de ${F(worst.v-worst.b)}).`:top[0]?`Réduire ${top[0][0]} de 10 % : moins de ${F(Math.round(top[0][1]*.9))}.`:"Noter chaque dépense le jour même.";
+  S.settings.lastClose=prev;S.settings.challenge={m:curYM(),t:chal};save();
+  const busy=()=>!force&&($("#lock").classList.contains("on")||$("#sheet").classList.contains("on")||$("#zoom").classList.contains("on")||Date.now()-(window.lastTouch||0)<6000);
+  const show=()=>{if(busy()){setTimeout(show,3000);return}openSheet(`<div class="center" style="padding-top:6px"><div class="trophy3d"><span>${medal[0]}</span></div><h2 style="justify-content:center;margin:8px 0 2px">${medal[1]}</h2><div class="muted">Bilan de ${ymLabel(prev).toLowerCase()} · ${medal[2]}</div></div>
+   <div class="grid2" style="margin:14px 0"><div class="kpi"><small>💵 Revenus</small><b class="money">${F(s.rev)}</b></div><div class="kpi"><small>💸 Dépenses</small><b>${F(s.dep)}</b><span>${bud?Math.round(p*100)+" % du budget":""}</span></div><div class="kpi"><small>💎 Épargne</small><b>${F(s.epa)}</b><span>taux ${Math.round(rate*100)} %</span></div><div class="kpi"><small>🧾 Opérations</small><b>${s.L.length}</b></div></div>
+   ${top.length?`<div class="lbl">Tes 3 premiers postes</div><div class="card" style="padding:4px 14px">${top.map(([c,v])=>`<div class="row"><div class="mid"><b>${esc((CATS.find(x=>x[0]===c)||[])[1]||"")} ${esc(c)}</b></div><b>${F(v)}</b></div>`).join("")}</div>`:""}
+   ${best?`<div class="small">👏 Meilleur contrôle : <b>${esc(best.c)}</b> (${F(best.b-best.v)} sous le budget)</div>`:""}${worst?`<div class="small" style="margin-top:4px">⚠️ À surveiller : <b>${esc(worst.c)}</b> (+${F(worst.v-worst.b)})</div>`:""}
+   <div class="card" style="margin-top:12px;background:color-mix(in srgb,var(--money) 10%,var(--card))"><b>🎯 Défi de ${ymLabel(curYM()).toLowerCase()}</b><div class="small" style="margin-top:4px;line-height:1.5">${esc(chal)}</div></div>
+   <button class="btn" onclick="closeSheet()">C'est parti 💪</button>`);if(medal[0]==="🥇"||medal[0]==="🥈")confetti(180)};force?show():setTimeout(show,1600)}
+
+/* ---------- 7. saisie express ---------- */
+const PAY_ALIAS={"especes":"Espèces","espece":"Espèces","cash":"Espèces","liquide":"Espèces","wave":"Wave","om":"Orange Money","orange":"Orange Money","mtn":"MTN MoMo","momo":"MTN MoMo","moov":"Moov Money","flooz":"Moov Money","djamo":"Djamo","banque":"Banque","carte":"Carte bancaire","virement":"Virement"};
+function allSubs(){const out=[];for(const c of CATS)for(const x of (SUBDEF[c[0]]||[]))out.push([x[0],"Dépense"]);for(const [m,o] of Object.entries(MODES))if(o.all)for(const x of o.all)out.push([x[0],m]);for(const k of Object.keys(SPECIAL||{}))out.push([k,"Autre"]);return out}
+function parseExpress(txt){const raw=normT(txt);if(!raw)return null;let amount=0,rest=raw;
+  const m=raw.match(/(\d[\d ]*(?:[.,]\d+)?)\s*(k|mil|mille|f|fcfa|cfa)?\b/);if(m){let n=parseFloat(m[1].replace(/ /g,"").replace(",","."));if(m[2]==="k"||m[2]==="mil"||m[2]==="mille")n*=1000;amount=Math.round(n);rest=raw.replace(m[0]," ")}
+  let pay=null;for(const w of rest.split(" "))if(PAY_ALIAS[w]){pay=PAY_ALIAS[w];rest=rest.replace(new RegExp("\\b"+w+"\\b"),"")}
+  const words=rest.split(" ").filter(w=>w.length>1&&!["de","du","la","le","les","des","au","en","pour","avec","sur","et"].includes(w));let best=null,score=0;
+  for(const [s,mode] of allSubs()){const ns=normT(s);let sc=0;for(const w of words){if(ns.split(" ").includes(w))sc+=3;else if(w.length>=3&&ns.includes(w))sc+=2;else if(w.length>=4&&ns.split(" ").some(x=>x.startsWith(w.slice(0,4))))sc+=1}if(sc>score){score=sc;best=[s,mode]}}
+  const hb=habits().find(h=>words.some(w=>normT(h[0]).includes(w)));if(hb&&(!best||score<3)){best=[hb[0],"Dépense"];if(!amount)amount=+hb[1];if(!pay)pay=hb[2]}
+  return{sub:best&&score>0?best[0]:(hb?hb[0]:null),mode:best?best[1]:null,amount,pay}}
+function applyExpress(){const v=$("#fx_in").value;const r=parseExpress(v);if(!r||(!r.sub&&!r.amount)){toast("Je n'ai pas compris : ex. « gbaka 300 espèces »");return}
+  keepInputs();if(r.sub){F_.sub=r.sub;F_.mode=modeOf(r.sub);F_.cat=info(r.sub).type==="Dépense"?info(r.sub).cat:null}if(r.amount)F_.amountStr=String(r.amount);if(r.pay)F_.pay=r.pay;drawAdd();
+  toast(r.sub?"⚡ "+r.sub+(r.amount?" · "+F(r.amount):"")+(r.pay?" · "+wn(walletOf(r.pay)):""):"⚡ Montant rempli, choisis le type")}
+
+/* ---------- 8. photo du reçu ---------- */
+async function attachReceipt(file){try{const b=await shrinkImage(file,1400,.7);F_.rid=F_.rid||F_.id||uid();await IDB.put("r_"+F_.rid,b);F_.photo=1;toast("📷 Reçu joint");drawAdd()}catch(e){toast("Photo illisible")}}
+async function showReceipt(id){const b=await IDB.get("r_"+id);if(!b){toast("Photo introuvable sur ce téléphone");return}const u=URL.createObjectURL(b);const ov=document.createElement("div");ov.className="photoView";ov.innerHTML=`<img src="${u}"><div class="muted small" style="color:#fff;margin-top:10px">Touche pour fermer</div>`;ov.onclick=()=>{URL.revokeObjectURL(u);ov.remove()};document.body.appendChild(ov)}
+
+/* ---------- 9. mon année ---------- */
+function yearSheet(y){y=y||curYM().slice(0,4);const L=S.entries.filter(e=>e.date.startsWith(y));if(!L.length){toast("Pas encore de données pour "+y);return}const s=statsList(L);
+  const months=[...new Set(L.map(e=>ym(e.date)))].sort(),mDep=months.map(m=>[m,monthStats(m).dep]).sort((a,b)=>b[1]-a[1]);
+  const cats=Object.entries(s.byCat).sort((a,b)=>b[1]-a[1]),days=new Set(L.map(e=>e.date)).size,deps=L.filter(e=>info(e.sub).type==="Dépense");
+  const wd=[0,0,0,0,0,0,0];deps.forEach(e=>wd[parseD(e.date).getDay()]+= +e.amount);const wmax=wd.indexOf(Math.max(...wd));const big=[...deps].sort((a,b)=>b.amount-a.amount)[0];
+  const cards=[["🗓️",`${days} jours suivis`,`${L.length} opérations enregistrées en ${y}`],["💸",F(s.dep),"dépensés au total"],["💎",F(s.epa),`mis de côté · taux ${s.rev?Math.round(s.epa/s.rev*100):0} %`],
+    cats[0]?[(CATS.find(c=>c[0]===cats[0][0])||[])[1]||"🏷️",cats[0][0],`ton premier poste : ${F(cats[0][1])} (${Math.round(cats[0][1]/s.dep*100)} %)`]:null,
+    mDep[0]?["📈",ymLabel(mDep[0][0]),`ton mois le plus dépensier (${F(mDep[0][1])})`]:null,["📆","Le "+WDAYS[wmax],"ton jour où l'argent part le plus"],big?["🧾",F(big.amount),`plus grosse dépense : ${big.sub} le ${dFR(big.date)}`]:null,(()=>{const b=Math.max(streak(),S.games.bestStreak||0);return["🔥",`${b} jour${b>1?"s":""}`,"ta meilleure série"]})()].filter(Boolean);
+  openSheet(`<h2>🎁 Mon année ${y} <button class="iconbtn" onclick="closeSheet()">✕</button></h2>${cards.map((c,i)=>`<div class="yearCard" style="animation-delay:${i*.12}s;--h:${(i*47)%360}deg"><span>${c[0]}</span><div><b>${esc(c[1])}</b><small>${esc(c[2])}</small></div></div>`).join("")}<div class="muted small center" style="margin-top:8px">Continue : chaque jour noté rend ce bilan plus juste ✨</div>`);confetti(120)}
+
+/* ---------- embellissements ---------- */
+/* pièces / diamant selon le type d'opération */
+function moneyFx(type){const N=type==="Revenu"?16:type==="Épargne"?1:5;if(type==="Épargne"){const d=document.createElement("div");d.className="gemFx";d.textContent="💎";document.body.appendChild(d);setTimeout(()=>d.remove(),1500);return}
+  for(let i=0;i<N;i++){const s=document.createElement("div");s.className=type==="Revenu"?"coinRain":"coin";s.textContent=type==="Revenu"?["🪙","💰","🪙","✨"][i%4]:["🪙","💰","✨"][i%3];
+    if(type==="Revenu"){s.style.left=(8+Math.random()*84)+"vw";s.style.animationDelay=(Math.random()*500)+"ms";s.style.animationDuration=(1100+Math.random()*700)+"ms"}else{s.style.left=(innerWidth/2-14+(i-2)*34)+"px";s.style.bottom=(90+Math.random()*30)+"px";s.style.animationDelay=(i*70)+"ms"}
+    document.body.appendChild(s);setTimeout(()=>s.remove(),2300)}}
+/* trophée 3D */
+function trophy(emoji,title,sub){const o=document.createElement("div");o.className="trophyOv";o.innerHTML=`<div class="trophy3d big"><span>${emoji}</span></div><b>${esc(title)}</b><small>${esc(sub||"")}</small><div class="muted small" style="color:#fff;opacity:.7;margin-top:14px">Touche pour continuer</div>`;o.onclick=()=>{o.classList.add("out");setTimeout(()=>o.remove(),300)};document.body.appendChild(o);hapticStrong();setTimeout(()=>o.isConnected&&o.click(),4200)}
+function hapticStrong(){try{navigator.vibrate&&navigator.vibrate([18,40,24])}catch(e){}}
+/* anneau liquide */
+function liquid(p,col){const lv=Math.max(.04,Math.min(1,p)),y=118-lv*112,c=col||"#8EE0BF";const wave=(a,ph)=>`M0 ${y} q 15 ${-a} 30 0 t 30 0 t 30 0 t 30 0 t 30 0 t 30 0 t 30 0 t 30 0 V130 H0 Z`;
+  return`<svg class="liquid" viewBox="0 0 120 120" aria-hidden="true"><defs><clipPath id="lqc"><circle cx="60" cy="60" r="33"/></clipPath></defs><g clip-path="url(#lqc)"><g class="lqTilt"><path class="lqW1" d="${wave(5)}" fill="${c}" fill-opacity=".38"/><path class="lqW2" d="${wave(4)}" fill="${c}" fill-opacity=".55"/></g></g><circle cx="60" cy="60" r="33" fill="none" stroke="rgba(255,255,255,.25)"/><ellipse cx="50" cy="40" rx="11" ry="5" fill="rgba(255,255,255,.18)" transform="rotate(-30 50 40)"/></svg>`}
+/* ciel selon l'heure */
+function skyNow(){const h=new Date().getHours()+new Date().getMinutes()/60;
+  const P=[[0,["#1B2A4A","#3B2F63","#0F3B4A"],"night"],[5.5,["#F4B183","#C98BB9","#7FA6C4"],"dawn"],[8,["#9FD3E6","#BFE3D0","#F6E3A8"],"day"],[12,["#8CC8EA","#A7E0D2","#CFE8F7"],"day"],[16.5,["#F7C59F","#E59AA8","#9BB7E0"],"dusk"],[19,["#F08A5D","#B05C8F","#3E4C82"],"dusk"],[20.5,["#25335C","#4A3A73","#16404F"],"night"]];
+  let cur=P[0];for(const x of P)if(h>=x[0])cur=x;return cur}
+function applySky(){const r=document.documentElement;if(!S.settings.sky){r.classList.remove("sky","sky-night");return}const [,c,ph]=skyNow();r.classList.add("sky");r.classList.toggle("sky-night",ph==="night");r.style.setProperty("--sky1",c[0]);r.style.setProperty("--sky2",c[1]);r.style.setProperty("--sky3",c[2]);
+  const h=new Date().getHours();r.classList.toggle("warm",!!S.settings.warm&&(h>=21||h<6))}
+setInterval(applySky,5*60*1000);document.addEventListener("visibilitychange",()=>{if(!document.hidden)applySky()});
+/* fond photo */
+async function applyBgPhoto(){const r=document.documentElement;if(!S.settings.bgPhoto){r.classList.remove("has-bgimg");return}const b=await IDB.get("bg").catch(()=>null);if(!b){r.classList.remove("has-bgimg");return}const u=URL.createObjectURL(b);r.style.setProperty("--bgimg",`url("${u}")`);r.classList.add("has-bgimg")}
+
+/* délégation des nouveaux boutons */
+document.addEventListener("click",e=>{const t=e.target.closest("[data-rok],[data-rskip],[data-zoom2],#yearBtn,#closeBtn");if(!t)return;
+  if(t.dataset.rok){const [id,d]=t.dataset.rok.split("|");recurValidate(id,d)}
+  else if(t.dataset.rskip){const [id,d]=t.dataset.rskip.split("|");const r=S.recur.find(x=>x.id===id);if(r){recurDone(r,d);toast("Ignorée pour cette fois");render()}}
+  else if(t.dataset.zoom2==="forecast"){const f=forecast();openSheet(`<h2>🔮 Prévision au ${dFR(f.end)} <button class="iconbtn" onclick="closeSheet()">✕</button></h2>
+     <div class="card" style="padding:4px 14px"><div class="row"><div class="mid">Disponible aujourd'hui</div><b>${F(f.cashNow)}</b></div>${f.salUp?`<div class="row"><div class="mid">+ Salaire attendu le ${f.pd}</div><b class="money">${F(f.salUp)}</b></div>`:""}${f.upIn?`<div class="row"><div class="mid">+ Entrées récurrentes prévues</div><b class="money">${F(f.upIn)}</b></div>`:""}${f.upOut?`<div class="row"><div class="mid">− Sorties récurrentes prévues</div><b class="alert">${F(f.upOut)}</b></div>`:""}
+     <div class="row"><div class="mid">− Dépenses estimées (${fmt(f.rate)} F × ${f.left} j)</div><b class="alert">${F(f.proj)}</b></div><div class="row"><div class="mid"><b>= Solde prévu</b></div><b class="${f.val<0?"alert":"money"}" style="font-size:18px">${f.val<0?"−":""}${F(Math.abs(f.val))}</b></div></div>
+     <div class="small" style="line-height:1.55">C'est une <b>estimation</b> : elle suppose que tu continues à dépenser au même rythme que depuis le début du mois (hors opérations récurrentes). Pour la rendre plus juste, crée tes opérations récurrentes (loyer, forfait…).</div>`)}
+  else if(t.id==="yearBtn")yearSheet();else if(t.id==="closeBtn")monthClose(true)});
+
 if(!S.settings.lg32){S.settings.lg32=1;if(S.settings.onboarded&&S.settings.style==="cards"){S.settings.style="glass";setTimeout(()=>toast("✨ Nouveau : style Liquid Glass (Réglages → Apparence pour changer)"),2600)}save()}
-applyTheme();buildLockpad();render();fxStart();
+applyTheme();applySky();applyBgPhoto();buildLockpad();render();fxStart();window.lastTouch=0;addEventListener("pointerdown",()=>window.lastTouch=Date.now(),true);
+(function waitClose(n){setTimeout(()=>{if($("#lock").classList.contains("on")||$("#sheet").classList.contains("on")||$("#zoom").classList.contains("on")||Date.now()-window.lastTouch<6000){if(n<60)waitClose(n+1)}else monthClose()},n?3000:2200)})(0);
 if(S.settings.pin&&!sessionStorage.getItem("ma-unlocked"))showLock("unlock");
 else if(!S.settings.onboarded)setTimeout(onboarding,300);
 else dailyNotif();
