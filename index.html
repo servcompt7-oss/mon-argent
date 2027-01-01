@@ -205,7 +205,7 @@ input[type=range]{width:100%;accent-color:var(--money)}
 #zoom{position:fixed;inset:0;z-index:60;display:none;align-items:center;justify-content:center;padding:22px;background:rgba(10,20,28,.35);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
 #zoom.on{display:flex;animation:fadein .2s}
 @keyframes fadein{from{opacity:0}to{opacity:1}}
-#zoom .zc{width:100%;max-width:440px;max-height:86vh;overflow-y:auto;background:var(--card);border-radius:28px;padding:22px;box-shadow:0 30px 80px rgba(0,0,0,.35);animation:zoomin .38s cubic-bezier(.2,.9,.25,1.15)}
+#zoom .zc{width:100%;max-width:440px;max-height:calc(100dvh - var(--safe-t) - var(--safe-b) - 60px);overflow-y:auto;background:var(--card);border-radius:28px;padding:22px;box-shadow:0 30px 80px rgba(0,0,0,.35);animation:zoomin .38s cubic-bezier(.2,.9,.25,1.15)}
 @keyframes zoomin{from{transform:scale(.6);opacity:0}to{transform:none;opacity:1}}
 .zbig{font-size:46px;font-weight:800;letter-spacing:-1.5px;margin:4px 0}
 /* big spend */
@@ -271,7 +271,7 @@ body.sheet-open nav.tabs .fab{transform:rotate(45deg) scale(.92)}
 .iconbtn{background:var(--lg-bg);backdrop-filter:blur(20px) saturate(180%);-webkit-backdrop-filter:blur(20px) saturate(180%);border:1px solid var(--lg-bd);box-shadow:inset 0 1px 1px var(--lg-hi),var(--lg-sh);border-radius:15px;transition:transform .45s var(--spring)}
 .iconbtn:active{transform:scale(.88)}
 /* feuilles qui montent du bas */
-.sheet{overscroll-behavior:contain;touch-action:pan-y;background:color-mix(in srgb,var(--bg) 84%,transparent);backdrop-filter:blur(34px) saturate(180%);-webkit-backdrop-filter:blur(34px) saturate(180%);border-top:1px solid var(--lg-bd);box-shadow:inset 0 1px 1px var(--lg-hi),0 -12px 44px rgba(10,20,30,.2);transition:transform .52s var(--soft)}
+.sheet{max-height:calc(100vh - var(--safe-t) - 12px);max-height:calc(100dvh - var(--safe-t) - 12px);overscroll-behavior:contain;touch-action:pan-y;background:color-mix(in srgb,var(--bg) 84%,transparent);backdrop-filter:blur(34px) saturate(180%);-webkit-backdrop-filter:blur(34px) saturate(180%);border-top:1px solid var(--lg-bd);box-shadow:inset 0 1px 1px var(--lg-hi),0 -12px 44px rgba(10,20,30,.2);transition:transform .52s var(--soft)}
 .grab{background:color-mix(in srgb,var(--muted) 45%,transparent);width:38px}
 .overlay{transition:opacity .35s var(--soft),backdrop-filter .35s;backdrop-filter:blur(0px);-webkit-backdrop-filter:blur(0px)}
 .overlay.on{backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
@@ -355,7 +355,7 @@ body.sheet-open nav.tabs .fab{transform:rotate(45deg) scale(.92)}
 :root.eco .card::after,:root.eco .kpi::after{display:none}
 .lnk{position:relative}.lnk::after{content:"";position:absolute;inset:-12px -8px}
 [data-sim].lnk,[data-potedit].lnk,[data-tedit].lnk{padding:6px 2px}#zoom,.zc,#sheet,.sheet,.photoView,.trophyOv{overscroll-behavior:contain}
-:root.locked{overflow:hidden}</style>
+:root.locked,:root.locked body{overflow:hidden}</style>
 </head>
 <body>
 <div id="splash"><svg class="splogo" viewBox="0 0 128 128" aria-hidden="true"><defs><linearGradient id="spg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2B455C"/><stop offset="1" stop-color="#3F8F94"/></linearGradient></defs><rect width="128" height="128" rx="30" fill="url(#spg)"/>
@@ -398,7 +398,7 @@ body.sheet-open nav.tabs .fab{transform:rotate(45deg) scale(.92)}
 <script>
 "use strict";
 /* ================= RÉFÉRENTIEL ================= */
-const KEY="monargent.v1";const VERSION="5.0.2";
+const KEY="monargent.v1";const VERSION="5.0.3";
 const BASE_CATS=[
  ["Alimentation","🍽️","#2F9E77"],["Transport","🚌","#6F9FA8"],["Logement & maison","🏠","#34526B"],["Communication & digital","📱","#5B8DBE"],
  ["Habillement & beauté","👕","#8E7CC3"],["Santé","🩺","#D98C8C"],["Formation & carrière","💼","#4E7E88"],["Religion & dons","🙏","#B59A5B"],
@@ -650,10 +650,15 @@ function confetti(n=140,cols){const c=$("#confetti"),x=c.getContext("2d");c.widt
   let t=0;(function f(){x.clearRect(0,0,innerWidth,innerHeight);for(const p of P){p.vy+=.32;p.x+=p.vx;p.y+=p.vy;p.a+=p.va;x.save();x.translate(p.x,p.y);x.rotate(p.a);x.fillStyle=p.c;x.globalAlpha=Math.max(0,1-t/110);x.fillRect(-p.r/2,-p.r/3,p.r,p.r*.6);x.restore()}if(++t<115)requestAnimationFrame(f);else x.clearRect(0,0,innerWidth,innerHeight)})()}
 function coinBurst(){for(let i=0;i<5;i++){const s=document.createElement("div");s.className="coin";s.textContent=["🪙","💰","✨"][i%3];s.style.left=(innerWidth/2-14+(i-2)*34)+"px";s.style.bottom=(90+Math.random()*30)+"px";s.style.animationDelay=(i*70)+"ms";document.body.appendChild(s);setTimeout(()=>s.remove(),1300)}}
 function countUp(el,to,suffix=" F"){if(!el)return;const d=700,t0=performance.now();(function f(t){const k=Math.min(1,(t-t0)/d),v=to*(1-Math.pow(1-k,3));el.textContent=fmt(v)+suffix;if(k<1)requestAnimationFrame(f)})(t0)}
-/* fond figé quand une fenêtre est ouverte (évite que la page derrière défile) */
-let BL={n:0,y:0};function lockBody(){if(BL.n++>0)return;BL.y=scrollY;const b=document.body.style;b.position="fixed";b.top=-BL.y+"px";b.left="0";b.right="0";b.width="100%";document.documentElement.classList.add("locked")}
-function unlockBody(){if(BL.n===0)return;if(--BL.n>0)return;const b=document.body.style;b.position=b.top=b.left=b.right=b.width="";document.documentElement.classList.remove("locked");scrollTo(0,BL.y)}
+/* fond immobile quand une fenêtre est ouverte, sans "clouer" la page (compatible clavier iPhone) */
+let BL={n:0,y:0,ty:0};function lockBody(){if(BL.n++>0)return;BL.y=scrollY;document.documentElement.classList.add("locked")}
+function unlockBody(){if(BL.n===0)return;if(--BL.n>0)return;document.documentElement.classList.remove("locked");if(Math.abs(scrollY-BL.y)>2)scrollTo(0,BL.y)}
 const realScrollY=()=>BL.n?BL.y:scrollY;
+document.addEventListener("touchstart",e=>{BL.ty=e.touches[0].clientY},{passive:true});
+document.addEventListener("touchmove",e=>{if(!BL.n)return;const sc=e.target.closest&&e.target.closest("#sheet,#zoomBody,.zc");if(!sc){if(!e.target.closest(".photoView,.trophyOv"))e.preventDefault();return}
+  const dy=e.touches[0].clientY-BL.ty;if(sc.scrollHeight<=sc.clientHeight+1||(dy>0&&sc.scrollTop<=0)||(dy<0&&sc.scrollTop+sc.clientHeight>=sc.scrollHeight-1))e.preventDefault()},{passive:false});
+/* après le clavier, l'iPhone peut laisser l'écran décalé : on le remet en place */
+document.addEventListener("focusout",e=>{if(!e.target.matches||!e.target.matches("input,textarea,select"))return;setTimeout(()=>{const a=document.activeElement;if(a&&a.matches&&a.matches("input,textarea,select"))return;if(BL.n){if(Math.abs(scrollY-BL.y)>2)scrollTo(0,BL.y)}else if(window.visualViewport&&visualViewport.offsetTop>0)scrollTo(0,scrollY)},120)});
 function openSheet(html){const sh=$("#sheet"),bd=$("#sheetBody"),wasOn=sh.classList.contains("on");
   const t=x=>{const m=/<h2[^>]*>([\s\S]*?)<(?:button|\/h2)/.exec(x);return m?m[1].replace(/<[^>]+>/g,"").trim():""};
   const same=wasOn&&t(html)&&t(html)===t(bd.innerHTML),y=sh.scrollTop;
@@ -1339,7 +1344,7 @@ function paySheet(){const k=curYM(),already=S.entries.some(e=>e.sub==="Salaire"&
     <input class="field mt" id="pFeeDep" inputmode="numeric" placeholder="frais de dépôt total (facultatif)" value="${P.feeDep}"></div>
    <div class="card" style="background:var(--moneyL)"><b>📋 Après l'opération</b>
     <div class="row"><div class="mid"><b>${esc(wn(P.recvOn))}</b><small>reste sur le compte</small></div><div class="amt ${bankAfter<0?"alert":""}">${F(bankAfter)}</div></div>
-    ${MOB.filter(([w])=>+P.dep[w]).map(([w])=>`<div class="row"><div class="mid"><b>${esc(wn(w))}</b></div><div class="amt money">${F((bl[w]||0)+(+P.dep[w]))}</div></div>`).join("")}
+    ${MOB.filter(([w])=>+P.dep[w]).map(([w])=>`<div class="row"><div class="mid"><b>${esc(wn(w))}</b></div><div class="amt ${(bl[w]||0)+(+P.dep[w])<0?"alert":"money"}">${F((bl[w]||0)+(+P.dep[w]))}</div></div>`).join("")}
     <div class="row"><div class="mid"><b>💵 Dans ton portefeuille</b><small>espèces après dépôts</small></div><div class="amt ${pocket<0?"alert":"money"}">${F(pocket)}</div></div></div>
    ${pocket<0?`<div class="banner warn">⚠️ Tu déposes plus que ce que tu as retiré.</div>`:""}
    <div class="muted small" style="margin-bottom:10px">💡 Réflexe : mets ton épargne et tes cagnottes de côté dès aujourd'hui (💎 Épargne dans le bouton +).</div>
